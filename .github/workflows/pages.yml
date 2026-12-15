@@ -1,0 +1,56 @@
+name: Pubblica ARENA su GitHub Pages
+
+on:
+  push:
+    branches: [arena-ipad-v15]
+    paths:
+      - "ARENA_IPAD_PRO_13_M5_v15.zip"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verifica e prepara il pacchetto ARENA
+        shell: bash
+        run: |
+          test -f ARENA_IPAD_PRO_13_M5_v15.zip
+          mkdir -p /tmp/arena-source _site
+          unzip -q ARENA_IPAD_PRO_13_M5_v15.zip -d /tmp/arena-source
+          ROOT="/tmp/arena-source/ARENA_IPAD_PRO_13_M5_v15"
+          test -f "$ROOT/index.html"
+          test -f "$ROOT/manifest.webmanifest"
+          test -f "$ROOT/database_domande/BIOLOGIA_APPLICATA_GENETICA.json"
+          cp "$ROOT/index.html" "$ROOT/style.css" "$ROOT/manifest.webmanifest" "$ROOT/sw.js" _site/
+          cp -R "$ROOT/js" "$ROOT/fonts" "$ROOT/icone" "$ROOT/database_domande" _site/
+          touch _site/.nojekyll
+          echo "Sito pronto: $(find _site -type f | wc -l) file."
+
+      - name: Configura GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Carica il sito
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Pubblica
+        id: deployment
+        uses: actions/deploy-pages@v4
