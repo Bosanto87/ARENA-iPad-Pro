@@ -5,6 +5,7 @@ on:
     branches: [arena-ipad-v15]
     paths:
       - "ARENA_IPAD_PRO_13_M5_v15.zip"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
