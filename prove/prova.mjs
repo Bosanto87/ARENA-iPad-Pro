@@ -217,6 +217,30 @@ await prova('gesti: scorrimento, doppio tocco e nessuna risposta per sbaglio', a
   await pad.page.locator('.option-btn').first().tap(); await pad.page.waitForTimeout(200); assert.equal(await pad.run(() => S.answered), true);
   await pad.run(() => { suspendQuiz(); dropSuspendedQuiz(); });
 });
+await prova('avvisi: uno alla volta, si chiudono con un tocco, traguardi a fine quiz', async () => {
+  await pad.run(() => { _notices.length = 0; _closeNotice(); startExamSimulation(); });
+  await pad.page.waitForTimeout(500);
+  await pad.run(() => { _notices.length = 0; _closeNotice(); });
+  await pad.page.waitForTimeout(400);
+  await pad.run(() => { showBadgePopup(BADGES[0]); showBadgePopup(BADGES[1]); toast('uno', 'warning', 9000); toast('due'); toast('due'); });
+  const shown = () => pad.run(() => [...document.querySelectorAll('.toast')].map(t => t.textContent.trim()));
+  assert.deepEqual(await shown(), ['uno']);
+  assert.ok(await pad.run(() => document.querySelector('.toast').getBoundingClientRect().bottom <= el('questionCard').getBoundingClientRect().top), 'avviso sopra la domanda');
+  await pad.page.locator('.toast').tap(); await pad.page.waitForTimeout(400); assert.deepEqual(await shown(), ['due']);
+  await pad.page.locator('.toast').tap(); await pad.page.waitForTimeout(400); assert.deepEqual(await shown(), []);
+  await pad.run(() => { suspendQuiz(); dropSuspendedQuiz(); _doNavigate('dashboard'); });
+  assert.match((await shown())[0], /^2 traguardi sbloccati/);
+  await pad.page.locator('.toast').tap(); await pad.page.waitForTimeout(400); assert.deepEqual(await shown(), []);
+});
+await prova('toccare fuori dalla mappa la chiude senza rispondere', async () => {
+  await pad.run(() => { startExamSimulation(); _notices.length = 0; _closeNotice(); toggleQuizMap(true); });
+  await pad.page.waitForTimeout(500);
+  const last = pad.page.locator('.option-btn').last();
+  await last.tap({ force: true }); await pad.page.waitForTimeout(500);
+  assert.deepEqual(await pad.run(() => [el('quizMap').hidden, S.answered]), [true, false]);
+  await last.tap(); await pad.page.waitForTimeout(200); assert.equal(await pad.run(() => S.answered), true);
+  await pad.run(() => { suspendQuiz(); dropSuspendedQuiz(); });
+});
 await prova('dieci temi: testi e tessere leggibili', async () => {
   const bad = await pc.run(() => {
     const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });

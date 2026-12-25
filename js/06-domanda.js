@@ -322,7 +322,9 @@ function toggleFlag() {
   setFlagBtn(ans.flagged);
   updateMapDot(S.quiz.idx);
   updateFlagCount();
-  toast(ans.flagged ? 'Segnata' : 'Segno tolto', 'info', 1400);
+  // Lo mostra già il pulsante: un avviso sopra la domanda sarebbe di troppo
+  const b = el('flagBtn'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+  el('confidenceAnnounce').textContent = ans.flagged ? 'Domanda segnata' : 'Segno tolto';
 }
 
 
@@ -389,8 +391,7 @@ function initPalette() {
     const opt = e.target.closest('[data-palette-opt]');
     if (opt) setPalette(opt.dataset.paletteOpt); // il pannello resta aperto per confrontare le palette
   });
-  document.addEventListener('pointerdown', e => { if (!pop.hidden && !e.target.closest('.palette-wrap')) open(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { open(false); btn.focus(); } });
+  closeOnOutsideTap(() => !pop.hidden, '.palette-wrap', () => open(false), 'btnPalette');
 }
 
 /* ── DEEP DIVE ───────────────────────────────────────────────── */

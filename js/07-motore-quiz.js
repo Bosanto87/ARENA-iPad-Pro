@@ -75,8 +75,7 @@ function initQuizMap() {
     const b = e.target.closest('[data-q]');
     if (b) { toggleQuizMap(false); goToQ(Number(b.dataset.q)); }
   });
-  document.addEventListener('pointerdown', e => { if (!el('quizMap').hidden && !e.target.closest('.quiz-strip-wrap')) toggleQuizMap(false); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !el('quizMap').hidden) { toggleQuizMap(false); el('qStrip').focus(); } });
+  closeOnOutsideTap(() => !el('quizMap').hidden, '.quiz-strip-wrap', () => toggleQuizMap(false), 'qStrip');
 }
 const fmtPoints = n => n.toLocaleString('it-IT', { maximumFractionDigits: 1 });
 const calcLiveScore=()=>S.quiz.answers.reduce((acc,a)=>acc+(a.correct?SCORE.correct:(a.chosen&&!a.correct&&!a.omitted?SCORE.wrong:0)),0);
@@ -279,11 +278,7 @@ function updateStreakAndBadges(correct) {
   if(correct){
     S.streak.cur++;
     if(S.streak.cur>S.streak.best) S.streak.best=S.streak.cur;
-    if(S.streak.cur===5)  showStreakPopup(5);
-    if(S.streak.cur===10) showStreakPopup(10);
-    if(S.streak.cur===20) showStreakPopup(20);
-    if(S.streak.cur===30) showStreakPopup(30);
-    if(S.streak.cur===50) showStreakPopup(50);
+    if ([5, 10, 20, 30, 50].includes(S.streak.cur)) toast(`${S.streak.cur} giuste di fila`, 'streak', 1900);
     checkBadge('streak5',  S.streak.cur>=5);
     checkBadge('streak10', S.streak.cur>=10);
     checkBadge('streak20', S.streak.cur>=20);
@@ -414,26 +409,23 @@ function checkEndBadges(sess) {
   checkBadge('skullHunter', (S.stats.recoveredChronic || 0) >= 10);
   checkBadge('founder', Object.keys(S.wrong).length === 0 && S.sessions.filter(s => (now - s.ts) < 5 * 86400000).length >= 5 && sessCount >= 10);
 }
+/* Più traguardi insieme stanno in un avviso solo: uno per volta durerebbero troppo */
+const _newBadges = [];
 function showBadgePopup(def) {
-  el('badgePopupIcon').innerHTML = badgeMedal(def);
-  el('badgePopupName').textContent  = def.name;
-  const descEl = el('badgePopupDesc');
-  if (descEl) descEl.textContent = def.desc || '';
-  const p = el('badgePopup');
-  p.classList.remove('hidden');
-  const inner = p.querySelector('.badge-popup-inner');
-  if (inner) { inner.style.animation='none'; requestAnimationFrame(()=>{ inner.style.animation=''; }); }
-  setTimeout(() => p.classList.add('hidden'), 4800);
-}
-function showStreakPopup(n) {
-  const numEl = el('streakNumber');
-  if (numEl) numEl.textContent = n;
-  const p = el('streakPopup');
-  // Restart animation by re-cloning
-  p.classList.remove('hidden');
-  p.style.animation = 'none';
-  requestAnimationFrame(() => { p.style.animation = ''; });
-  setTimeout(() => p.classList.add('hidden'), 1900);
+  _newBadges.push(def);
+  _pushNotice({
+    key: 'badge', type: 'badge', dur: 4800, afterQuiz: true,
+    build() {
+      const got = _newBadges.splice(0), one = got.length === 1;
+      const names = got.slice(0, 3).map(d => d.name).join(', ');
+      const t = document.createElement('div');
+      t.className = 'toast t-badge';
+      t.innerHTML = `${badgeMedal(got[0])}<span class="toast-msg"><small>${one ? 'Traguardo sbloccato' : `${got.length} traguardi sbloccati`}</small><strong></strong><small></small></span>`;
+      t.querySelector('strong').textContent = one ? got[0].name : names + (got.length > 3 ? ` e altri ${got.length - 3}` : '');
+      t.querySelector('small:last-child').textContent = one ? got[0].desc || '' : '';
+      return t;
+    }
+  });
 }
 
 /* ── END QUIZ ────────────────────────────────────────────────── */

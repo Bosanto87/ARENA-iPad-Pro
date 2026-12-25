@@ -439,10 +439,10 @@ html[data-theme="dark"] :is(.seg-btn[aria-pressed="true"],.fc-order-chips .fc-or
 .cs-option.is-selected{font-weight:650;background:var(--accent-dim);color:var(--accent)}
 /* pannelli sospesi: stesso vetro della barra in basso, più coprente perché ci si legge sopra */
 .cs-panel,.exam-date-pop,.palette-pop,.quiz-map{
-  background:color-mix(in srgb,var(--p-surface) 98%,transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  background:var(--p-surface);
   border:1px solid var(--rim);border-radius:var(--r-lg);box-shadow:var(--sh-float);animation:popIn .2s var(--ease);
 }
-html[data-theme="dark"] :is(.cs-panel,.exam-date-pop,.palette-pop,.quiz-map){background:color-mix(in srgb,var(--p-surface-2) 98%,transparent)}
+html[data-theme="dark"] :is(.cs-panel,.exam-date-pop,.palette-pop,.quiz-map){background:var(--p-surface-2)}
 .goal-input,.deck-input,.cal-input,.cal-time-input{height:40px;padding:0 14px;border:0;border-radius:12px;color:var(--txt-0);background:var(--fill);font-size:var(--fs-sm);outline:none;min-width:0;transition:box-shadow var(--t)}
 .goal-input:focus,.deck-input:focus-visible,.cal-input:focus,.cal-time-input:focus{box-shadow:var(--ring)}
 
@@ -1072,23 +1072,22 @@ html[data-theme="dark"] .modal-box{background:var(--p-surface-2)}
 
 /* ── 18. AVVISI ────────────────────────────────────────────── */
 .toast-host{position:fixed;left:50%;translate:-50% 0;top:calc(12px + env(safe-area-inset-top,0px));z-index:700;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(560px,calc(100vw - 32px));pointer-events:none}
-.toast{display:flex;align-items:center;gap:11px;max-width:100%;min-height:50px;padding:12px 20px 12px 16px;border-radius:25px;font-size:var(--fs-sm);font-weight:550;line-height:1.35;color:var(--txt-0);background:color-mix(in srgb,var(--p-surface) 88%,transparent);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--rim);box-shadow:var(--sh-float);animation:toastIn .42s var(--spring);transition:opacity .24s ease,transform .24s ease}
-html[data-theme="dark"] .toast{background:color-mix(in srgb,var(--p-surface-2) 90%,transparent)}
+.toast{display:flex;align-items:center;gap:11px;max-width:100%;min-height:50px;padding:12px 20px 12px 16px;border-radius:25px;font-size:var(--fs-sm);font-weight:550;line-height:1.35;color:var(--txt-0);background:var(--p-surface);border:1px solid var(--rim);box-shadow:var(--sh-float);animation:toastIn .42s var(--spring);transition:opacity .24s ease,transform .24s ease}
+html[data-theme="dark"] .toast{background:var(--p-surface-2)}
 .toast.is-leaving{opacity:0;transform:translateY(-14px) scale(.96)}
 @keyframes toastIn{from{opacity:0;transform:translateY(-24px) scale(.94)}to{opacity:1;transform:none}}
 .toast .ic{width:22px;height:22px;color:var(--txt-2)}
 .t-success .ic{color:var(--green)}.t-error .ic{color:var(--red)}.t-warning .ic{color:var(--amber)}.t-info .ic{color:var(--accent)}
-.badge-popup{width:max-content;max-width:calc(100vw - 24px);position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;translate:-50% 0;z-index:800;animation:toastIn .5s var(--spring)}
-.badge-popup-inner{display:flex;align-items:center;gap:16px;padding:14px 26px 14px 14px;border-radius:var(--r-2xl);background:var(--p-surface);border:1px solid var(--rim);box-shadow:var(--sh-float)}
-html[data-theme="dark"] .badge-popup-inner{background:var(--p-surface-2)}
-.badge-popup .medal{width:54px;height:54px}
-.badge-popup .medal .ic{width:26px;height:26px}
-.badge-popup-eyebrow,.badge-popup-desc{font-size:var(--fs-xs);color:var(--txt-2)}
-.badge-popup-name{font-size:var(--fs-md);font-weight:700;color:var(--txt-0)}
-.streak-popup{position:fixed;top:42%;left:50%;z-index:800;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;min-width:180px;padding:26px 34px 22px;border-radius:var(--r-2xl);color:var(--tone-orange);background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);border:1px solid var(--rim);box-shadow:var(--sh-float);animation:streakIn 1.9s var(--ease) forwards;pointer-events:none}
-@keyframes streakIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.82)}14%{opacity:1;transform:translate(-50%,-50%) scale(1.03)}22%{transform:translate(-50%,-50%)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-54%) scale(.98)}}
-.streak-number{font-size:3.4rem;font-weight:700;letter-spacing:-.05em;color:var(--txt-0);line-height:1.1}
-.streak-sublabel{font-size:var(--fs-sm);font-weight:600;color:var(--txt-2)}
+.toast{pointer-events:auto;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.t-streak .ic{color:var(--tone-orange)}
+.t-badge{gap:14px;padding:10px 24px 10px 12px;border-radius:32px}
+.t-badge .medal{flex:none;width:44px;height:44px}
+.t-badge .medal .ic{width:22px;height:22px;color:inherit}
+.t-badge small,.t-badge strong{display:block;font-weight:500}
+.t-badge small{font-size:var(--fs-xs);color:var(--txt-2)}
+.t-badge small:empty{display:none}
+.t-badge strong{font-size:var(--fs-md);font-weight:700}
+#flagBtn.pop .ic{animation:stripPop .45s var(--spring)}
 
 .init-error{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:var(--bg-app)}
 .init-error p{max-width:36ch;color:var(--txt-1);line-height:1.5}
@@ -1220,6 +1219,8 @@ html[data-theme="dark"] .cal-type:has(input:checked) span{background:color-mix(i
 .cal-up-date b{font-size:var(--fs-md)}
 .cal-up-title{flex:1;min-width:0;padding-left:12px;border-left:3px solid var(--c);font-size:var(--fs-sm);font-weight:550;color:var(--txt-0);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* scelta della data dell'esame */
+.dp-head{position:relative;padding-right:44px}
+.dp-close{position:absolute;top:-8px;right:-10px}
 .exam-date-pop{position:absolute;top:calc(100% + 10px);right:0;z-index:260;width:344px;display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:var(--r-xl);transform-origin:top right}
 .dp-head{display:flex;flex-direction:column}
 .dp-eyebrow,.dp-quick-lbl{font-size:var(--fs-sm);color:var(--txt-2)}
@@ -1330,8 +1331,9 @@ html[data-theme="dark"] .cal-type:has(input:checked) span{background:color-mix(i
   .fc-stats-bar,.fc-mode-grid,.res-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   :is(.fc-stats-bar,.res-stats) > :last-child:nth-child(odd){grid-column:1/-1}
   .exam-cd-val{display:none}
-  .exam-date-pop{position:fixed;top:calc(var(--topbar-h) + 4px);left:12px;right:12px;width:auto}
-  .palette-pop{position:fixed;top:calc(var(--topbar-h) + 4px);right:12px;left:12px;width:auto}
+  .exam-date-pop{position:fixed;top:calc(var(--topbar-h) + 4px);left:12px;right:12px;width:auto;max-height:calc(100dvh - var(--topbar-h) - 16px);overflow-y:auto;overscroll-behavior:contain}
+  .palette-pop{position:fixed;top:calc(var(--topbar-h) + 4px);right:12px;left:12px;width:auto;max-height:calc(100dvh - var(--topbar-h) - var(--dock-area) - 24px)} /* sotto resta spazio per toccare fuori */
+  body.focus-mode .quiz-body{padding-top:46px} /* gli avvisi stanno sopra il testo, non davanti */
 }
 @media (max-width:430px){
   /* otto voci non entrano con il testo: resta l'icona, l'etichetta la leggono i lettori di schermo */
@@ -1376,7 +1378,7 @@ html[data-theme="dark"] .cal-type:has(input:checked) span{background:color-mix(i
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}
 }
 @media (prefers-reduced-transparency:reduce){
-  .dock-tray,.quiz-nav-tray,.toast,.cs-panel,.exam-date-pop,.palette-pop,.quiz-map,.streak-popup{background:var(--p-surface);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .dock-tray,.quiz-nav-tray,.cs-panel,.exam-date-pop,.palette-pop,.quiz-map{background:var(--p-surface);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media (prefers-contrast:more){
   :root{--p-ink-3:var(--p-ink-2);--p-line:var(--p-line-strong)}
@@ -1404,7 +1406,7 @@ html[data-theme="dark"] .cal-type:has(input:checked) span{background:color-mix(i
   }
 
   /* fuori dalla stampa: interfaccia, controlli, grafica */
-  .topbar,.bottom-nav,.quiz-nav,.no-print,.page-header,dialog,.toast-host,.badge-popup,.streak-popup,
+  .topbar,.bottom-nav,.quiz-nav,.no-print,.page-header,dialog,.toast-host,
   button,input,select,textarea,svg,img,canvas,
   .errors-filter-row,.err-confirm,.err-count-badge,.flagged-err-badge,.q-source-badge,.omit-icon,.flagged-flag-icon,
   .subj-section .tile,.subj-section-count,.review-status-dot,.review-expand,

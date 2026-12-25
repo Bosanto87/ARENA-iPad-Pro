@@ -100,7 +100,7 @@ function enhanceSelect(select) {
     panel.hidden = false;
     trigger.setAttribute('aria-expanded', 'true');
     wrap.classList.add('cs-open');
-    onDocClick = e => { if (!wrap.contains(e.target)) closePanel(); };
+    onDocClick = e => { if (!wrap.contains(e.target)) { closePanel(); _swallowTap(e); } };
     document.addEventListener('pointerdown', onDocClick);
   };
 
@@ -138,25 +138,85 @@ function resolveCorrectFormatted(q) {
 /* ── TOAST ───────────────────────────────────────────────────── */
 const TOAST_ICON = {
   success:'check-circle-fill', error:'x-circle-fill',
-  warning:'warning-circle-fill', info:'info-fill'
+  warning:'warning-circle-fill', info:'info-fill', streak:'fire-fill'
 };
+/* Un avviso alla volta, in alto, così non copre mai la domanda. Si chiude toccandolo.
+   Se ne arriva un altro, quello leggero in corso si accorcia; errori e avvertenze durano tutto il loro tempo. */
+const NOTICE_MIN = 1500;
+const _notices = [];
+let _notice = null;
+const _isUrgent = n => n.type === 'error' || n.type === 'warning';
+function _pushNotice(notice) {
+  const same = n => n?.key === notice.key;
+  if (same(_notice) && !_notice.leaving && !notice.afterQuiz) { _scheduleNotice(notice.dur); return; }
+  if (_notices.some(same)) return;
+  _notices.push(notice);
+  if (_notice && !_notice.leaving && !_isUrgent(_notice)) _scheduleNotice(Math.max(0, NOTICE_MIN - (Date.now() - _notice.at)));
+  pumpNotices();
+}
+function _scheduleNotice(ms) {
+  clearTimeout(_notice.timer);
+  _notice.timer = setTimeout(_closeNotice, ms);
+}
+function _closeNotice() {
+  if (!_notice || _notice.leaving) return;
+  _notice.leaving = true;
+  clearTimeout(_notice.timer);
+  const { node } = _notice;
+  node.classList.add('is-leaving');
+  setTimeout(() => { node.remove(); _notice = null; pumpNotices(); }, 220);
+}
+/* I traguardi aspettano la fine del quiz: durante una domanda distraggono */
+function pumpNotices() {
+  if (_notice) return;
+  const inQuiz = el('panel-quiz')?.classList.contains('active');
+  const i = _notices.findIndex(n => !(inQuiz && n.afterQuiz));
+  if (i < 0) return;
+  _notice = _notices.splice(i, 1)[0];
+  _notice.node = _notice.build();
+  _notice.at = Date.now();
+  _notice.node.addEventListener('click', _closeNotice);
+  el('toastHost').appendChild(_notice.node);
+  _scheduleNotice(_notice.dur);
+}
 function toast(msg, type='info', dur=3000) {
-  const host = el('toastHost');
-  const t    = document.createElement('div');
-  t.className = `toast t-${type}`;
-  // Usa textContent per il messaggio — nessun HTML grezzo nel toast
-  const msgSpan = document.createElement('span');
-  msgSpan.className = 'toast-msg';
-  msgSpan.textContent = msg;
-  t.innerHTML = _si(TOAST_ICON[type] || 'info', 18);
-  t.appendChild(msgSpan);
-  host.appendChild(t);
-  setTimeout(() => {
-    t.classList.add('is-leaving');
-    setTimeout(() => t.remove(), 280);
-  }, dur);
+  _pushNotice({
+    key: `${type}|${msg}`, type, dur,
+    build() {
+      const t = document.createElement('div');
+      t.className = `toast t-${type}`;
+      t.innerHTML = _si(TOAST_ICON[type] || 'info', 18);
+      // textContent: il messaggio può contenere nomi di file, mai HTML
+      const text = document.createElement('span');
+      text.className = 'toast-msg';
+      text.textContent = msg;
+      t.appendChild(text);
+      return t;
+    }
+  });
 }
 
+
+/* ── PANNELLI A COMPARSA ─────────────────────────────────────── */
+/* Toccare fuori chiude il pannello e basta: quel tocco non deve premere ciò che sta sotto
+   (chiudendo la mappa si rispondeva alla domanda). «pointerdown» e non «click»:
+   Safari su iPad non manda il clic dalle zone vuote. */
+function closeOnOutsideTap(isOpen, inside, close, opener) {
+  document.addEventListener('pointerdown', e => {
+    if (!isOpen() || e.target.closest(`${inside}, .toast-host`)) return;
+    close();
+    _swallowTap(e);
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { close(); el(opener)?.focus(); } });
+}
+function _swallowTap(down) {
+  const stop = e => { e.stopPropagation(); if (e.type === 'click') { e.preventDefault(); end(); } };
+  const end = () => { for (const t of ['pointerup', 'click']) document.removeEventListener(t, stop, true); };
+  down.stopPropagation();
+  for (const t of ['pointerup', 'click']) document.addEventListener(t, stop, true);
+  // Il clic segue il rilascio del dito: se non arriva (scorrimento), si torna subito alla normalità
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => setTimeout(end, 350), { capture: true, once: true });
+}
 
 /* ── CONFIRM MODAL ───────────────────────────────────────────── */
 function openDialog(id) {
@@ -261,5 +321,6 @@ function _doNavigate(panel) {
   if (panel==='dashboard') refreshDashboard();
   if (panel==='setup')     { refreshSetupCounts(); if (typeof renderDecks === 'function') renderDecks(); if (typeof renderExamRules === 'function') renderExamRules(); }
   if (panel !== 'dashboard') renderExamCountdown();
+  pumpNotices(); // traguardi rimasti in attesa durante il quiz
 }
 

@@ -269,11 +269,8 @@ async function initCalendar() {
     _examDate = null; lsSet(EXAM_DATE_KEY, null);
     _openExamDatePop(false); refreshDashboard(); renderExamCountdown();
   });
-  document.addEventListener('pointerdown', e => { // non «click»: Safari su iPad non lo manda dalle zone vuote
-    const pop = el('examDatePop');
-    if (pop && !pop.hidden && !e.target.closest('.exam-cd-wrap')) _openExamDatePop(false);
-  });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !el('examDatePop')?.hidden) _openExamDatePop(false); });
+  el('btnExamDateClose')?.addEventListener('click', () => _openExamDatePop(false));
+  closeOnOutsideTap(() => !(el('examDatePop')?.hidden ?? true), '.exam-cd-wrap', () => _openExamDatePop(false), 'examCountdown');
   // Azioni del calendario (delegate: il contenuto viene ridisegnato)
   el('homeCalendar')?.addEventListener('click', e => {
     const a = e.target.closest('[data-cal]');
