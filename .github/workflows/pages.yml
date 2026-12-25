@@ -7,6 +7,8 @@ on:
       - "ARENA_IPAD_PRO_13_M5_v15.zip"
       - ".github/workflows/pages.yml"
       - "database_domande/**"
+      - "js/**"
+      - "sw.js"
   workflow_dispatch:
 
 permissions:
@@ -36,9 +38,16 @@ jobs:
           mkdir -p /tmp/arena-source _site
           unzip -q ARENA_IPAD_PRO_13_M5_v15.zip -d /tmp/arena-source
           ROOT="/tmp/arena-source/ARENA_IPAD_PRO_13_M5_v15"
-          # Sovrascrive/aggiunge soltanto i JSON aggiornati, lasciando intatta l'app.
+          # Lo zip resta la base: i JSON e i file dell'app aggiornati nel repository
+          # hanno la precedenza sulle copie contenute nel pacchetto.
           if [ -d "database_domande" ]; then
             cp -R database_domande/. "$ROOT/database_domande/"
+          fi
+          if [ -d "js" ]; then
+            cp -R js/. "$ROOT/js/"
+          fi
+          if [ -f "sw.js" ]; then
+            cp sw.js "$ROOT/sw.js"
           fi
           test -f "$ROOT/index.html"
           test -f "$ROOT/manifest.webmanifest"
@@ -46,19 +55,20 @@ jobs:
           python3 - <<'PY'
           import json
           from pathlib import Path
-          folder = Path("/tmp/arena-source/ARENA_IPAD_PRO_13_M5/database_domande")
-          # La cartella effettiva è quella estratta con il nome del pacchetto.
           folder = Path("/tmp/arena-source/ARENA_IPAD_PRO_13_M5_v15/database_domande")
           index = json.loads((folder / "indice.json").read_text(encoding="utf-8"))
-          base = json.loads((folder / "BIOLOGIA_APPLICATA_GENETICA.json").read_text(encoding="utf-8"))
-          extra_name = "AGGIUNTE_BIOLOGIA_PIPITONE_v16.json"
-          assert extra_name in index, "Il file aggiuntivo non è indicizzato."
-          extra = json.loads((folder / extra_name).read_text(encoding="utf-8"))
-          ids = [q["id_domanda"] for q in base] + [q["id_domanda"] for q in extra]
-          assert len(extra) == 10, f"Attese 10 aggiunte, trovate {len(extra)}."
-          assert len(ids) == len(set(ids)), "ID duplicati tra database base e aggiunte."
-          assert all(q.get("risposta_esatta") in q.get("opzioni", []) for q in extra), "Chiave di risposta non valida."
-          print(f"Database pronto: {len(base)} + {len(extra)} = {len(ids)} domande.")
+          assert "BIOLOGIA_APPLICATA_GENETICA.json" in index, "Il database base non è indicizzato."
+          seen = set()
+          for name in index:
+              questions = json.loads((folder / name).read_text(encoding="utf-8"))
+              for q in questions:
+                  where = f"{name}, domanda {q['id_domanda']}"
+                  assert q["id_domanda"] not in seen, f"ID duplicato: {where}."
+                  assert len(q["opzioni"]) == 5, f"Opzioni diverse da 5: {where}."
+                  assert q["opzioni"].count(q["risposta_esatta"]) == 1, f"Chiave di risposta non valida: {where}."
+                  seen.add(q["id_domanda"])
+              print(f"{name}: {len(questions)} domande.")
+          print(f"Database pronto: {len(seen)} domande.")
           PY
           cp "$ROOT/index.html" "$ROOT/style.css" "$ROOT/manifest.webmanifest" "$ROOT/sw.js" _site/
           cp -R "$ROOT/js" "$ROOT/fonts" "$ROOT/icone" "$ROOT/database_domande" _site/

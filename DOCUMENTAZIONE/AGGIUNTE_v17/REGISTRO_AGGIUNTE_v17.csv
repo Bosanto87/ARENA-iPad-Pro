@@ -1,0 +1,187 @@
+﻿id_domanda;argomento;testo_domanda;fonte;tipo
+415;Cariotipo: trisomia 21;Il cariotipo 47,XY,+21 indica:;Esercitazione n. 4 del 17/12/2026, quesito 1;originale della docente (testo invariato)
+416;Aneuploidie dei cromosomi sessuali: Klinefelter;Quale cariotipo corrisponde alla sindrome di Klinefelter?;Esercitazione n. 4 del 17/12/2026, quesito 2;originale della docente (testo invariato)
+417;Probabilità ereditaria: autosomica recessiva;Due genitori sani, entrambi portatori (Aa) di una malattia autosomica recessiva, aspettano un figlio. Qual è la probabilità che sia affetto?;Esercitazione n. 4 del 17/12/2026, quesito 4;originale della docente (testo invariato)
+418;Ereditarietà recessiva legata all'X: emofilia;Un uomo emofilico e una donna sana non portatrice hanno dei figli. Che cosa ci si aspetta?;Esercitazione n. 4 del 17/12/2026, quesito 5;originale della docente (testo invariato)
+419;Allelia multipla;Si parla di allelia multipla quando:;Esercitazione n. 4 del 17/12/2026, quesito 6;originale della docente (testo invariato)
+420;Epistasi;L'epistasi è:;Esercitazione n. 4 del 17/12/2026, quesito 7;originale della docente (testo invariato)
+421;Genotipo e fenotipo;Perché dal fenotipo non è sempre possibile risalire al genotipo?;Esercitazione n. 4 del 17/12/2026, quesito 8;originale della docente (testo invariato)
+422;Penetranza incompleta;Tra i portatori di una mutazione dominante, solo l'80% manifesta la malattia. Questo indica:;Esercitazione n. 4 del 17/12/2026, quesito 9;originale della docente (testo invariato)
+423;Talassemie: definizione;Le talassemie sono malattie ereditarie caratterizzate da:;"Deck 11, p. 3; Cap. 16, Par. 16.7";nuova
+424;Talassemie: caratteri dell'anemia;Nelle talassemie i globuli rossi sono tipicamente:;"Deck 11, p. 4; Cap. 16, Par. 16.7";nuova
+425;Geni globinici: localizzazione;Quale associazione tra geni globinici e cromosoma è corretta?;"Deck 11, p. 6; Cap. 16, Par. 16.7";nuova
+426;Emoglobine umane: HbF;L'emoglobina fetale (HbF) è formata dalle catene:;"Deck 11, pp. 6-7; Cap. 16, Tab. 16.3";nuova
+427;Emoglobine umane: adulto;Quale emoglobina rappresenta circa il 97% del totale nell'adulto sano?;"Deck 11, p. 7; Cap. 16, Tab. 16.3";nuova
+428;α-talassemie: numero di geni;Quanti geni funzionanti per la catena α dell'emoglobina possiede normalmente un individuo diploide?;"Deck 11, p. 8; Cap. 16, Par. 16.7";nuova
+429;α-talassemie: portatore silente;La delezione di un solo gene α su quattro determina di norma:;"Deck 11, pp. 8 e 10; Cap. 16, Par. 16.7";nuova
+430;α-talassemie: malattia da HbH;Nella malattia da HbH, dovuta alla perdita di tre geni α, l'emoglobina anomala è formata da:;"Deck 11, pp. 8 e 11; Cap. 16, Par. 16.7";nuova
+431;α-talassemie: idrope fetale;L'idrope fetale da Hb Bart è causata:;"Deck 11, pp. 8 e 12; Cap. 16, Par. 16.7";nuova
+432;α-talassemie: crossing-over ineguale;Quale meccanismo spiega molte delezioni dei geni α-globinici?;"Deck 11, p. 9; Cap. 12, Par. 12.8; Cap. 16, Par. 16.7";nuova
+433;β-talassemie: cause molecolari;A differenza delle α-talassemie, le β-talassemie sono dovute prevalentemente a:;"Deck 11, pp. 14 e 19; Cap. 16, Par. 16.7";nuova
+434;β-talassemie: alleli β⁰ e β⁺;Che cosa distingue un allele β⁰ da un allele β⁺ nelle β-talassemie?;"Deck 11, p. 14; Cap. 16, Par. 16.7";nuova
+435;β-talassemie: forma minor;La talassemia minor è la condizione di un individuo:;"Deck 11, p. 15; Cap. 16, Par. 16.7";nuova
+436;β-talassemie: morbo di Cooley;Il morbo di Cooley corrisponde:;"Deck 11, p. 17; Cap. 16, Par. 16.7";nuova
+437;β-talassemie: esordio dopo la nascita;Perché la talassemia major si manifesta dopo la nascita e non durante la vita fetale?;"Deck 11, pp. 14 e 17; Cap. 16, Par. 16.7";nuova
+438;β-talassemie: gene modificatore;Nelle β-talassemie il gene α può agire da gene modificatore perché:;"Deck 11, p. 16; Cap. 16, Par. 16.7";nuova
+439;Talassemie: eritropoiesi inefficace;Per eritropoiesi inefficace, nelle β-talassemie, si intende:;"Deck 11, p. 5; Cap. 16, Par. 16.7";nuova
+440;Talassemia major: terapia;Nella talassemia major la terapia ferrochelante serve a:;"Deck 11, pp. 5 e 18; Cap. 16, Par. 16.7";nuova
+441;Anemia falciforme: difetto molecolare;Nell'anemia falciforme, in posizione 6 della β-globina:;"Deck 07, p. 43; Deck 11, p. 21; Cap. 9, Par. 9.4";nuova
+442;Anemia falciforme: vantaggio dell'eterozigote;Gli eterozigoti per l'allele dell'anemia falciforme (tratto falcemico) hanno un vantaggio nei confronti:;"Deck 11, p. 22; Cap. 16, Par. 16.8";nuova
+443;Anemia falciforme: crisi vaso-occlusive;Quale fattore può scatenare una crisi di falcizzazione?;"Deck 11, p. 22; Cap. 16, Par. 16.8";nuova
+444;Albinismo: difetto enzimatico;La tirosinasi, carente in una forma di albinismo, partecipa alla sintesi di:;"Deck 11, p. 25; Cap. 16, Par. 16.9";nuova
+445;Albinismo oculocutaneo: OCA1 e OCA2;Che cosa distingue l'albinismo oculocutaneo OCA1A dall'OCA2?;"Deck 11, pp. 26-28; Cap. 16, Par. 16.9";nuova
+446;Complementazione genetica;Due genitori con albinismo oculocutaneo possono avere un figlio con pigmentazione normale quando:;"Deck 11, pp. 27-28; Cap. 16, Par. 16.9";nuova
+447;Genoma mitocondriale: struttura;Il DNA mitocondriale umano è:;"Deck 11, p. 31; Cap. 16, Par. 16.11";nuova
+448;Genoma mitocondriale: geni;I 37 geni del DNA mitocondriale umano codificano per:;"Deck 11, pp. 31-32; Cap. 16, Par. 16.11";nuova
+449;Ereditarietà mitocondriale: trasmissione;Un uomo affetto da una malattia dovuta a una mutazione del DNA mitocondriale ha figli con una donna sana. Chi erediterà la mutazione?;"Deck 11, p. 33; Cap. 16, Par. 16.11";nuova
+450;Eteroplasmia e omoplasmia;Con il termine eteroplasmia si indica:;"Deck 11, p. 35; Cap. 16, Par. 16.11";nuova
+451;Segregazione replicativa;La segregazione replicativa dei mitocondri comporta che:;"Deck 11, p. 34; Cap. 16, Par. 16.11";nuova
+452;Collo di bottiglia mitocondriale;Il collo di bottiglia mitocondriale consiste:;"Deck 11, p. 36; Cap. 16, Par. 16.11";nuova
+453;Malattie mitocondriali: tessuti colpiti;Le malattie da mutazione del DNA mitocondriale colpiscono soprattutto:;"Deck 11, p. 35; Cap. 16, Par. 16.11";nuova
+454;Malattie mitocondriali: esempi;Quale tra le seguenti è una malattia da mutazione del DNA mitocondriale?;"Deck 11, p. 37; Cap. 16, Par. 16.11";nuova
+455;Terminologia genetica: locus;Il locus genico è:;"Deck 09, p. 3; Cap. 13, Par. 13.1";nuova
+456;Terza legge di Mendel: frequenze in F2;Dall'incrocio tra due piante di pisello diibridi GgLl (semi gialli e lisci), quale frazione della progenie avrà semi verdi e rugosi?;"Deck 09, p. 12; Cap. 13, Par. 13.8";nuova
+457;Geni associati: associazione completa;Se due geni sono associati in maniera completa, un doppio eterozigote produce:;"Deck 09, p. 14; Cap. 13, Par. 13.9";nuova
+458;Geni associati: frequenza di ricombinazione;Il valore massimo della frequenza di ricombinazione tra due geni è:;Cap. 13, Par. 13.9;nuova
+459;Sistema AB0: gruppo dei figli;Un padre di gruppo A e una madre di gruppo 0 avranno figli tutti di gruppo A?;"Deck 09, p. 19 (quesito a risposta aperta proposto a lezione); Cap. 14, Par. 14.3";nuova
+460;Sistema AB0: incrocio A × B;Due genitori, uno di gruppo A e uno di gruppo B, entrambi eterozigoti, possono avere figli:;"Deck 09, p. 19; Cap. 14, Par. 14.3";nuova
+461;Sistema AB0: gene H;L'enzima codificato dall'allele H aggiunge al precursore di membrana:;"Deck 09, p. 18; Deck 10, p. 6; Cap. 14, Par. 14.3";nuova
+462;Trasfusioni: compatibilità AB0;Un paziente di gruppo A può ricevere globuli rossi, per il sistema AB0, da donatori di gruppo:;"Deck 09, p. 20; Cap. 14, Par. 14.4";nuova
+463;Trasfusioni: ricevente universale;Un individuo di gruppo AB è considerato ricevente universale di globuli rossi perché:;"Deck 09, p. 20; Cap. 14, Par. 14.4";nuova
+464;Malattia emolitica del neonato;Perché, di regola, la prima gravidanza di una madre Rh− con un feto Rh+ non danneggia il feto?;"Deck 09, pp. 21-22; Cap. 14, Par. 14.6";nuova
+465;Determinismo del sesso: ruolo dell'X;Uno zigote con il solo cromosoma sessuale Y (45,Y) non si sviluppa perché:;"Deck 09, p. 24; Cap. 15, Par. 15.1";nuova
+466;Determinismo del sesso: testosterone;Dopo l'attivazione del gene SRY, lo sviluppo dei genitali maschili dipende dalla produzione di:;"Deck 09, p. 24; Cap. 15, Par. 15.2";nuova
+467;Variegazione;In una femmina eterozigote per un gene legato all'X si osserva la variegazione perché:;"Deck 09, p. 29; Cap. 15, Par. 15.5";nuova
+468;Corpi di Barr nelle aneuploidie;Quanti corpi di Barr si osservano nelle cellule somatiche di un individuo con sindrome di Klinefelter (47,XXY)?;"Deck 09, p. 30; Cap. 15, Tab. 15.1";nuova
+469;Ereditarietà dominante legata all'X: esempio;Un esempio di malattia dominante legata al cromosoma X è:;"Deck 09, p. 41; Cap. 15, Par. 15.8";nuova
+470;Emofilia: madre portatrice e padre affetto;Una donna portatrice di emofilia e un uomo emofilico hanno una figlia. Qual è la probabilità che la figlia sia affetta?;"Deck 09, p. 47; Cap. 15, Par. 15.7";nuova
+471;Alberi genealogici: trasmissione verticale e orizzontale;In un albero genealogico, la trasmissione orizzontale, con fratelli affetti e genitori sani, è tipica dell'ereditarietà:;"Deck 09, pp. 37 e 39; Cap. 16, Par. 16.3-16.4";nuova
+472;Ereditarietà diaginica;Nell'ereditarietà diaginica un allele recessivo legato all'X passa:;"Deck 09, p. 42; Cap. 15, Par. 15.7";nuova
+473;Malattie autosomiche dominanti: esempi;Quale tra le seguenti condizioni è autosomica dominante?;"Deck 09, p. 37; Cap. 16, Par. 16.3";nuova
+474;Mutazioni de novo;Una mutazione si definisce de novo quando:;"Deck 09, p. 32; Cap. 16, Par. 16.1";nuova
+475;Eterogeneità non allelica: emofilie;Le emofilie A e B sono un esempio di eterogeneità genetica non allelica perché:;"Deck 09, p. 49; Cap. 15, Par. 15.7; Cap. 16, Par. 16.6";nuova
+476;Caratteri monogenici e poligenici;Quale differenza distingue l'ereditarietà poligenica dall'allelia multipla?;"Deck 09, pp. 51-52; Cap. 14, Tab. 14.4";nuova
+477;Variazione continua e discontinua;Un carattere a variazione continua, come la statura, si distingue da uno a variazione discontinua perché:;"Deck 09, p. 52; Cap. 14, Tab. 14.4";nuova
+478;Epistasi: gene epistatico e ipostatico;Nell'epistasi, il gene la cui espressione viene mascherata è detto:;"Deck 10, p. 4; Cap. 14, Par. 14.9";nuova
+479;Fenotipo Bombay: anticorpi;Nel plasma di un individuo con fenotipo Bombay sono presenti anticorpi:;"Deck 10, p. 6; Cap. 14, Par. 14.9";nuova
+480;Allele selvatico;Si definisce selvatico (wild type) l'allele:;"Deck 10, p. 2; Cap. 13, Par. 13.1; Cap. 14, Par. 14.7";nuova
+481;Reincrocio: interpretazione;In un reincrocio (test cross) una cavia a pelo nero, carattere dominante, dà una prole numerosa tutta a pelo nero. Che cosa si deduce?;"Deck 10, p. 8; Cap. 13, Par. 13.7";nuova
+482;Aneuploidie: nullisomia;La mancanza di entrambi i cromosomi omologhi di una coppia si definisce:;"Deck 08, p. 38; Cap. 12, Par. 12.4";nuova
+483;Monosomie autosomiche;Le monosomie autosomiche complete, nella specie umana:;"Deck 08, p. 43; Cap. 12, Par. 12.4";nuova
+484;Sindrome di Down: caratteri;Quale insieme di segni è caratteristico della sindrome di Down?;"Deck 08, p. 44; Cap. 12, Par. 12.6";nuova
+485;Sindrome di Turner: mosaicismo;Il cariotipo 45,X/46,XX indica:;"Deck 08, p. 49; Cap. 12, Par. 12.7";nuova
+486;Aneuploidie dei cromosomi sessuali: XYY;Un individuo con cariotipo 47,XYY è di norma:;"Deck 08, p. 51; Cap. 12, Par. 12.7";nuova
+487;Cariotipo: fitoemoagglutinina;Nella preparazione del cariotipo da sangue, la fitoemoagglutinina (PHA) serve a:;"Deck 08, p. 54; Cap. 12, Par. 12.2";nuova
+488;Diagnosi prenatale: tri-test;Nel tri-test si misurano nel sangue materno:;"Deck 08, p. 55; Cap. 12, Tab. 12.6";nuova
+489;Diagnosi prenatale: test diagnostici;Quale esame prenatale analizza direttamente cellule di origine fetale o placentare per determinare il cariotipo?;"Deck 08, p. 55; Cap. 12, Tab. 12.6";nuova
+490;Citocinesi: assenza;Se dopo la mitosi manca la citocinesi, si ottiene:;"Deck 08, p. 8; Cap. 10, Par. 10.7";nuova
+491;Citocinesi: anello contrattile;Nelle cellule animali l'anello contrattile che separa le due cellule figlie è formato da:;"Cap. 4, Par. 4.9; Cap. 10, Par. 10.7; Deck 03, p. 57";nuova
+492;Chinasi ciclina-dipendenti;Una chinasi ciclina-dipendente (CDK) diventa attiva quando:;"Deck 08, p. 9; Cap. 10, Par. 10.3";nuova
+493;Proteina pRb e passaggio G1/S;Nel passaggio dalla fase G1 alla fase S, i complessi ciclina-CDK fosforilano la proteina pRb e così:;"Deck 08, p. 10; Cap. 10, Par. 10.3";nuova
+494;Proteina p53;Quale funzione svolge la proteina p53 quando il DNA è danneggiato?;"Deck 08, p. 10; Cap. 10, Par. 10.4";nuova
+495;Ciclo cellulare: durata delle fasi;In una cellula umana che si divide ogni 24 ore circa, la fase più breve del ciclo è:;"Deck 08, p. 11; Cap. 10, Tab. 10.1";nuova
+496;Fase G1;Durante la fase G1 del ciclo cellulare:;"Deck 08, p. 12; Cap. 10, Par. 10.2";nuova
+497;Mitosi: inizio;Quale evento caratterizza la profase della mitosi?;"Deck 08, pp. 14-15; Cap. 10, Par. 10.6";nuova
+498;Lamina nucleare e mitosi;All'inizio della divisione l'involucro nucleare si frammenta in seguito alla:;"Deck 08, pp. 10 e 18; Cap. 4, Par. 4.6; Cap. 10, Par. 10.6";nuova
+499;Mitosi di cellule aploidi;Dalla mitosi di una cellula aploide si ottengono:;"Deck 08, p. 20; Cap. 10, Par. 10.8";nuova
+500;Duplicazione dei mitocondri;I mitocondri aumentano di numero:;"Deck 08, p. 20; Cap. 10, Par. 10.8";nuova
+501;Riproduzione asessuata;Gli individui originati per riproduzione asessuata da un solo genitore costituiscono:;"Deck 08, p. 22; Cap. 11, Par. 11.1";nuova
+502;Telofase I: corredo cromosomico;Al termine della prima divisione meiotica, nella specie umana, ogni cellula contiene:;"Deck 08, p. 29; Cap. 11, Par. 11.4";nuova
+503;Profase I: sinapsi;L'appaiamento dei cromosomi omologhi (sinapsi) inizia, in profase I, nello stadio di:;"Deck 08, p. 27; Cap. 11, Par. 11.3";nuova
+504;Assortimento indipendente: numero di combinazioni;Con tre coppie di cromosomi omologhi, quante combinazioni di gameti può produrre il solo assortimento indipendente?;Cap. 11, Par. 11.6;nuova
+505;Gonadotropina corionica (hCG);La gonadotropina corionica umana (hCG), prodotta dopo l'annidamento, serve a:;"Deck 08a, p. 7; Cap. 11, Par. 11.12";nuova
+506;Ovulazione: stadio dell'ovocita;Al momento dell'ovulazione, l'ovocita umano è:;"Deck 08a, p. 11; Cap. 11, Par. 11.10";nuova
+507;Ciclo uterino: ruolo degli estrogeni;Nella fase proliferativa del ciclo uterino, l'ispessimento dell'endometrio è stimolato:;"Deck 08a, p. 11; Cap. 11, Tab. 11.3";nuova
+508;Segmentazione dello zigote;Durante la segmentazione, i blastomeri:;"Deck 08a, p. 8; Cap. 11, Par. 11.12";nuova
+509;Spermatozoo: acrosoma;L'acrosoma dello spermatozoo è una vescicola ricca di enzimi che deriva:;Cap. 11, Par. 11.8;nuova
+510;Composizione della cellula: acqua;Quale percentuale approssimativa del peso di una cellula è costituita da acqua?;"Deck 02, p. 3; Cap. 1, Par. 1.1";nuova
+511;Bioelementi in tracce;Quale tra i seguenti bioelementi è presente in tracce, ma è essenziale?;"Deck 02, p. 3; Cap. 1, Par. 1.1";nuova
+512;Elettroni di valenza;Gli elettroni di valenza sono:;"Deck 02, p. 5; Cap. 1, Par. 1.2";nuova
+513;Idratazione degli ioni;Quando il cloruro di sodio si scioglie in acqua, gli ioni Na⁺ vengono circondati da molecole d'acqua orientate:;"Deck 02, p. 8; Cap. 1, Par. 1.4";nuova
+514;Legami carbonio-carbonio;Rispetto a un legame doppio, il legame semplice tra due atomi di carbonio:;"Deck 02, p. 11; Cap. 1, Par. 1.5";nuova
+515;Condensazione e idrolisi;La reazione di condensazione tra due monomeri:;Cap. 1, Par. 1.7;nuova
+516;Monosaccaridi ciclici: carbonio glicosidico;Nella forma ad anello del glucosio, il gruppo –OH glicosidico è legato al carbonio:;"Deck 02, p. 21; Cap. 1, Par. 1.10";nuova
+517;Disaccaridi: cellobiosio;Maltosio e cellobiosio, entrambi formati da due molecole di glucosio, differiscono per:;"Deck 02, p. 26; Cap. 1, Par. 1.12";nuova
+518;Legame β-glicosidico e digestione;L'organismo umano non digerisce la cellulosa perché:;Cap. 1, Par. 1.11;nuova
+519;Trigliceridi: composizione;Un trigliceride è formato da:;"Deck 02, p. 30; Cap. 2, Par. 2.2";nuova
+520;Steroidi: esempi;Quale gruppo comprende soltanto molecole di natura steroidea?;"Deck 02, p. 33; Cap. 2, Par. 2.4";nuova
+521;Amminoacidi: chiralità;Quale amminoacido non possiede un carbonio α asimmetrico?;"Deck 02, p. 34; Cap. 2, Par. 2.5";nuova
+522;Legame peptidico: rRNA catalitico;Quale RNA ribosomiale catalizza la formazione del legame peptidico negli eucarioti?;"Deck 02, p. 38; Cap. 2, Par. 2.6";nuova
+523;Struttura secondaria: α-elica e foglietto β;Come sono orientati i legami a idrogeno nell'α-elica e nel foglietto β?;"Deck 02, p. 42; Cap. 2, Par. 2.7";nuova
+524;Struttura terziaria: interazioni;La struttura terziaria di una proteina è determinata dalle interazioni tra:;"Deck 02, pp. 40 e 43; Cap. 2, Par. 2.7";nuova
+525;Struttura quaternaria: anticorpi;Un anticorpo è formato da:;"Deck 02, p. 44; Cap. 2, Par. 2.7";nuova
+526;Coenzimi e cofattori;Quale associazione tra molecole che collaborano con gli enzimi è corretta?;"Deck 02, p. 45; Cap. 2, Par. 2.8";nuova
+527;Energia di attivazione;L'energia di attivazione è l'energia necessaria:;"Deck 02, p. 46; Cap. 2, Par. 2.8";nuova
+528;Regolazione covalente: fosfatasi;Le proteine fosfatasi regolano l'attività di altre proteine:;"Cap. 2, Par. 2.9; Deck 02, pp. 47-48";nuova
+529;Storia della teoria cellulare;Chi affermò, nel 1855, che le cellule nascono dalla divisione di altre cellule?;"Deck 03, p. 2; Cap. 3, Par. 3.1";nuova
+530;Proteine di membrana periferiche;Le proteine di membrana periferiche:;"Deck 03, p. 7; Cap. 3, Par. 3.4";nuova
+531;Asimmetria delle membrane;Le membrane cellulari si dicono asimmetriche perché:;"Deck 03, p. 9; Cap. 3, Par. 3.3";nuova
+532;Fluidità della membrana: acidi grassi;Un aumento degli acidi grassi insaturi nei fosfolipidi rende la membrana:;"Deck 03, p. 10; Cap. 3, Par. 3.6";nuova
+533;Diffusione facilitata: saturazione;La diffusione facilitata mediata da trasportatori è saturabile perché:;"Deck 03, p. 17; Cap. 3, Par. 3.8";nuova
+534;Diffusione semplice: esempi;Quale coppia di sostanze attraversa la membrana per diffusione semplice?;"Deck 03, p. 16; Cap. 3, Par. 3.8";nuova
+535;Pompa Na⁺/K⁺: stechiometria;Per ogni molecola di ATP idrolizzata, la pompa Na⁺/K⁺ trasporta:;"Deck 03, p. 19; Cap. 3, Par. 3.9";nuova
+536;Acquaporine;Le acquaporine sono:;"Deck 03, p. 21; Cap. 3, Par. 3.10";nuova
+537;Soluzioni ipertoniche;Un globulo rosso posto in una soluzione di NaCl all'1,3% (ipertonica):;"Deck 03, p. 22; Cap. 3, Par. 3.10";nuova
+538;Ribosomi procariotici;Le subunità del ribosoma procariotico 70S sono:;"Deck 03, p. 30; Cap. 4, Par. 4.3";nuova
+539;Sistematica molecolare;Quale sequenza è usata per ricostruire le parentele evolutive tra gli esseri viventi?;"Deck 03, p. 27; Cap. 4, Par. 4.2";nuova
+540;Procarioti: riproduzione;I batteri si riproducono per:;"Deck 03, p. 29; Cap. 4, Par. 4.3";nuova
+541;Teoria endosimbiontica: prove;Quale caratteristica dei mitocondri sostiene la teoria endosimbiontica?;"Deck 03, p. 45; Cap. 4, Par. 4.4";nuova
+542;Mitocondrio: membrana interna;Le creste mitocondriali sono ripiegamenti:;"Deck 03, p. 44; Cap. 4, Par. 4.8";nuova
+543;Citoscheletro: diametro dei filamenti;Quale sequenza ordina i filamenti del citoscheletro dal più sottile al più spesso?;"Deck 03, pp. 51, 57 e 58; Cap. 4, Par. 4.9";nuova
+544;Centrioli: struttura;La parete di un centriolo è formata da:;"Deck 03, p. 52; Cap. 4, Par. 4.9";nuova
+545;Matrice extracellulare;Quali componenti sono tipici della matrice extracellulare?;"Deck 03, p. 59; Cap. 4, Par. 4.10";nuova
+546;Ribosomi liberi e adesi;Quali proteine vengono sintetizzate sui ribosomi adesi al reticolo endoplasmatico rugoso?;"Deck 03, p. 42; Cap. 4, Par. 4.7; Cap. 8, Par. 8.11";nuova
+547;HIV: trascrittasi inversa;Nel ciclo dell'HIV, la trascrittasi inversa:;Cap. 4, Par. 4.11;nuova
+548;HIV: cellule bersaglio;L'HIV infetta soprattutto:;Cap. 4, Par. 4.11;nuova
+549;Virus latenti;Il fuoco di Sant'Antonio (herpes zoster) è dovuto:;Cap. 4, Par. 4.11;nuova
+550;Basi azotate: purine e pirimidine;Quali basi azotate sono purine?;"Deck 04, p. 3; Cap. 5, Par. 5.2";nuova
+551;Doppia elica: misure;Nel DNA-B, la distanza tra due coppie di basi consecutive è di:;"Deck 05, p. 8; Cap. 5, Par. 5.5";nuova
+552;Genoma umano aploide;Il genoma nucleare di una cellula umana aploide è formato da circa:;"Deck 04, p. 16; Cap. 5, Par. 5.7";nuova
+553;Nucleosoma: assemblaggio;Durante l'assemblaggio dell'ottamero istonico, quali istoni formano il tetramero iniziale?;"Deck 04, p. 20; Cap. 5, Par. 5.8";nuova
+554;Fibra da 30 nm;La fibra di cromatina da 30 nm, detta anche solenoide:;"Deck 04, p. 24; Cap. 5, Par. 5.8";nuova
+555;Domini ad ansa;I domini ad ansa della cromatina si formano grazie al legame del DNA con:;"Deck 04, p. 25; Cap. 5, Par. 5.8";nuova
+556;Territori cromosomici;Nel nucleo in interfase ogni cromosoma:;"Deck 04, p. 13; Cap. 5, Par. 5.7";nuova
+557;Nomenclatura citogenetica;La sigla 14q21 indica una regione situata:;"Deck 04, p. 32; Cap. 12, Par. 12.2";nuova
+558;Esperimento di Griffith;L'esperimento di Griffith (1928) dimostrò che:;"Deck 05, p. 6; Cap. 6, Par. 6.3";nuova
+559;Esperimento di Hershey e Chase;Quale conclusione trassero Hershey e Chase nel 1952?;"Deck 05, p. 6; Cap. 6, Par. 6.3";nuova
+560;Meselson e Stahl: seconda generazione;Nell'esperimento di Meselson e Stahl, dopo due generazioni in terreno con ¹⁴N il DNA risulta:;"Deck 05, p. 13; Cap. 6, Par. 6.4";nuova
+561;DNA topoisomerasi I e II;Che cosa distingue la topoisomerasi I dalla topoisomerasi II?;"Deck 05, p. 17; Cap. 6, Par. 6.5";nuova
+562;Rimozione degli inneschi;Nel filamento ritardato, prima della saldatura dei frammenti di Okazaki, gli inneschi di RNA vengono:;"Deck 05, p. 24; Cap. 6, Par. 6.6";nuova
+563;DNA polimerasi dei procarioti;Nei procarioti, quale DNA polimerasi sintetizza sia il filamento guida sia quello ritardato?;"Deck 05, p. 28; Cap. 6, Par. 6.7";nuova
+564;Telomeri e senescenza;Nelle cellule somatiche prive di telomerasi, l'accorciamento dei telomeri porta:;"Deck 05, p. 30; Cap. 6, Par. 6.8";nuova
+565;Cromatina del centromero;Nei nucleosomi del centromero, quale variante sostituisce l'istone H3?;"Deck 06, p. 5; Cap. 7, Par. 7.1";nuova
+566;Eterocromatina facoltativa;Quale tra i seguenti è un esempio di eterocromatina facoltativa?;"Deck 06, p. 4; Cap. 7, Par. 7.1; Cap. 15, Par. 15.4";nuova
+567;Deacetilazione degli istoni;La deacetilazione delle code istoniche determina:;"Deck 06, p. 29; Cap. 7, Par. 7.2";nuova
+568;Esoni e introni;Che cosa distingue gli esoni dagli introni?;"Deck 06, pp. 18 e 22; Cap. 7, Par. 7.6";nuova
+569;Splicing: punto di ramificazione;Durante lo splicing, l'estremità 5' dell'introne si lega a un nucleotide interno contenente:;"Deck 06, p. 23; Cap. 7, Par. 7.9";nuova
+570;Funzioni del cap;Quale funzione svolge il cap all'estremità 5' dell'mRNA?;"Deck 06, p. 19; Cap. 7, Par. 7.8";nuova
+571;Funzioni della coda di poli(A);La coda di poli(A) dell'mRNA eucariotico:;"Deck 06, pp. 20-21; Cap. 7, Par. 7.8";nuova
+572;Editing dell'RNA: apolipoproteina B;L'apolipoproteina B prodotta nell'intestino è più corta di quella del fegato perché:;"Deck 06, p. 27; Cap. 7, Par. 7.10";nuova
+573;Trascrizione: sequenza dell'RNA;Se il filamento stampo del DNA è 3'-TACGGA-5', l'RNA trascritto è:;"Deck 06, p. 13; Cap. 7, Par. 7.4";nuova
+574;Codice genetico: codoni unici;Quali amminoacidi sono specificati da un solo codone?;"Deck 07, p. 5; Cap. 8, Par. 8.2";nuova
+575;Codoni di stop;Quali sono i codoni di stop nell'mRNA?;"Deck 07, p. 45; Cap. 8, Par. 8.2";nuova
+576;Amminoacil-tRNA: legame;Con quale legame l'amminoacido si unisce al proprio tRNA?;"Deck 07, p. 15; Cap. 8, Par. 8.6";nuova
+577;Fasi della sintesi proteica;Quale tappa della sintesi proteica è ATP-dipendente e precede quelle che consumano GTP?;"Deck 07, p. 14; Cap. 8, Par. 8.6";nuova
+578;Inizio della traduzione: primo amminoacido;Quale amminoacido porta il tRNA iniziatore nei procarioti?;"Deck 07, pp. 17-18; Cap. 8, Par. 8.7";nuova
+579;Traslocazione del ribosoma;Durante la traslocazione, il ribosoma avanza lungo l'mRNA di:;"Deck 07, p. 20; Cap. 8, Par. 8.8";nuova
+580;Sito E del ribosoma;Il sito E del ribosoma accoglie:;"Deck 07, p. 13; Cap. 8, Par. 8.5";nuova
+581;Modifiche post-traduzionali;Quale tra i seguenti processi è una modifica post-traduzionale?;"Deck 07, p. 23; Cap. 8, Par. 8.10";nuova
+582;Traslocone;Il traslocone è:;"Deck 07, p. 28; Cap. 8, Par. 8.12";nuova
+583;Apparato di Golgi: facce cis e trans;Nell'apparato di Golgi, la faccia trans:;"Deck 07, p. 30; Cap. 8, Par. 8.13";nuova
+584;Reticolo liscio e detossificazione;Gli enzimi del reticolo endoplasmatico liscio favoriscono l'eliminazione di farmaci e sostanze tossiche:;"Deck 07, p. 29; Cap. 8, Par. 8.12";nuova
+585;Degradazione delle proteine: segnale N-terminale;Quale amminoacido N-terminale rende una proteina molto instabile, con emivita di circa 2 minuti?;"Deck 07, p. 35; Cap. 8, Par. 8.16";nuova
+586;Mosaico genetico;Un individuo è un mosaico genetico quando:;"Deck 07, p. 47; Cap. 9, Par. 9.7";nuova
+587;Trasversioni;Quale sostituzione di base nel DNA è una trasversione?;"Cap. 9, Par. 9.3; Deck 07, p. 41";nuova
+588;Delezioni multiple di tre;La delezione di tre nucleotidi consecutivi nella regione codificante:;"Deck 07, p. 46; Cap. 9, Par. 9.6";nuova
+589;Riarrangiamenti bilanciati e sbilanciati;Quale coppia di alterazioni cromosomiche è sbilanciata?;Cap. 12, Par. 12.3;nuova
+590;Traslocazione robertsoniana: portatore;Quanti cromosomi ha, di norma, il portatore sano di una traslocazione robertsoniana?;Cap. 12, Par. 12.12;nuova
+591;Sindrome di Down da traslocazione;Un bambino con sindrome di Down può avere 46 cromosomi se:;Cap. 12, Par. 12.12;nuova
+592;Retinoblastoma: modello dei due colpi;Secondo il modello dei due colpi, il retinoblastoma compare quando in una cellula della retina:;Cap. 12, Par. 12.10;nuova
+593;Cromosoma Philadelphia;Il cromosoma Philadelphia, tipico della leucemia mieloide cronica, deriva da una traslocazione tra i cromosomi:;Cap. 12, Par. 12.13;nuova
+594;Proteina BCR-ABL1;Nella leucemia mieloide cronica la proteina di fusione BCR-ABL1 è:;Cap. 12, Par. 12.13;nuova
+595;Isocromosoma;Un isocromosoma è un cromosoma:;Cap. 12, Par. 12.9;nuova
+596;Gene XIST;Il gene XIST, responsabile dell'inattivazione dell'X, produce:;Cap. 15, Par. 15.4;nuova
+597;Fenilchetonuria e ambiente;Nella fenilchetonuria lo sviluppo può essere normale se fin dalla nascita si segue una dieta:;"Cap. 16, Par. 16.6; Deck 09, p. 50";nuova
+598;Fibrosi cistica: proteina CFTR;Il gene CFTR, mutato nella fibrosi cistica, codifica per:;"Cap. 16, Par. 16.6; Deck 09, p. 50";nuova
+599;Fenocopia;Una condizione che imita una malattia genetica ma è dovuta all'ambiente si definisce:;Cap. 16, Par. 16.5;nuova
+600;Malattia di Huntington: prodotto genico;Nella malattia di Huntington l'espansione della tripletta CAG causa, nella proteina:;Cap. 16, Par. 16.10;nuova

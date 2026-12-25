@@ -1,1 +1,172 @@
-[{"id_domanda":405,"materia":"BIOLOGIA APPLICATA E GENETICA","testo_domanda":"Nel locus c che contribuisce al colore del pelo dei conigli, si parla di allelia multipla perché:","opzioni":["a) ogni coniglio possiede contemporaneamente quattro alleli diversi dello stesso gene","b) nella popolazione sono presenti più di due forme alleliche alternative dello stesso gene","c) il colore del pelo è determinato da quattro geni localizzati su cromosomi diversi","d) ciascun individuo può trasmettere tutti gli alleli presenti nella popolazione","e) gli alleli occupano loci differenti sullo stesso cromosoma"],"risposta_esatta":"b) nella popolazione sono presenti più di due forme alleliche alternative dello stesso gene","spiegazione_esatta":"L'allelia multipla si verifica quando, nella popolazione, per uno stesso locus genico sono presenti più di due alleli alternativi.","spiegazione_integrativa":"La condizione riguarda la variabilità allelica osservata nella popolazione. Un singolo individuo diploide possiede comunque al massimo due alleli per quel locus, uno ereditato da ciascun genitore.","suggerimenti_trucchi":"Più di due alleli nella popolazione, ma non più di due copie del locus in un singolo individuo diploide.","argomento_approfondimento":"Estensioni della genetica mendeliana: allelia multipla nei conigli"},{"id_domanda":406,"materia":"BIOLOGIA APPLICATA E GENETICA","testo_domanda":"Nel locus c del colore del pelo dei conigli, la gerarchia di dominanza indicata nelle slide è c+ > cch > ch > c. Quale allele prevale nel genotipo cch ch?","opzioni":["a) ch, perché è dominante rispetto a cch","b) c, perché è l'allele più recessivo della serie","c) cch, perché precede ch nella gerarchia di dominanza","d) entrambi gli alleli si esprimono sempre in codominanza","e) nessuno dei due, perché il genotipo determina necessariamente un fenotipo intermedio"],"risposta_esatta":"c) cch, perché precede ch nella gerarchia di dominanza","spiegazione_esatta":"La serie di dominanza riportata per il locus del colore del pelo dei conigli è c+ > cch > ch > c. In un individuo cch ch, l'allele cch prevale su ch.","spiegazione_integrativa":"La gerarchia permette di prevedere quale allele si manifesta quando due varianti diverse sono presenti nello stesso individuo. La domanda non richiede di dedurre una tonalità specifica del mantello.","suggerimenti_trucchi":"Leggi la serie da sinistra a destra: l'allele più a sinistra domina quelli che seguono.","argomento_approfondimento":"Estensioni della genetica mendeliana: gerarchia di dominanza degli alleli del coniglio"},{"id_domanda":407,"materia":"BIOLOGIA APPLICATA E GENETICA","testo_domanda":"Nel coniglio himalayano, il pelo è più scuro alle estremità del corpo perché:","opzioni":["a) la temperatura più elevata delle estremità attiva la tirosinasi e aumenta la produzione di pigmento","b) la temperatura più bassa delle estremità consente alla tirosinasi di rimanere attiva, favorendo la produzione di pigmento","c) la temperatura modifica la sequenza del DNA nelle cellule del pelo","d) la tirosinasi è prodotta esclusivamente nelle cellule delle estremità","e) il pigmento viene trasportato soltanto nelle regioni corporee più calde"],"risposta_esatta":"b) la temperatura più bassa delle estremità consente alla tirosinasi di rimanere attiva, favorendo la produzione di pigmento","spiegazione_esatta":"Nelle estremità del coniglio himalayano la temperatura è inferiore rispetto al resto del corpo. La tirosinasi, enzima coinvolto nella produzione del pigmento, viene inattivata dall'aumento della temperatura; nelle zone più fredde può quindi rimanere attiva e favorire la colorazione scura.","spiegazione_integrativa":"L'esempio mostra che l'ambiente può modulare l'espressione fenotipica senza modificare la sequenza del genotipo: la diversa temperatura locale influenza l'attività dell'enzima.","suggerimenti_trucchi":"Himalayano: estremità più fredde, tirosinasi attiva, maggiore pigmentazione.","argomento_approfondimento":"Interazione genotipo-ambiente: effetto della temperatura sulla tirosinasi"},{"id_domanda":408,"materia":"BIOLOGIA APPLICATA E GENETICA","testo_domanda":"Nel modello di epistasi illustrato per il colore del pelo dei Labrador, che cosa accade quando il genotipo al locus E è ee?","opzioni":["a) il gene B diventa indipendente da ogni altra interazione genica","b) l'allele B prevale sempre sull'allele e","c) il genotipo ee blocca l'espressione del gene B, qualunque sia la combinazione allelica presente al locus B","d) i geni E e B si trovano necessariamente sullo stesso locus","e) entrambi i geni vengono eliminati dal genoma"],"risposta_esatta":"c) il genotipo ee blocca l'espressione del gene B, qualunque sia la combinazione allelica presente al locus B","spiegazione_esatta":"Nel modello riportato, il gene E controlla la deposizione del pigmento e il gene B ne determina il tipo. Il genotipo ee impedisce l'espressione del gene B: E è quindi epistatico su B, mentre B è ipostatico.","spiegazione_integrativa":"L'epistasi è un'interazione tra loci differenti in cui gli alleli di un locus mascherano o inibiscono l'espressione di un altro locus. La domanda verifica il rapporto tra i due geni senza basarsi sulla denominazione del colore, che nella slide presenta un'incongruenza tra testo e figura.","suggerimenti_trucchi":"Epistatico = il gene che maschera; ipostatico = il gene la cui espressione viene mascherata.","argomento_approfondimento":"Estensioni della genetica mendeliana: epistasi nei Labrador"},{"id_domanda":409,"materia":"BIOLOGIA APPLICATA E GENETICA","testo_domanda":"Come viene definita l'ereditarietà di un gene localizzato nei tratti di totale omologia tra i cromosomi X e Y?","opzioni":["a) autosomica recessiva","b) X-linked recessiva","c) Y-linked oloandrica","d) pseudoautosomale","e) mitocondriale"],"risposta_esatta":"d) pseudoautosomale","spiegazione_esatta":"Le slide definiscono pseudoautosomale l'ereditarietà dei geni localizzati nei tratti di totale omologia tra i cromosomi X e Y.","spiegazione_integrativa":"Le regioni omologhe consentono l'appaiamento dei cromosomi X e Y durante la meiosi e possono essere sede di ricombinazione. I geni localizzati nei tratti differenziali sono invece distinti come X-linked o Y-linked.","suggerimenti_trucchi":"Pseudoautosomale richiama le regioni omologhe condivise da X e Y.","argomento_approfondimento":"Ereditarietà legata al sesso: regioni pseudoautosomiche"},{"id_domanda":410,"materia":"BIOLOGIA APPLICATA E GENETICA","testo_domanda":"Quale andamento della distribuzione fenotipica è associato nelle slide all'ereditarietà poligenica?","opzioni":["a) una variazione esclusivamente discontinua, con due soli fenotipi possibili","b) una variazione continua, con una distribuzione dei fenotipi che può assumere una forma a campana","c) un rapporto fenotipico sempre uguale a 3:1","d) la comparsa di un unico fenotipo in tutta la F2","e) l'assenza di variabilità tra gli individui della stessa generazione"],"risposta_esatta":"b) una variazione continua, con una distribuzione dei fenotipi che può assumere una forma a campana","spiegazione_esatta":"I caratteri poligenici sono controllati da più coppie alleliche. Le slide associano a questa modalità una variabilità fenotipica continua e, in F2, una distribuzione che può assumere un andamento a campana.","spiegazione_integrativa":"I caratteri monogenici sono presentati in contrapposizione come caratteri a variazione discontinua. L'aumento del numero di geni coinvolti consente una gamma più ampia di combinazioni e fenotipi intermedi.","suggerimenti_trucchi":"Poligenico: molti geni, molte possibili combinazioni e variazione continua.","argomento_approfondimento":"Ereditarietà poligenica: variazione continua e distribuzione fenotipica"},{"id_domanda":411,"materia":"BIOLOGIA APPLICATA E GENETICA","testo_domanda":"Perché il peso corporeo è presentato nelle slide come un carattere multifattoriale?","opzioni":["a) perché dipende esclusivamente dal numero di calorie introdotte","b) perché è determinato da un solo gene e non risente dell'ambiente","c) perché deriva dall'interazione tra una componente genetica poligenica e fattori ambientali, come abitudini alimentari e stile di vita","d) perché viene trasmesso soltanto attraverso il cromosoma X","e) perché non presenta alcuna variabilità tra individui"],"risposta_esatta":"c) perché deriva dall'interazione tra una componente genetica poligenica e fattori ambientali, come abitudini alimentari e stile di vita","spiegazione_esatta":"Le slide includono il peso corporeo tra i caratteri multifattoriali: la manifestazione dipende dall'interazione di più fattori genetici con fattori ambientali, tra cui abitudini alimentari e stile di vita.","spiegazione_integrativa":"Un regime alimentare ipercalorico non produce necessariamente lo stesso esito in tutte le persone. La diversa predisposizione genetica e l'interazione con l'ambiente contribuiscono alla variabilità del fenotipo.","suggerimenti_trucchi":"Multifattoriale = più geni + ambiente; non confonderlo con un carattere determinato da un solo gene.","argomento_approfondimento":"Ereditarietà multifattoriale: peso corporeo e fattori ambientali"},{"id_domanda":412,"materia":"BIOLOGIA APPLICATA E GENETICA","testo_domanda":"Secondo lo schema sul peso corporeo, quali sono rispettivamente le sedi cromosomiche indicate per il gene della leptina e per quello del suo recettore?","opzioni":["a) 1p31 e 7q31.1","b) 7q31.1 e 1p31","c) Xp22 e Yq11","d) 7p31 e 1q31","e) 1q31 e 7p31"],"risposta_esatta":"b) 7q31.1 e 1p31","spiegazione_esatta":"Nello schema delle slide, il gene della leptina è indicato in 7q31.1 e il gene del suo recettore in 1p31.","spiegazione_integrativa":"La slide collega l'equilibrio tra sintesi della leptina e del suo recettore alla regolazione del peso corporeo, insieme al contributo dei fattori genetici e ambientali.","suggerimenti_trucchi":"Ricorda l'ordine richiesto: prima LEP (7q31.1), poi il recettore (1p31).","argomento_approfondimento":"Ereditarietà multifattoriale: leptina e recettore della leptina"},{"id_domanda":413,"materia":"BIOLOGIA APPLICATA E GENETICA","testo_domanda":"L'anemia falciforme è citata nelle slide come esempio di pleiotropia perché:","opzioni":["a) più geni indipendenti determinano sempre un unico carattere senza influenze ambientali","b) una mutazione in un singolo gene può produrre effetti multipli sul fenotipo","c) due alleli diversi si esprimono entrambi nell'eterozigote","d) un gene localizzato sul cromosoma Y viene trasmesso a tutti i figli maschi","e) mutazioni in geni differenti causano necessariamente manifestazioni cliniche diverse"],"risposta_esatta":"b) una mutazione in un singolo gene può produrre effetti multipli sul fenotipo","spiegazione_esatta":"La pleiotropia si verifica quando una mutazione in un singolo gene produce effetti multipli sul fenotipo. Le slide riportano l'anemia falciforme tra gli esempi e richiamano una mutazione missenso nel gene della beta-globina.","spiegazione_integrativa":"La pleiotropia riguarda un gene che influenza più aspetti fenotipici; è diversa dall'ereditarietà poligenica, nella quale più geni contribuiscono a un carattere.","suggerimenti_trucchi":"Pleiotropia: un singolo gene, molteplici effetti fenotipici.","argomento_approfondimento":"Pleiotropia: anemia falciforme e mutazione della beta-globina"},{"id_domanda":414,"materia":"BIOLOGIA APPLICATA E GENETICA","testo_domanda":"Nel test cross, un individuo con fenotipo dominante e genotipo ignoto viene incrociato con un omozigote recessivo (aa). Se nella progenie compare almeno un individuo con fenotipo recessivo, quale genotipo aveva l'individuo esaminato?","opzioni":["a) AA","b) aa","c) Aa","d) AABb","e) il genotipo non può essere dedotto dal risultato"],"risposta_esatta":"c) Aa","spiegazione_esatta":"Il genitore recessivo aa trasmette sempre l'allele a. Per ottenere un figlio aa, anche l'individuo esaminato deve aver trasmesso un allele a; poiché ha fenotipo dominante, il suo genotipo è Aa.","spiegazione_integrativa":"Il test cross distingue un omozigote dominante (AA) da un eterozigote (Aa). La comparsa di prole recessiva dimostra la presenza dell'allele recessivo nell'individuo a fenotipo dominante.","suggerimenti_trucchi":"Nel test cross, un discendente recessivo rivela che il genitore a fenotipo dominante era eterozigote.","argomento_approfondimento":"Genetica mendeliana: interpretazione dei risultati del test cross"}]
+[
+  {
+    "id_domanda": 405,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nel locus c che contribuisce al colore del pelo dei conigli, si parla di allelia multipla perché:",
+    "opzioni": [
+      "a) ogni coniglio possiede contemporaneamente quattro alleli diversi dello stesso gene",
+      "b) nella popolazione sono presenti più di due forme alleliche alternative dello stesso gene",
+      "c) il colore del pelo è determinato da quattro geni localizzati su cromosomi diversi",
+      "d) ciascun individuo può trasmettere tutti gli alleli presenti nella popolazione",
+      "e) gli alleli occupano loci differenti sullo stesso cromosoma"
+    ],
+    "risposta_esatta": "b) nella popolazione sono presenti più di due forme alleliche alternative dello stesso gene",
+    "spiegazione_esatta": "L'allelia multipla si verifica quando, nella popolazione, per uno stesso locus genico sono presenti più di due alleli alternativi.",
+    "spiegazione_integrativa": "La condizione riguarda la variabilità allelica osservata nella popolazione. Un singolo individuo diploide possiede comunque al massimo due alleli per quel locus, uno ereditato da ciascun genitore.",
+    "suggerimenti_trucchi": "Più di due alleli nella popolazione, ma non più di due copie del locus in un singolo individuo diploide.",
+    "argomento_approfondimento": "Estensioni della genetica mendeliana: allelia multipla nei conigli"
+  },
+  {
+    "id_domanda": 406,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nel locus c del colore del pelo dei conigli, la gerarchia di dominanza è c+ > cch > ch > c. Quale allele prevale nel genotipo cch ch?",
+    "opzioni": [
+      "a) ch, perché è dominante rispetto a cch",
+      "b) c, perché è l'allele più recessivo della serie",
+      "c) cch, perché precede ch nella gerarchia di dominanza",
+      "d) entrambi gli alleli si esprimono sempre in codominanza",
+      "e) nessuno dei due, perché il genotipo determina necessariamente un fenotipo intermedio"
+    ],
+    "risposta_esatta": "c) cch, perché precede ch nella gerarchia di dominanza",
+    "spiegazione_esatta": "La serie di dominanza per il locus del colore del pelo dei conigli è c+ > cch > ch > c. In un individuo cch ch, l'allele cch prevale su ch.",
+    "spiegazione_integrativa": "La gerarchia permette di prevedere quale allele si manifesta quando due varianti diverse sono presenti nello stesso individuo.",
+    "suggerimenti_trucchi": "Leggi la serie da sinistra a destra: l'allele più a sinistra domina quelli che seguono.",
+    "argomento_approfondimento": "Estensioni della genetica mendeliana: gerarchia di dominanza degli alleli del coniglio"
+  },
+  {
+    "id_domanda": 407,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nel coniglio himalayano, il pelo è più scuro alle estremità del corpo perché:",
+    "opzioni": [
+      "a) la temperatura più elevata delle estremità attiva la tirosinasi e aumenta la produzione di pigmento",
+      "b) la temperatura più bassa delle estremità consente alla tirosinasi di rimanere attiva, favorendo la produzione di pigmento",
+      "c) la temperatura modifica la sequenza del DNA nelle cellule del pelo",
+      "d) la tirosinasi è prodotta esclusivamente nelle cellule delle estremità",
+      "e) il pigmento viene trasportato soltanto nelle regioni corporee più calde"
+    ],
+    "risposta_esatta": "b) la temperatura più bassa delle estremità consente alla tirosinasi di rimanere attiva, favorendo la produzione di pigmento",
+    "spiegazione_esatta": "Nelle estremità del coniglio himalayano la temperatura è inferiore rispetto al resto del corpo. La tirosinasi, enzima coinvolto nella produzione del pigmento, viene inattivata dall'aumento della temperatura; nelle zone più fredde può quindi rimanere attiva e favorire la colorazione scura.",
+    "spiegazione_integrativa": "L'esempio mostra che l'ambiente può modulare l'espressione fenotipica senza modificare la sequenza del genotipo: la diversa temperatura locale influenza l'attività dell'enzima.",
+    "suggerimenti_trucchi": "Himalayano: estremità più fredde, tirosinasi attiva, maggiore pigmentazione.",
+    "argomento_approfondimento": "Interazione genotipo-ambiente: effetto della temperatura sulla tirosinasi"
+  },
+  {
+    "id_domanda": 408,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nell'epistasi che controlla il colore del pelo dei Labrador, che cosa accade quando il genotipo al locus E è ee?",
+    "opzioni": [
+      "a) il gene B diventa indipendente da ogni altra interazione genica",
+      "b) l'allele B prevale sempre sull'allele e",
+      "c) il genotipo ee blocca l'espressione del gene B, qualunque sia la combinazione allelica presente al locus B",
+      "d) i geni E e B si trovano necessariamente sullo stesso locus",
+      "e) entrambi i geni vengono eliminati dal genoma"
+    ],
+    "risposta_esatta": "c) il genotipo ee blocca l'espressione del gene B, qualunque sia la combinazione allelica presente al locus B",
+    "spiegazione_esatta": "Il gene E controlla la deposizione del pigmento e il gene B ne determina il tipo. Il genotipo ee impedisce l'espressione del gene B: E è quindi epistatico su B, mentre B è ipostatico.",
+    "spiegazione_integrativa": "L'epistasi è un'interazione tra loci differenti in cui gli alleli di un locus mascherano o inibiscono l'espressione di un altro locus. Il Labrador con genotipo ee ha il mantello giallo.",
+    "suggerimenti_trucchi": "Epistatico = il gene che maschera; ipostatico = il gene la cui espressione viene mascherata.",
+    "argomento_approfondimento": "Estensioni della genetica mendeliana: epistasi nei Labrador"
+  },
+  {
+    "id_domanda": 409,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Come viene definita l'ereditarietà di un gene localizzato nei tratti di totale omologia tra i cromosomi X e Y?",
+    "opzioni": [
+      "a) autosomica recessiva",
+      "b) X-linked recessiva",
+      "c) Y-linked oloandrica",
+      "d) pseudoautosomale",
+      "e) mitocondriale"
+    ],
+    "risposta_esatta": "d) pseudoautosomale",
+    "spiegazione_esatta": "Si definisce pseudoautosomale, o pseudoautosomica, l'ereditarietà dei geni localizzati nei tratti di totale omologia tra i cromosomi X e Y.",
+    "spiegazione_integrativa": "Le regioni omologhe consentono l'appaiamento dei cromosomi X e Y durante la meiosi e possono essere sede di ricombinazione. I geni localizzati nei tratti differenziali sono invece distinti come X-linked o Y-linked.",
+    "suggerimenti_trucchi": "Pseudoautosomale richiama le regioni omologhe condivise da X e Y.",
+    "argomento_approfondimento": "Ereditarietà legata al sesso: regioni pseudoautosomiche"
+  },
+  {
+    "id_domanda": 410,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale andamento della distribuzione fenotipica caratterizza l'ereditarietà poligenica?",
+    "opzioni": [
+      "a) una variazione esclusivamente discontinua, con due soli fenotipi possibili",
+      "b) una variazione continua, con una distribuzione dei fenotipi che può assumere una forma a campana",
+      "c) un rapporto fenotipico sempre uguale a 3:1",
+      "d) la comparsa di un unico fenotipo in tutta la F2",
+      "e) l'assenza di variabilità tra gli individui della stessa generazione"
+    ],
+    "risposta_esatta": "b) una variazione continua, con una distribuzione dei fenotipi che può assumere una forma a campana",
+    "spiegazione_esatta": "I caratteri poligenici sono controllati da più coppie alleliche. La variabilità fenotipica è continua e, in F2, la distribuzione può assumere un andamento a campana.",
+    "spiegazione_integrativa": "I caratteri monogenici hanno invece una variazione discontinua. L'aumento del numero di geni coinvolti consente una gamma più ampia di combinazioni e fenotipi intermedi.",
+    "suggerimenti_trucchi": "Poligenico: molti geni, molte possibili combinazioni e variazione continua.",
+    "argomento_approfondimento": "Ereditarietà poligenica: variazione continua e distribuzione fenotipica"
+  },
+  {
+    "id_domanda": 411,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Perché il peso corporeo è un carattere multifattoriale?",
+    "opzioni": [
+      "a) perché dipende esclusivamente dal numero di calorie introdotte",
+      "b) perché è determinato da un solo gene e non risente dell'ambiente",
+      "c) perché deriva dall'interazione tra una componente genetica poligenica e fattori ambientali, come abitudini alimentari e stile di vita",
+      "d) perché viene trasmesso soltanto attraverso il cromosoma X",
+      "e) perché non presenta alcuna variabilità tra individui"
+    ],
+    "risposta_esatta": "c) perché deriva dall'interazione tra una componente genetica poligenica e fattori ambientali, come abitudini alimentari e stile di vita",
+    "spiegazione_esatta": "Il peso corporeo è un carattere multifattoriale: dipende dall'interazione di più fattori genetici con fattori ambientali, tra cui abitudini alimentari e stile di vita.",
+    "spiegazione_integrativa": "Un regime alimentare ipercalorico non produce necessariamente lo stesso esito in tutte le persone. La diversa predisposizione genetica e l'interazione con l'ambiente contribuiscono alla variabilità del fenotipo.",
+    "suggerimenti_trucchi": "Multifattoriale = più geni + ambiente; non confonderlo con un carattere determinato da un solo gene.",
+    "argomento_approfondimento": "Ereditarietà multifattoriale: peso corporeo e fattori ambientali"
+  },
+  {
+    "id_domanda": 412,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Su quali bracci cromosomici si trovano, rispettivamente, il gene della leptina e quello del suo recettore?",
+    "opzioni": [
+      "a) 1p e 7q",
+      "b) 7q e 1p",
+      "c) Xp e Yq",
+      "d) 7p e 1q",
+      "e) 1q e 7p"
+    ],
+    "risposta_esatta": "b) 7q e 1p",
+    "spiegazione_esatta": "Il gene della leptina si trova sul braccio lungo del cromosoma 7 (7q), quello del suo recettore sul braccio corto del cromosoma 1 (1p).",
+    "spiegazione_integrativa": "L'equilibrio tra la leptina e il suo recettore contribuisce a regolare il peso corporeo, insieme ad altri geni e ai fattori ambientali.",
+    "suggerimenti_trucchi": "Ricorda l'ordine richiesto: prima la leptina (7q), poi il recettore (1p).",
+    "argomento_approfondimento": "Ereditarietà multifattoriale: leptina e recettore della leptina"
+  },
+  {
+    "id_domanda": 413,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "L'anemia falciforme è un esempio di pleiotropia perché:",
+    "opzioni": [
+      "a) più geni indipendenti determinano sempre un unico carattere senza influenze ambientali",
+      "b) una mutazione in un singolo gene può produrre effetti multipli sul fenotipo",
+      "c) due alleli diversi si esprimono entrambi nell'eterozigote",
+      "d) un gene localizzato sul cromosoma Y viene trasmesso a tutti i figli maschi",
+      "e) mutazioni in geni differenti causano necessariamente manifestazioni cliniche diverse"
+    ],
+    "risposta_esatta": "b) una mutazione in un singolo gene può produrre effetti multipli sul fenotipo",
+    "spiegazione_esatta": "La pleiotropia si verifica quando una mutazione in un singolo gene produce effetti multipli sul fenotipo. Nell'anemia falciforme una sola mutazione missenso del gene della beta-globina danneggia più organi.",
+    "spiegazione_integrativa": "La pleiotropia riguarda un gene che influenza più aspetti fenotipici; è diversa dall'ereditarietà poligenica, nella quale più geni contribuiscono a un carattere.",
+    "suggerimenti_trucchi": "Pleiotropia: un singolo gene, molteplici effetti fenotipici.",
+    "argomento_approfondimento": "Pleiotropia: anemia falciforme e mutazione della beta-globina"
+  },
+  {
+    "id_domanda": 414,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nel test cross, un individuo con fenotipo dominante e genotipo ignoto viene incrociato con un omozigote recessivo (aa). Se nella progenie compare almeno un individuo con fenotipo recessivo, quale genotipo aveva l'individuo esaminato?",
+    "opzioni": [
+      "a) AA",
+      "b) aa",
+      "c) Aa",
+      "d) AABb",
+      "e) il genotipo non può essere dedotto dal risultato"
+    ],
+    "risposta_esatta": "c) Aa",
+    "spiegazione_esatta": "Il genitore recessivo aa trasmette sempre l'allele a. Per ottenere un figlio aa, anche l'individuo esaminato deve aver trasmesso un allele a; poiché ha fenotipo dominante, il suo genotipo è Aa.",
+    "spiegazione_integrativa": "Il test cross distingue un omozigote dominante (AA) da un eterozigote (Aa). La comparsa di prole recessiva dimostra la presenza dell'allele recessivo nell'individuo a fenotipo dominante.",
+    "suggerimenti_trucchi": "Nel test cross, un discendente recessivo rivela che il genitore a fenotipo dominante era eterozigote.",
+    "argomento_approfondimento": "Genetica mendeliana: interpretazione dei risultati del test cross"
+  }
+]

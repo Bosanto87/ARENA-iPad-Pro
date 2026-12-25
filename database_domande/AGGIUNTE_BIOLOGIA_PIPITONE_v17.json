@@ -1,0 +1,3164 @@
+[
+  {
+    "id_domanda": 415,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Il cariotipo 47,XY,+21 indica:",
+    "opzioni": [
+      "A) un maschio con una traslocazione del cromosoma 21",
+      "B) un maschio con trisomia del cromosoma 21",
+      "C) una femmina con trisomia del cromosoma 21",
+      "D) un maschio con 21 cromosomi in più del normale",
+      "E) un maschio con monosomia del cromosoma 21"
+    ],
+    "risposta_esatta": "B) un maschio con trisomia del cromosoma 21",
+    "spiegazione_esatta": "Nella formula, 47 è il numero totale dei cromosomi, XY indica il sesso maschile e +21 segnala un cromosoma 21 in più. È il cariotipo di un maschio con sindrome di Down.",
+    "spiegazione_integrativa": "Nella femmina la stessa condizione si scrive 47,XX,+21. Una monosomia avrebbe 45 cromosomi e il segno «−».",
+    "suggerimenti_trucchi": "Leggi la formula in tre passi: quanti cromosomi, quale sesso, quale cromosoma in più o in meno.",
+    "argomento_approfondimento": "Cariotipo: trisomia 21"
+  },
+  {
+    "id_domanda": 416,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale cariotipo corrisponde alla sindrome di Klinefelter?",
+    "opzioni": [
+      "A) 47,XY,+18",
+      "B) 47,XYY",
+      "C) 45,X",
+      "D) 47,XXY",
+      "E) 47,XXX"
+    ],
+    "risposta_esatta": "D) 47,XXY",
+    "spiegazione_esatta": "La sindrome di Klinefelter è dovuta a un cromosoma X in più in un maschio: il cariotipo più frequente è 47,XXY.",
+    "spiegazione_integrativa": "45,X è la sindrome di Turner, 47,XXX la tripla X, 47,XY,+18 la sindrome di Edwards in un maschio.",
+    "suggerimenti_trucchi": "Klinefelter: c'è la Y, quindi è un maschio, ma con una X di troppo.",
+    "argomento_approfondimento": "Aneuploidie dei cromosomi sessuali: Klinefelter"
+  },
+  {
+    "id_domanda": 417,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Due genitori sani, entrambi portatori (Aa) di una malattia autosomica recessiva, aspettano un figlio. Qual è la probabilità che sia affetto?",
+    "opzioni": [
+      "A) 0%",
+      "B) 25%",
+      "C) 50%",
+      "D) 75%",
+      "E) 100%"
+    ],
+    "risposta_esatta": "B) 25%",
+    "spiegazione_esatta": "Ogni genitore trasmette l'allele a con probabilità 1/2. La probabilità di un figlio aa è 1/2 × 1/2 = 1/4, cioè il 25%.",
+    "spiegazione_integrativa": "Il 50% è la probabilità di avere un figlio portatore, il 75% quella di avere un figlio non affetto. Il rischio è lo stesso a ogni gravidanza.",
+    "suggerimenti_trucchi": "Disegna il quadrato di Punnett: una sola casella su quattro è aa.",
+    "argomento_approfondimento": "Probabilità ereditaria: autosomica recessiva"
+  },
+  {
+    "id_domanda": 418,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Un uomo emofilico e una donna sana non portatrice hanno dei figli. Che cosa ci si aspetta?",
+    "opzioni": [
+      "A) Tutte le figlie emofiliche e tutti i figli maschi sani",
+      "B) Tutti i figli sani e nessuna figlia portatrice dell'allele",
+      "C) Tutti i figli maschi emofilici e le figlie sane non portatrici",
+      "D) Tutte le figlie portatrici e tutti i figli maschi sani",
+      "E) Metà dei figli maschi emofilici e metà delle figlie portatrici"
+    ],
+    "risposta_esatta": "D) Tutte le figlie portatrici e tutti i figli maschi sani",
+    "spiegazione_esatta": "Il padre trasmette il suo unico cromosoma X, con l'allele mutato, a tutte le figlie e il cromosoma Y a tutti i maschi. Le figlie sono quindi portatrici e i maschi sono sani.",
+    "spiegazione_integrativa": "L'ultima alternativa descrive l'incrocio opposto, cioè madre portatrice e padre sano.",
+    "suggerimenti_trucchi": "Segui l'X del padre: va soltanto alle figlie.",
+    "argomento_approfondimento": "Ereditarietà recessiva legata all'X: emofilia"
+  },
+  {
+    "id_domanda": 419,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Si parla di allelia multipla quando:",
+    "opzioni": [
+      "A) per uno stesso locus esistono più di due alleli nella popolazione",
+      "B) più geni diversi controllano insieme lo stesso carattere",
+      "C) un carattere dipende da geni posti su cromosomi diversi",
+      "D) due alleli si esprimono entrambi nell'individuo eterozigote",
+      "E) un individuo possiede più di due alleli per lo stesso gene"
+    ],
+    "risposta_esatta": "A) per uno stesso locus esistono più di due alleli nella popolazione",
+    "spiegazione_esatta": "L'allelia multipla riguarda la popolazione: per lo stesso locus esistono più di due alleli, come I^A, I^B e i nel sistema AB0.",
+    "spiegazione_integrativa": "Ogni individuo diploide ne possiede comunque al massimo due. Più geni per un carattere definiscono la poligenia; due alleli espressi insieme, la codominanza.",
+    "suggerimenti_trucchi": "Conta gli alleli nella popolazione, non nel singolo individuo.",
+    "argomento_approfondimento": "Allelia multipla"
+  },
+  {
+    "id_domanda": 420,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "L'epistasi è:",
+    "opzioni": [
+      "A) la comparsa di un fenotipo intermedio nell'individuo eterozigote",
+      "B) la trasmissione di un carattere soltanto per via materna",
+      "C) l'azione di un gene che maschera l'espressione di un gene diverso",
+      "D) lo scambio di segmenti tra cromosomi omologhi in meiosi",
+      "E) l'interazione tra due alleli dello stesso locus in un eterozigote"
+    ],
+    "risposta_esatta": "C) l'azione di un gene che maschera l'espressione di un gene diverso",
+    "spiegazione_esatta": "Nell'epistasi gli alleli di un gene mascherano l'espressione di un altro gene, che si trova in un locus diverso.",
+    "spiegazione_integrativa": "La dominanza, invece, riguarda due alleli dello stesso locus. Esempi di epistasi sono il mantello del Labrador e il fenotipo Bombay.",
+    "suggerimenti_trucchi": "Epistasi: due geni. Dominanza: due alleli dello stesso gene.",
+    "argomento_approfondimento": "Epistasi"
+  },
+  {
+    "id_domanda": 421,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Perché dal fenotipo non è sempre possibile risalire al genotipo?",
+    "opzioni": [
+      "A) Perché omozigoti dominanti ed eterozigoti hanno lo stesso fenotipo",
+      "B) Perché ogni individuo possiede un solo allele per ciascun gene",
+      "C) Perché il genotipo cambia nel corso della vita dell'individuo",
+      "D) Perché gli alleli recessivi non vengono mai trasmessi ai figli",
+      "E) Perché il fenotipo dipende soltanto da fattori ambientali"
+    ],
+    "risposta_esatta": "A) Perché omozigoti dominanti ed eterozigoti hanno lo stesso fenotipo",
+    "spiegazione_esatta": "Con dominanza completa l'eterozigote ha lo stesso fenotipo dell'omozigote dominante, perché l'allele recessivo è mascherato.",
+    "spiegazione_integrativa": "Per distinguere i due genotipi si usa il reincrocio con un omozigote recessivo.",
+    "suggerimenti_trucchi": "Pensa alla cavia a pelo nero: può avere uno oppure due alleli dominanti.",
+    "argomento_approfondimento": "Genotipo e fenotipo"
+  },
+  {
+    "id_domanda": 422,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Tra i portatori di una mutazione dominante, solo l'80% manifesta la malattia. Questo indica:",
+    "opzioni": [
+      "A) espressività variabile",
+      "B) eterogeneità allelica",
+      "C) penetranza completa",
+      "D) codominanza",
+      "E) penetranza incompleta"
+    ],
+    "risposta_esatta": "E) penetranza incompleta",
+    "spiegazione_esatta": "La penetranza è la percentuale di portatori di un genotipo che ne manifestano il fenotipo. Se è inferiore al 100% si dice incompleta: qui è dell'80%.",
+    "spiegazione_integrativa": "L'espressività variabile riguarda invece il grado con cui il carattere si manifesta in chi lo presenta.",
+    "suggerimenti_trucchi": "Una percentuale di persone che si ammalano parla di penetranza; una differenza di gravità, di espressività.",
+    "argomento_approfondimento": "Penetranza incompleta"
+  },
+  {
+    "id_domanda": 423,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Le talassemie sono malattie ereditarie caratterizzate da:",
+    "opzioni": [
+      "a) sintesi ridotta o assente di una o più catene globiniche",
+      "b) sostituzione di un amminoacido che fa polimerizzare l'emoglobina",
+      "c) carenza di un fattore necessario alla coagulazione del sangue",
+      "d) incapacità dei globuli rossi di esporre gli antigeni di gruppo",
+      "e) produzione eccessiva di emoglobina normale nel midollo osseo"
+    ],
+    "risposta_esatta": "a) sintesi ridotta o assente di una o più catene globiniche",
+    "spiegazione_esatta": "Nelle talassemie la sintesi di una o più catene dell'emoglobina è ridotta o assente. La malattia prende il nome dalla catena che manca: α-talassemia o β-talassemia.",
+    "spiegazione_integrativa": "È un difetto di quantità. Nell'anemia falciforme, invece, la catena β è prodotta ma ha un amminoacido diverso.",
+    "suggerimenti_trucchi": "Talassemia: quanta catena. Falcemia: quale catena.",
+    "argomento_approfondimento": "Talassemie: definizione"
+  },
+  {
+    "id_domanda": 424,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nelle talassemie i globuli rossi sono tipicamente:",
+    "opzioni": [
+      "a) grandi e ricchi di emoglobina",
+      "b) piccoli e poveri di emoglobina",
+      "c) normali per volume e colore",
+      "d) grandi e privi di emoglobina",
+      "e) piccoli e ricchi di emoglobina"
+    ],
+    "risposta_esatta": "b) piccoli e poveri di emoglobina",
+    "spiegazione_esatta": "Si forma poca emoglobina: i globuli rossi sono piccoli (microcitici) e poveri di colore (ipocromici).",
+    "spiegazione_integrativa": "L'anemia si definisce perciò microcitica e ipocromica.",
+    "suggerimenti_trucchi": "Micro = piccolo; ipo-cromico = poco colore.",
+    "argomento_approfondimento": "Talassemie: caratteri dell'anemia"
+  },
+  {
+    "id_domanda": 425,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale associazione tra geni globinici e cromosoma è corretta?",
+    "opzioni": [
+      "a) Geni di tipo α: cromosoma 16; geni di tipo β: cromosoma 11",
+      "b) Geni di tipo α: cromosoma 11; geni di tipo β: cromosoma 16",
+      "c) Geni di tipo α: cromosoma 13; geni di tipo β: cromosoma 21",
+      "d) Geni di tipo α e di tipo β: entrambi sul cromosoma 11",
+      "e) Geni di tipo α e di tipo β: entrambi sul cromosoma X"
+    ],
+    "risposta_esatta": "a) Geni di tipo α: cromosoma 16; geni di tipo β: cromosoma 11",
+    "spiegazione_esatta": "I geni di tipo α (ζ e α) sono riuniti sul cromosoma 16, quelli di tipo β (ε, γ, δ e β) sul cromosoma 11.",
+    "spiegazione_integrativa": "Entrambi i cromosomi sono autosomi: per questo le talassemie si trasmettono con modalità autosomica.",
+    "suggerimenti_trucchi": "L'alfabeto va al contrario dei numeri: α ha il numero più alto, 16.",
+    "argomento_approfondimento": "Geni globinici: localizzazione"
+  },
+  {
+    "id_domanda": 426,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "L'emoglobina fetale (HbF) è formata dalle catene:",
+    "opzioni": [
+      "a) α₂β₂",
+      "b) α₂δ₂",
+      "c) α₂γ₂",
+      "d) ζ₂ε₂",
+      "e) β₄"
+    ],
+    "risposta_esatta": "c) α₂γ₂",
+    "spiegazione_esatta": "L'HbF è formata da due catene α e due catene γ. Prevale durante la vita fetale; nell'adulto è meno dell'1%.",
+    "spiegazione_integrativa": "α₂β₂ è l'HbA, α₂δ₂ l'HbA2, ζ₂ε₂ un'emoglobina embrionale. β₄ è l'HbH, un tetramero anomalo.",
+    "suggerimenti_trucchi": "F come fetale: accanto ad α c'è γ.",
+    "argomento_approfondimento": "Emoglobine umane: HbF"
+  },
+  {
+    "id_domanda": 427,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale emoglobina rappresenta circa il 97% del totale nell'adulto sano?",
+    "opzioni": [
+      "a) HbA2 (α₂δ₂)",
+      "b) HbF (α₂γ₂)",
+      "c) HbH (β₄)",
+      "d) HbA (α₂β₂)",
+      "e) Hb Bart (γ₄)"
+    ],
+    "risposta_esatta": "d) HbA (α₂β₂)",
+    "spiegazione_esatta": "Nell'adulto l'HbA, formata da due catene α e due catene β, è circa il 97% dell'emoglobina.",
+    "spiegazione_integrativa": "L'HbA2 è il 2-3% e l'HbF meno dell'1%. HbH e Hb Bart compaiono nelle α-talassemie.",
+    "suggerimenti_trucchi": "La forma più abbondante nell'Adulto è la A, senza numeri.",
+    "argomento_approfondimento": "Emoglobine umane: adulto"
+  },
+  {
+    "id_domanda": 428,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quanti geni funzionanti per la catena α dell'emoglobina possiede normalmente un individuo diploide?",
+    "opzioni": [
+      "a) Uno",
+      "b) Due",
+      "c) Tre",
+      "d) Quattro",
+      "e) Otto"
+    ],
+    "risposta_esatta": "d) Quattro",
+    "spiegazione_esatta": "Ogni cromosoma 16 porta due geni, α1 e α2. Poiché i cromosomi 16 sono due, i geni α sono in tutto quattro.",
+    "spiegazione_integrativa": "Il gene β, invece, è uno solo per ciascun cromosoma 11: gli alleli β sono quindi due.",
+    "suggerimenti_trucchi": "Due geni per cromosoma, due cromosomi.",
+    "argomento_approfondimento": "α-talassemie: numero di geni"
+  },
+  {
+    "id_domanda": 429,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "La delezione di un solo gene α su quattro determina di norma:",
+    "opzioni": [
+      "a) una condizione silente, senza sintomi",
+      "b) una grave anemia presente dalla nascita",
+      "c) l'idrope fetale con morte in utero",
+      "d) la malattia da HbH con splenomegalia",
+      "e) il morbo di Cooley dopo la nascita"
+    ],
+    "risposta_esatta": "a) una condizione silente, senza sintomi",
+    "spiegazione_esatta": "Con tre geni α funzionanti la produzione di catene α resta quasi sufficiente: il soggetto è un portatore silente.",
+    "spiegazione_integrativa": "La gravità cresce con il numero di geni persi: due danno il tratto talassemico, tre la malattia da HbH, quattro l'idrope fetale.",
+    "suggerimenti_trucchi": "Più geni α mancano, più la forma è grave.",
+    "argomento_approfondimento": "α-talassemie: portatore silente"
+  },
+  {
+    "id_domanda": 430,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nella malattia da HbH, dovuta alla perdita di tre geni α, l'emoglobina anomala è formata da:",
+    "opzioni": [
+      "a) quattro catene α",
+      "b) quattro catene β",
+      "c) quattro catene γ",
+      "d) due catene α e due δ",
+      "e) due catene ζ e due ε"
+    ],
+    "risposta_esatta": "b) quattro catene β",
+    "spiegazione_esatta": "Le catene α sono molto scarse e le catene β in eccesso si associano tra loro in tetrameri β₄, detti HbH.",
+    "spiegazione_integrativa": "I tetrameri γ₄ costituiscono invece l'Hb Bart, tipica dell'idrope fetale.",
+    "suggerimenti_trucchi": "Se manca α, si accumula ciò che dovrebbe legarla: nell'adulto è β.",
+    "argomento_approfondimento": "α-talassemie: malattia da HbH"
+  },
+  {
+    "id_domanda": 431,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "L'idrope fetale da Hb Bart è causata:",
+    "opzioni": [
+      "a) dalla mutazione puntiforme di un gene β",
+      "b) dalla delezione di uno dei quattro geni α",
+      "c) dalla delezione di due dei quattro geni α",
+      "d) dalla presenza di tre geni α sullo stesso cromosoma",
+      "e) dalla delezione di tutti e quattro i geni α"
+    ],
+    "risposta_esatta": "e) dalla delezione di tutti e quattro i geni α",
+    "spiegazione_esatta": "Senza geni α le catene α mancano del tutto. Le catene γ formano tetrameri γ₄, l'Hb Bart, che non cede ossigeno ai tessuti.",
+    "spiegazione_integrativa": "Il feto sviluppa scompenso cardiaco ed edema diffuso. Senza trattamento muore in utero o poco dopo la nascita.",
+    "suggerimenti_trucchi": "Quattro geni persi: è la forma più grave, già prima della nascita.",
+    "argomento_approfondimento": "α-talassemie: idrope fetale"
+  },
+  {
+    "id_domanda": 432,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale meccanismo spiega molte delezioni dei geni α-globinici?",
+    "opzioni": [
+      "a) La non disgiunzione del cromosoma 16",
+      "b) L'espansione di triplette ripetute",
+      "c) L'inattivazione casuale di un cromosoma",
+      "d) Il crossing-over ineguale tra i geni α1 e α2",
+      "e) La traslocazione tra i cromosomi 11 e 16"
+    ],
+    "risposta_esatta": "d) Il crossing-over ineguale tra i geni α1 e α2",
+    "spiegazione_esatta": "I geni α1 e α2 hanno sequenze molto simili e in meiosi possono appaiarsi in modo sbagliato. Dopo lo scambio un cromosoma ha un solo gene α, l'altro ne ha tre.",
+    "spiegazione_integrativa": "Lo stesso meccanismo può produrre in generale una delezione su un cromatidio e una duplicazione sull'altro.",
+    "suggerimenti_trucchi": "Sequenze simili e vicine: appaiamento sfalsato, scambio disuguale.",
+    "argomento_approfondimento": "α-talassemie: crossing-over ineguale"
+  },
+  {
+    "id_domanda": 433,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "A differenza delle α-talassemie, le β-talassemie sono dovute prevalentemente a:",
+    "opzioni": [
+      "a) delezioni dell'intero cromosoma 11",
+      "b) mutazioni puntiformi del gene β",
+      "c) trisomie del cromosoma 16",
+      "d) mutazioni del DNA mitocondriale",
+      "e) delezioni di tutti i geni γ"
+    ],
+    "risposta_esatta": "b) mutazioni puntiformi del gene β",
+    "spiegazione_esatta": "Le β-talassemie dipendono quasi sempre da mutazioni puntiformi: nonsenso, frameshift, dei siti di splicing, del promotore o del segnale di poliadenilazione.",
+    "spiegazione_integrativa": "Nelle α-talassemie la causa più frequente è invece la delezione di uno o più geni α.",
+    "suggerimenti_trucchi": "α: geni persi. β: gene presente ma alterato.",
+    "argomento_approfondimento": "β-talassemie: cause molecolari"
+  },
+  {
+    "id_domanda": 434,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Che cosa distingue un allele β⁰ da un allele β⁺ nelle β-talassemie?",
+    "opzioni": [
+      "a) β⁰ è localizzato sul cromosoma 16, β⁺ sul cromosoma 11",
+      "b) β⁰ produce catene β più lunghe, β⁺ catene β più corte",
+      "c) β⁰ non produce catene β, β⁺ ne produce una quantità ridotta",
+      "d) β⁰ è l'allele normale, β⁺ è l'allele mutato",
+      "e) β⁰ si esprime nel feto, β⁺ soltanto nell'adulto"
+    ],
+    "risposta_esatta": "c) β⁰ non produce catene β, β⁺ ne produce una quantità ridotta",
+    "spiegazione_esatta": "Un allele β⁰ non dà catene β; un allele β⁺ ne dà meno del normale.",
+    "spiegazione_integrativa": "Le combinazioni dei due alleli contribuiscono a determinare la gravità del quadro clinico.",
+    "suggerimenti_trucchi": "Leggi il simbolo alla lettera: zero catene oppure qualche catena.",
+    "argomento_approfondimento": "β-talassemie: alleli β⁰ e β⁺"
+  },
+  {
+    "id_domanda": 435,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "La talassemia minor è la condizione di un individuo:",
+    "opzioni": [
+      "a) eterozigote, con un solo allele β mutato",
+      "b) omozigote, con due alleli β⁰ mutati",
+      "c) privo di tutti e quattro i geni α",
+      "d) con tre copie del cromosoma 11",
+      "e) con due alleli β normali e quattro geni α"
+    ],
+    "risposta_esatta": "a) eterozigote, con un solo allele β mutato",
+    "spiegazione_esatta": "Nella talassemia minor è mutato un solo allele β: il soggetto di solito non ha sintomi, ma i suoi globuli rossi sono piccoli e numerosi.",
+    "spiegazione_integrativa": "Può trasmettere l'allele mutato. Se entrambi i genitori sono portatori, ogni figlio ha il 25% di probabilità di ricevere due alleli mutati.",
+    "suggerimenti_trucchi": "Minor: un allele. Major: entrambi.",
+    "argomento_approfondimento": "β-talassemie: forma minor"
+  },
+  {
+    "id_domanda": 436,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Il morbo di Cooley corrisponde:",
+    "opzioni": [
+      "a) alla forma silente dell'α-talassemia",
+      "b) alla malattia da HbH",
+      "c) al tratto falcemico",
+      "d) alla talassemia minor",
+      "e) alla talassemia major"
+    ],
+    "risposta_esatta": "e) alla talassemia major",
+    "spiegazione_esatta": "Il morbo di Cooley è la talassemia major, la β-talassemia più grave: entrambi gli alleli β sono mutati.",
+    "spiegazione_integrativa": "Causa anemia grave, ingrossamento di milza e fegato e alterazioni ossee. Richiede trasfusioni regolari.",
+    "suggerimenti_trucchi": "Associa Cooley alla forma che dipende dalle trasfusioni.",
+    "argomento_approfondimento": "β-talassemie: morbo di Cooley"
+  },
+  {
+    "id_domanda": 437,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Perché la talassemia major si manifesta dopo la nascita e non durante la vita fetale?",
+    "opzioni": [
+      "a) Perché il feto non possiede ancora globuli rossi",
+      "b) Perché il gene β muta soltanto al momento del parto",
+      "c) Perché nel feto prevale l'HbF, che contiene catene γ",
+      "d) Perché la placenta fornisce al feto le catene β materne",
+      "e) Perché nel feto i geni α non sono ancora attivi"
+    ],
+    "risposta_esatta": "c) Perché nel feto prevale l'HbF, che contiene catene γ",
+    "spiegazione_esatta": "L'emoglobina fetale è α₂γ₂ e non richiede catene β. Il difetto diventa evidente quando, dopo la nascita, la catena β dovrebbe sostituire la γ.",
+    "spiegazione_integrativa": "Nelle α-talassemie gravi, al contrario, il danno è già presente nel feto, perché la catena α serve anche all'HbF.",
+    "suggerimenti_trucchi": "Chiediti quale catena manca e se in quel periodo della vita è necessaria.",
+    "argomento_approfondimento": "β-talassemie: esordio dopo la nascita"
+  },
+  {
+    "id_domanda": 438,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nelle β-talassemie il gene α può agire da gene modificatore perché:",
+    "opzioni": [
+      "a) trasforma le catene β difettose in catene β normali",
+      "b) impedisce la trasmissione dell'allele β mutato ai figli",
+      "c) aumenta la produzione di catene α e aggrava l'eccesso",
+      "d) una concomitante α-talassemia riduce le catene α in eccesso",
+      "e) sostituisce il gene β sul cromosoma 11"
+    ],
+    "risposta_esatta": "d) una concomitante α-talassemia riduce le catene α in eccesso",
+    "spiegazione_esatta": "Nelle β-talassemie le catene α restano in eccesso e danneggiano le cellule. Se sono mutati anche geni α, l'eccesso diminuisce e il quadro è più lieve.",
+    "spiegazione_integrativa": "Per questo il solo genotipo β non basta a prevedere la gravità.",
+    "suggerimenti_trucchi": "Il danno nasce dallo squilibrio tra le catene: ridurre entrambe lo attenua.",
+    "argomento_approfondimento": "β-talassemie: gene modificatore"
+  },
+  {
+    "id_domanda": 439,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Per eritropoiesi inefficace, nelle β-talassemie, si intende:",
+    "opzioni": [
+      "a) la mancata migrazione dei globuli rossi nella milza",
+      "b) la morte nel midollo dei precursori dei globuli rossi",
+      "c) la sostituzione dei globuli rossi con globuli bianchi",
+      "d) la produzione di globuli rossi privi di membrana",
+      "e) l'assenza di ferro nella dieta del paziente"
+    ],
+    "risposta_esatta": "b) la morte nel midollo dei precursori dei globuli rossi",
+    "spiegazione_esatta": "Le catene α in eccesso precipitano già nei precursori dei globuli rossi, che muoiono nel midollo prima di completare la maturazione.",
+    "spiegazione_integrativa": "A questo si aggiunge l'emolisi periferica, cioè la distruzione precoce dei globuli rossi in circolo. Il midollo si espande per compensare e deforma le ossa.",
+    "suggerimenti_trucchi": "Inefficace: il midollo lavora molto ma produce poche cellule mature.",
+    "argomento_approfondimento": "Talassemie: eritropoiesi inefficace"
+  },
+  {
+    "id_domanda": 440,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nella talassemia major la terapia ferrochelante serve a:",
+    "opzioni": [
+      "a) fornire il ferro necessario a formare nuova emoglobina",
+      "b) correggere la mutazione del gene β nelle staminali",
+      "c) stimolare la produzione di catene α nel midollo",
+      "d) impedire la falcizzazione dei globuli rossi",
+      "e) eliminare il ferro accumulato con le trasfusioni"
+    ],
+    "risposta_esatta": "e) eliminare il ferro accumulato con le trasfusioni",
+    "spiegazione_esatta": "Le trasfusioni ripetute fanno accumulare ferro nel cuore, nel fegato e nelle ghiandole. I farmaci ferrochelanti legano il ferro e ne permettono l'eliminazione.",
+    "spiegazione_integrativa": "L'accumulo di ferro da trasfusioni è detto emocromatosi secondaria.",
+    "suggerimenti_trucchi": "Chelante: che «afferra» il ferro in eccesso e lo porta via.",
+    "argomento_approfondimento": "Talassemia major: terapia"
+  },
+  {
+    "id_domanda": 441,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nell'anemia falciforme, in posizione 6 della β-globina:",
+    "opzioni": [
+      "a) la valina è sostituita dall'acido glutammico",
+      "b) la lisina è sostituita da un codone di stop",
+      "c) la fenilalanina è persa per delezione",
+      "d) l'acido glutammico è sostituito dalla valina",
+      "e) la glicina è sostituita dall'arginina"
+    ],
+    "risposta_esatta": "d) l'acido glutammico è sostituito dalla valina",
+    "spiegazione_esatta": "Una mutazione missenso sostituisce l'acido glutammico, idrofilo e con carica negativa, con la valina, idrofoba. Si forma l'HbS.",
+    "spiegazione_integrativa": "Nell'mRNA il codone passa da GAG a GUG. Quando cede l'ossigeno, l'HbS si aggrega in fibre che deformano il globulo rosso.",
+    "suggerimenti_trucchi": "Glu fuori, Val dentro: un residuo che ama l'acqua lascia il posto a uno che la evita.",
+    "argomento_approfondimento": "Anemia falciforme: difetto molecolare"
+  },
+  {
+    "id_domanda": 442,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Gli eterozigoti per l'allele dell'anemia falciforme (tratto falcemico) hanno un vantaggio nei confronti:",
+    "opzioni": [
+      "a) della malaria da Plasmodium falciparum",
+      "b) delle emorragie da carenza di fattore VIII",
+      "c) dell'accumulo di ferro da trasfusioni",
+      "d) delle infezioni da virus dell'immunodeficienza",
+      "e) della malattia emolitica del neonato"
+    ],
+    "risposta_esatta": "a) della malaria da Plasmodium falciparum",
+    "spiegazione_esatta": "Il parassita della malaria si sviluppa male nei globuli rossi degli eterozigoti, che sono protetti dalle forme gravi della malattia.",
+    "spiegazione_integrativa": "È il vantaggio dell'eterozigote. Spiega perché l'allele è frequente dove la malaria è, o è stata, diffusa.",
+    "suggerimenti_trucchi": "Pensa alla distribuzione geografica dell'allele: Africa e Mediterraneo.",
+    "argomento_approfondimento": "Anemia falciforme: vantaggio dell'eterozigote"
+  },
+  {
+    "id_domanda": 443,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale fattore può scatenare una crisi di falcizzazione?",
+    "opzioni": [
+      "a) L'aumento dell'ossigeno nel sangue",
+      "b) La trasfusione di globuli rossi normali",
+      "c) La permanenza ad alta quota",
+      "d) L'assunzione abbondante di liquidi",
+      "e) Il riposo in ambiente temperato"
+    ],
+    "risposta_esatta": "c) La permanenza ad alta quota",
+    "spiegazione_esatta": "L'HbS si aggrega quando cede l'ossigeno. L'alta quota riduce l'ossigeno disponibile e favorisce la falcizzazione.",
+    "spiegazione_integrativa": "Anche febbre, disidratazione e freddo possono scatenare le crisi. I globuli rossi rigidi ostruiscono i piccoli vasi.",
+    "suggerimenti_trucchi": "Meno ossigeno, più falcizzazione.",
+    "argomento_approfondimento": "Anemia falciforme: crisi vaso-occlusive"
+  },
+  {
+    "id_domanda": 444,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "La tirosinasi, carente in una forma di albinismo, partecipa alla sintesi di:",
+    "opzioni": [
+      "a) emoglobina, a partire dal ferro",
+      "b) melanina, a partire dalla tirosina",
+      "c) tirosina, a partire dalla fenilalanina",
+      "d) cheratina, a partire dalla cisteina",
+      "e) colesterolo, a partire dagli acidi grassi"
+    ],
+    "risposta_esatta": "b) melanina, a partire dalla tirosina",
+    "spiegazione_esatta": "La tirosinasi è il primo enzima della via che, nei melanociti, trasforma la tirosina in melanina.",
+    "spiegazione_integrativa": "L'enzima che trasforma la fenilalanina in tirosina è invece quello alterato nella fenilchetonuria.",
+    "suggerimenti_trucchi": "Il nome dell'enzima indica il substrato: tirosin-asi agisce sulla tirosina.",
+    "argomento_approfondimento": "Albinismo: difetto enzimatico"
+  },
+  {
+    "id_domanda": 445,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Che cosa distingue l'albinismo oculocutaneo OCA1A dall'OCA2?",
+    "opzioni": [
+      "a) Nell'OCA1A la tirosinasi manca, nell'OCA2 è presente",
+      "b) Nell'OCA1A la melanina è normale, nell'OCA2 è assente",
+      "c) L'OCA1A è autosomico dominante, l'OCA2 recessivo",
+      "d) L'OCA1A colpisce solo gli occhi, l'OCA2 solo la pelle",
+      "e) L'OCA1A è dovuto a un virus, l'OCA2 a una mutazione"
+    ],
+    "risposta_esatta": "a) Nell'OCA1A la tirosinasi manca, nell'OCA2 è presente",
+    "spiegazione_esatta": "L'OCA1A è la forma tirosinasi-negativa: l'enzima manca e la melanina non si forma. L'OCA2 è tirosinasi-positiva: l'enzima c'è, ma la melanina è poca.",
+    "spiegazione_integrativa": "Nell'OCA2 è mutata la proteina P, che regola il pH dei melanosomi. Entrambe le forme sono autosomiche recessive.",
+    "suggerimenti_trucchi": "OCA1A: manca l'enzima. OCA2: manca l'ambiente adatto all'enzima.",
+    "argomento_approfondimento": "Albinismo oculocutaneo: OCA1 e OCA2"
+  },
+  {
+    "id_domanda": 446,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Due genitori con albinismo oculocutaneo possono avere un figlio con pigmentazione normale quando:",
+    "opzioni": [
+      "a) hanno la stessa mutazione nello stesso gene",
+      "b) sono entrambi eterozigoti per un gene legato all'X",
+      "c) il figlio eredita soltanto i geni della madre",
+      "d) le loro mutazioni riguardano due geni diversi",
+      "e) le loro mutazioni sono nel DNA mitocondriale"
+    ],
+    "risposta_esatta": "d) le loro mutazioni riguardano due geni diversi",
+    "spiegazione_esatta": "Ogni genitore fornisce l'allele normale del gene che nell'altro è mutato. Il figlio è doppio eterozigote e produce melanina: è la complementazione.",
+    "spiegazione_integrativa": "Se le mutazioni riguardassero lo stesso gene, tutti i figli sarebbero albini.",
+    "suggerimenti_trucchi": "Complementare: ciascuno porta ciò che manca all'altro.",
+    "argomento_approfondimento": "Complementazione genetica"
+  },
+  {
+    "id_domanda": 447,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Il DNA mitocondriale umano è:",
+    "opzioni": [
+      "a) una molecola lineare associata agli istoni",
+      "b) una molecola circolare a singolo filamento",
+      "c) un insieme di 23 molecole lineari",
+      "d) una molecola lineare ricca di introni",
+      "e) una molecola circolare a doppia elica"
+    ],
+    "risposta_esatta": "e) una molecola circolare a doppia elica",
+    "spiegazione_esatta": "Il mtDNA è una molecola circolare a doppia elica di 16.569 coppie di basi, presente in più copie in ogni mitocondrio.",
+    "spiegazione_integrativa": "La forma circolare e i geni privi di introni ricordano il DNA batterico e sostengono la teoria endosimbiontica.",
+    "suggerimenti_trucchi": "Pensa all'origine del mitocondrio: il suo DNA somiglia a quello dei batteri.",
+    "argomento_approfondimento": "Genoma mitocondriale: struttura"
+  },
+  {
+    "id_domanda": 448,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "I 37 geni del DNA mitocondriale umano codificano per:",
+    "opzioni": [
+      "a) 37 proteine della fosforilazione ossidativa",
+      "b) 20 tRNA, 4 rRNA e 13 proteine istoniche",
+      "c) 13 proteine, 22 tRNA e 2 rRNA",
+      "d) 22 proteine, 13 tRNA e 2 rRNA",
+      "e) 2 proteine, 13 tRNA e 22 rRNA"
+    ],
+    "risposta_esatta": "c) 13 proteine, 22 tRNA e 2 rRNA",
+    "spiegazione_esatta": "Dei 37 geni, 13 codificano per proteine della fosforilazione ossidativa, 22 per tRNA e 2 per rRNA.",
+    "spiegazione_integrativa": "La maggior parte delle proteine mitocondriali è codificata dal nucleo e importata: per questo il mitocondrio è semiautonomo.",
+    "suggerimenti_trucchi": "Verifica la somma: 13 + 22 + 2 = 37.",
+    "argomento_approfondimento": "Genoma mitocondriale: geni"
+  },
+  {
+    "id_domanda": 449,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Un uomo affetto da una malattia dovuta a una mutazione del DNA mitocondriale ha figli con una donna sana. Chi erediterà la mutazione?",
+    "opzioni": [
+      "a) Nessuno dei figli",
+      "b) Tutti i figli, maschi e femmine",
+      "c) Soltanto le figlie femmine",
+      "d) Soltanto i figli maschi",
+      "e) In media la metà dei figli"
+    ],
+    "risposta_esatta": "a) Nessuno dei figli",
+    "spiegazione_esatta": "Il DNA mitocondriale si trasmette solo per via materna. I mitocondri dello spermatozoo vengono eliminati dopo la fecondazione.",
+    "spiegazione_integrativa": "Una donna con la mutazione, invece, può trasmetterla a tutti i figli, maschi e femmine.",
+    "suggerimenti_trucchi": "Nell'ereditarietà matrilineare guarda soltanto la madre.",
+    "argomento_approfondimento": "Ereditarietà mitocondriale: trasmissione"
+  },
+  {
+    "id_domanda": 450,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Con il termine eteroplasmia si indica:",
+    "opzioni": [
+      "a) la presenza di cromosomi X di origine diversa",
+      "b) la fusione di mitocondri di due specie diverse",
+      "c) la presenza di sole molecole mutate di mtDNA",
+      "d) la coesistenza di mtDNA normale e mutato nella cellula",
+      "e) la presenza di due alleli diversi di un gene nucleare"
+    ],
+    "risposta_esatta": "d) la coesistenza di mtDNA normale e mutato nella cellula",
+    "spiegazione_esatta": "Nell'eteroplasmia una stessa cellula contiene sia molecole normali sia molecole mutate di DNA mitocondriale.",
+    "spiegazione_integrativa": "Se tutte le molecole sono uguali, tutte normali o tutte mutate, si parla di omoplasmia.",
+    "suggerimenti_trucchi": "Etero = diverso; omo = uguale.",
+    "argomento_approfondimento": "Eteroplasmia e omoplasmia"
+  },
+  {
+    "id_domanda": 451,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "La segregazione replicativa dei mitocondri comporta che:",
+    "opzioni": [
+      "a) ogni cellula figlia riceva un solo mitocondrio paterno",
+      "b) la quota di mtDNA mutato possa variare tra le cellule figlie",
+      "c) i mitocondri si dividano con l'aiuto del fuso mitotico",
+      "d) il mtDNA mutato venga sempre eliminato alla divisione",
+      "e) le due cellule figlie ricevano mtDNA identico per quantità"
+    ],
+    "risposta_esatta": "b) la quota di mtDNA mutato possa variare tra le cellule figlie",
+    "spiegazione_esatta": "Alla divisione cellulare i mitocondri si distribuiscono a caso. La percentuale di mtDNA mutato può quindi cambiare da una cellula all'altra.",
+    "spiegazione_integrativa": "È uno dei motivi per cui i figli di una stessa madre possono avere quadri clinici diversi.",
+    "suggerimenti_trucchi": "I cromosomi si ripartiscono con precisione, i mitocondri a caso.",
+    "argomento_approfondimento": "Segregazione replicativa"
+  },
+  {
+    "id_domanda": 452,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Il collo di bottiglia mitocondriale consiste:",
+    "opzioni": [
+      "a) nel blocco della catena respiratoria nella membrana interna",
+      "b) nel passaggio dei mitocondri dallo spermatozoo all'ovocita",
+      "c) nella perdita completa del mtDNA nelle cellule somatiche",
+      "d) nel restringimento delle creste durante la divisione",
+      "e) nella riduzione temporanea del mtDNA nella linea germinale"
+    ],
+    "risposta_esatta": "e) nella riduzione temporanea del mtDNA nella linea germinale",
+    "spiegazione_esatta": "Nelle cellule germinali femminili il numero di molecole di mtDNA si riduce e poi risale. Poche molecole, prese a caso, danno origine a tutte le altre.",
+    "spiegazione_integrativa": "Ovociti della stessa donna possono quindi contenere percentuali molto diverse di mtDNA mutato.",
+    "suggerimenti_trucchi": "Come in una bottiglia: dal collo stretto passano poche molecole.",
+    "argomento_approfondimento": "Collo di bottiglia mitocondriale"
+  },
+  {
+    "id_domanda": 453,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Le malattie da mutazione del DNA mitocondriale colpiscono soprattutto:",
+    "opzioni": [
+      "a) la pelle, le unghie e i capelli",
+      "b) il tessuto adiposo e la cartilagine",
+      "c) il sistema nervoso, i muscoli e il cuore",
+      "d) i globuli rossi e le piastrine",
+      "e) lo smalto dei denti e il tessuto osseo"
+    ],
+    "risposta_esatta": "c) il sistema nervoso, i muscoli e il cuore",
+    "spiegazione_esatta": "Le mutazioni del mtDNA riducono la produzione di ATP. Ne risentono di più i tessuti con un alto consumo di energia.",
+    "spiegazione_integrativa": "Poiché una sola mutazione danneggia più organi, è un esempio di pleiotropia.",
+    "suggerimenti_trucchi": "Chiediti quali tessuti consumano più ATP.",
+    "argomento_approfondimento": "Malattie mitocondriali: tessuti colpiti"
+  },
+  {
+    "id_domanda": 454,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale tra le seguenti è una malattia da mutazione del DNA mitocondriale?",
+    "opzioni": [
+      "a) Fibrosi cistica",
+      "b) Emofilia B",
+      "c) Malattia di Huntington",
+      "d) Fenilchetonuria",
+      "e) MELAS"
+    ],
+    "risposta_esatta": "e) MELAS",
+    "spiegazione_esatta": "La MELAS è un'encefalomiopatia mitocondriale con acidosi lattica ed episodi simili a ictus.",
+    "spiegazione_integrativa": "Fibrosi cistica e fenilchetonuria sono autosomiche recessive, la malattia di Huntington è autosomica dominante, l'emofilia B è recessiva legata all'X. Un'altra malattia mitocondriale è la MERRF.",
+    "suggerimenti_trucchi": "Nella sigla, «LA» sta per acidosi lattica: la cellula produce poco ATP con la respirazione.",
+    "argomento_approfondimento": "Malattie mitocondriali: esempi"
+  },
+  {
+    "id_domanda": 455,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Il locus genico è:",
+    "opzioni": [
+      "a) la forma alternativa di uno stesso gene",
+      "b) l'insieme dei geni di un individuo",
+      "c) la posizione occupata da un gene sul cromosoma",
+      "d) il punto in cui si uniscono i cromatidi",
+      "e) la proteina codificata da un gene"
+    ],
+    "risposta_esatta": "c) la posizione occupata da un gene sul cromosoma",
+    "spiegazione_esatta": "Il locus è la posizione fisica che un gene occupa su un cromosoma. I cromosomi omologhi hanno gli stessi loci nello stesso ordine.",
+    "spiegazione_integrativa": "Le forme alternative di un gene che possono occupare lo stesso locus si chiamano alleli.",
+    "suggerimenti_trucchi": "Locus in latino significa «luogo».",
+    "argomento_approfondimento": "Terminologia genetica: locus"
+  },
+  {
+    "id_domanda": 456,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Dall'incrocio tra due piante di pisello diibridi GgLl (semi gialli e lisci), quale frazione della progenie avrà semi verdi e rugosi?",
+    "opzioni": [
+      "a) 9/16",
+      "b) 3/16",
+      "c) 1/4",
+      "d) 1/16",
+      "e) 1/2"
+    ],
+    "risposta_esatta": "d) 1/16",
+    "spiegazione_esatta": "Un seme verde ha probabilità 1/4 e un seme rugoso 1/4. I due caratteri sono indipendenti, quindi 1/4 × 1/4 = 1/16.",
+    "spiegazione_integrativa": "Gli altri fenotipi sono: 9/16 giallo e liscio, 3/16 giallo e rugoso, 3/16 verde e liscio.",
+    "suggerimenti_trucchi": "Il doppio recessivo è sempre la classe più rara.",
+    "argomento_approfondimento": "Terza legge di Mendel: frequenze in F2"
+  },
+  {
+    "id_domanda": 457,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Se due geni sono associati in maniera completa, un doppio eterozigote produce:",
+    "opzioni": [
+      "a) soltanto gameti parentali",
+      "b) soltanto gameti ricombinanti",
+      "c) quattro tipi di gameti in parti uguali",
+      "d) gameti privi di entrambi i geni",
+      "e) più gameti ricombinanti che parentali"
+    ],
+    "risposta_esatta": "a) soltanto gameti parentali",
+    "spiegazione_esatta": "Nell'associazione completa il crossing-over non separa mai i due geni: gli alleli presenti sullo stesso cromosoma restano insieme.",
+    "spiegazione_integrativa": "Se l'associazione è incompleta, compaiono anche gameti ricombinanti, ma in numero inferiore ai parentali.",
+    "suggerimenti_trucchi": "Nessuno scambio tra i due geni, nessuna combinazione nuova.",
+    "argomento_approfondimento": "Geni associati: associazione completa"
+  },
+  {
+    "id_domanda": 458,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Il valore massimo della frequenza di ricombinazione tra due geni è:",
+    "opzioni": [
+      "a) 10%",
+      "b) 25%",
+      "c) 50%",
+      "d) 75%",
+      "e) 100%"
+    ],
+    "risposta_esatta": "c) 50%",
+    "spiegazione_esatta": "Quando due geni sono molto lontani, i gameti ricombinanti sono tanti quanti i parentali: la frequenza è del 50%, come per i geni indipendenti.",
+    "spiegazione_integrativa": "Il valore minimo, 0%, corrisponde all'associazione completa.",
+    "suggerimenti_trucchi": "Al massimo i ricombinanti pareggiano i parentali, mai li superano.",
+    "argomento_approfondimento": "Geni associati: frequenza di ricombinazione"
+  },
+  {
+    "id_domanda": 459,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Un padre di gruppo A e una madre di gruppo 0 avranno figli tutti di gruppo A?",
+    "opzioni": [
+      "a) Sì, perché l'allele del gruppo A è dominante",
+      "b) No, perché tutti i figli saranno di gruppo AB",
+      "c) Sì, ma soltanto se i figli sono maschi",
+      "d) No, se il padre è eterozigote per il gene I",
+      "e) No, perché il gruppo dipende solo dalla madre"
+    ],
+    "risposta_esatta": "d) No, se il padre è eterozigote per il gene I",
+    "spiegazione_esatta": "Se il padre è eterozigote, trasmette l'allele i a metà dei figli. Ricevendo un secondo allele i dalla madre, questi saranno di gruppo 0.",
+    "spiegazione_integrativa": "Se il padre è omozigote per l'allele del gruppo A, tutti i figli sono invece di gruppo A.",
+    "suggerimenti_trucchi": "Dal fenotipo A non si conosce il genotipo: valuta entrambi i casi.",
+    "argomento_approfondimento": "Sistema AB0: gruppo dei figli"
+  },
+  {
+    "id_domanda": 460,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Due genitori, uno di gruppo A e uno di gruppo B, entrambi eterozigoti, possono avere figli:",
+    "opzioni": [
+      "a) soltanto di gruppo AB",
+      "b) soltanto di gruppo A o B",
+      "c) soltanto di gruppo A, B o AB",
+      "d) soltanto di gruppo AB o 0",
+      "e) di tutti e quattro i gruppi"
+    ],
+    "risposta_esatta": "e) di tutti e quattro i gruppi",
+    "spiegazione_esatta": "Dall'incrocio nascono con uguale probabilità (25%) figli di gruppo A, B, AB e 0.",
+    "spiegazione_integrativa": "Se anche un solo genitore fosse omozigote, un figlio di gruppo 0 non sarebbe possibile.",
+    "suggerimenti_trucchi": "Scrivi i gameti: ciascun genitore può dare anche l'allele i.",
+    "argomento_approfondimento": "Sistema AB0: incrocio A × B"
+  },
+  {
+    "id_domanda": 461,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "L'enzima codificato dall'allele H aggiunge al precursore di membrana:",
+    "opzioni": [
+      "a) il fucosio",
+      "b) il galattosio",
+      "c) la N-acetilgalattosammina",
+      "d) il glucosio",
+      "e) l'acido sialico"
+    ],
+    "risposta_esatta": "a) il fucosio",
+    "spiegazione_esatta": "L'allele H codifica per la fucosiltransferasi, che aggiunge il fucosio e forma la sostanza H.",
+    "spiegazione_integrativa": "Sulla sostanza H agiscono poi gli enzimi del gene I: uno aggiunge N-acetilgalattosammina (antigene A), l'altro galattosio (antigene B).",
+    "suggerimenti_trucchi": "Il nome dell'enzima contiene la risposta: fucosil-transferasi.",
+    "argomento_approfondimento": "Sistema AB0: gene H"
+  },
+  {
+    "id_domanda": 462,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Un paziente di gruppo A può ricevere globuli rossi, per il sistema AB0, da donatori di gruppo:",
+    "opzioni": [
+      "a) A e AB",
+      "b) soltanto A",
+      "c) A, B, AB e 0",
+      "d) A e 0",
+      "e) B e 0"
+    ],
+    "risposta_esatta": "d) A e 0",
+    "spiegazione_esatta": "Nel plasma di un individuo di gruppo A ci sono anticorpi anti-B. Può quindi ricevere globuli rossi senza antigene B, cioè di gruppo A e 0.",
+    "spiegazione_integrativa": "Il gruppo A può donare ad A e AB. Nella pratica va rispettata anche la compatibilità per il fattore Rh.",
+    "suggerimenti_trucchi": "Guarda gli anticorpi del ricevente e gli antigeni del donatore.",
+    "argomento_approfondimento": "Trasfusioni: compatibilità AB0"
+  },
+  {
+    "id_domanda": 463,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Un individuo di gruppo AB è considerato ricevente universale di globuli rossi perché:",
+    "opzioni": [
+      "a) i suoi globuli rossi non hanno antigeni A e B",
+      "b) il suo plasma non contiene anticorpi anti-A e anti-B",
+      "c) il suo plasma contiene anticorpi anti-A e anti-B",
+      "d) i suoi globuli rossi non possiedono la membrana",
+      "e) il suo sistema immunitario non produce anticorpi"
+    ],
+    "risposta_esatta": "b) il suo plasma non contiene anticorpi anti-A e anti-B",
+    "spiegazione_esatta": "Senza anticorpi anti-A e anti-B nel plasma, i globuli rossi trasfusi non vengono agglutinati, qualunque sia il loro gruppo AB0.",
+    "spiegazione_integrativa": "Considerando anche il sistema Rh, il ricevente universale è AB Rh positivo.",
+    "suggerimenti_trucchi": "Chi ha entrambi gli antigeni non può avere gli anticorpi contro di essi.",
+    "argomento_approfondimento": "Trasfusioni: ricevente universale"
+  },
+  {
+    "id_domanda": 464,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Perché, di regola, la prima gravidanza di una madre Rh− con un feto Rh+ non danneggia il feto?",
+    "opzioni": [
+      "a) Perché il primo figlio eredita sempre il fattore Rh materno",
+      "b) Perché gli anticorpi anti-D non attraversano la placenta",
+      "c) Perché la madre possiede già anticorpi contro l'antigene A",
+      "d) Perché l'antigene D compare soltanto dopo la nascita",
+      "e) Perché la madre si sensibilizza soprattutto al momento del parto"
+    ],
+    "risposta_esatta": "e) Perché la madre si sensibilizza soprattutto al momento del parto",
+    "spiegazione_esatta": "I globuli rossi fetali passano nel sangue materno soprattutto al parto. La madre produce anticorpi anti-D quando il bambino è già nato.",
+    "spiegazione_integrativa": "In una gravidanza successiva con feto Rh+ gli anticorpi, già presenti, attraversano la placenta. La profilassi anti-D previene la sensibilizzazione.",
+    "suggerimenti_trucchi": "Ricostruisci l'ordine: contatto, sensibilizzazione, rischio nella gravidanza successiva.",
+    "argomento_approfondimento": "Malattia emolitica del neonato"
+  },
+  {
+    "id_domanda": 465,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Uno zigote con il solo cromosoma sessuale Y (45,Y) non si sviluppa perché:",
+    "opzioni": [
+      "a) il cromosoma Y contiene troppi geni",
+      "b) almeno un cromosoma X è indispensabile alla vita",
+      "c) manca il gene SRY che avvia lo sviluppo",
+      "d) il cromosoma Y viene sempre inattivato",
+      "e) lo zigote non può essere di sesso maschile"
+    ],
+    "risposta_esatta": "b) almeno un cromosoma X è indispensabile alla vita",
+    "spiegazione_esatta": "Il cromosoma X contiene molti geni necessari a tutte le cellule. Senza neppure un X lo zigote non è vitale.",
+    "spiegazione_integrativa": "Il cariotipo 45,X, invece, può essere compatibile con la vita: è la sindrome di Turner.",
+    "suggerimenti_trucchi": "Confronta il numero di geni: X ne ha molti, Y pochi.",
+    "argomento_approfondimento": "Determinismo del sesso: ruolo dell'X"
+  },
+  {
+    "id_domanda": 466,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Dopo l'attivazione del gene SRY, lo sviluppo dei genitali maschili dipende dalla produzione di:",
+    "opzioni": [
+      "a) progesterone da parte dell'ovaio",
+      "b) LH da parte della placenta",
+      "c) testosterone da parte del testicolo",
+      "d) estrogeni da parte del testicolo",
+      "e) hCG da parte dell'ipofisi"
+    ],
+    "risposta_esatta": "c) testosterone da parte del testicolo",
+    "spiegazione_esatta": "SRY indirizza la gonade verso il testicolo. Il testicolo produce testosterone, che fa sviluppare il fenotipo maschile.",
+    "spiegazione_integrativa": "SRY avvia il processo, ma servono anche altri geni, situati sull'X e sugli autosomi.",
+    "suggerimenti_trucchi": "SRY forma il testicolo, il testicolo produce l'ormone.",
+    "argomento_approfondimento": "Determinismo del sesso: testosterone"
+  },
+  {
+    "id_domanda": 467,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "In una femmina eterozigote per un gene legato all'X si osserva la variegazione perché:",
+    "opzioni": [
+      "a) ogni cellula esprime insieme entrambi gli alleli",
+      "b) tutte le cellule esprimono soltanto l'allele materno",
+      "c) metà delle cellule ha perso un cromosoma X",
+      "d) cellule diverse esprimono alleli diversi",
+      "e) il gene passa dall'X al cromosoma Y"
+    ],
+    "risposta_esatta": "d) cellule diverse esprimono alleli diversi",
+    "spiegazione_esatta": "L'inattivazione dell'X è casuale: circa metà delle cellule esprime un allele e l'altra metà esprime l'altro.",
+    "spiegazione_integrativa": "Nella codominanza, invece, la stessa cellula esprime entrambi gli alleli.",
+    "suggerimenti_trucchi": "Un solo X attivo per cellula, ma non sempre lo stesso.",
+    "argomento_approfondimento": "Variegazione"
+  },
+  {
+    "id_domanda": 468,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quanti corpi di Barr si osservano nelle cellule somatiche di un individuo con sindrome di Klinefelter (47,XXY)?",
+    "opzioni": [
+      "a) Nessuno",
+      "b) Uno",
+      "c) Due",
+      "d) Tre",
+      "e) Quarantasei"
+    ],
+    "risposta_esatta": "b) Uno",
+    "spiegazione_esatta": "Resta attivo un solo cromosoma X, gli altri vengono inattivati. Con due X il corpo di Barr è uno.",
+    "spiegazione_integrativa": "Nella sindrome di Turner (45,X) non ce n'è nessuno; con cariotipo 47,XXX sono due.",
+    "suggerimenti_trucchi": "Numero di X meno uno. La Y non si conta.",
+    "argomento_approfondimento": "Corpi di Barr nelle aneuploidie"
+  },
+  {
+    "id_domanda": 469,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Un esempio di malattia dominante legata al cromosoma X è:",
+    "opzioni": [
+      "a) l'emofilia A",
+      "b) la fibrosi cistica",
+      "c) il daltonismo rosso-verde",
+      "d) la polidattilia",
+      "e) il rachitismo ipofosfatemico"
+    ],
+    "risposta_esatta": "e) il rachitismo ipofosfatemico",
+    "spiegazione_esatta": "Il rachitismo ipofosfatemico, detto anche resistente alla vitamina D, si trasmette come carattere dominante legato all'X.",
+    "spiegazione_integrativa": "Emofilia A e daltonismo sono recessivi legati all'X, la fibrosi cistica è autosomica recessiva, la polidattilia è in alcune forme autosomica dominante.",
+    "suggerimenti_trucchi": "Le malattie dominanti legate all'X sono rare: ricorda questa come caso tipico.",
+    "argomento_approfondimento": "Ereditarietà dominante legata all'X: esempio"
+  },
+  {
+    "id_domanda": 470,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Una donna portatrice di emofilia e un uomo emofilico hanno una figlia. Qual è la probabilità che la figlia sia affetta?",
+    "opzioni": [
+      "a) 0%",
+      "b) 25%",
+      "c) 50%",
+      "d) 75%",
+      "e) 100%"
+    ],
+    "risposta_esatta": "c) 50%",
+    "spiegazione_esatta": "La figlia riceve sicuramente dal padre l'X con l'allele mutato. Dalla madre lo riceve con probabilità del 50%: in quel caso è affetta.",
+    "spiegazione_integrativa": "Le figlie che ricevono dalla madre l'allele normale sono portatrici. Anche i figli maschi hanno il 50% di probabilità di essere affetti.",
+    "suggerimenti_trucchi": "Il contributo del padre è certo: conta solo quello della madre.",
+    "argomento_approfondimento": "Emofilia: madre portatrice e padre affetto"
+  },
+  {
+    "id_domanda": 471,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "In un albero genealogico, la trasmissione orizzontale, con fratelli affetti e genitori sani, è tipica dell'ereditarietà:",
+    "opzioni": [
+      "a) autosomica recessiva",
+      "b) autosomica dominante",
+      "c) legata all'Y",
+      "d) dominante legata all'X",
+      "e) mitocondriale"
+    ],
+    "risposta_esatta": "a) autosomica recessiva",
+    "spiegazione_esatta": "Nelle malattie autosomiche recessive gli affetti sono spesso fratelli e sorelle, figli di due portatori sani.",
+    "spiegazione_integrativa": "Nell'ereditarietà autosomica dominante la trasmissione è verticale: ogni affetto ha di solito un genitore affetto.",
+    "suggerimenti_trucchi": "Orizzontale: stessa generazione. Verticale: da una generazione all'altra.",
+    "argomento_approfondimento": "Alberi genealogici: trasmissione verticale e orizzontale"
+  },
+  {
+    "id_domanda": 472,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nell'ereditarietà diaginica un allele recessivo legato all'X passa:",
+    "opzioni": [
+      "a) dal padre ai figli maschi e poi ai nipoti",
+      "b) dalla nonna ai soli nipoti di sesso femminile",
+      "c) dal nonno al nipote attraverso un figlio maschio",
+      "d) dal nonno al nipote maschio attraverso la figlia",
+      "e) da un fratello affetto alla sorella portatrice"
+    ],
+    "risposta_esatta": "d) dal nonno al nipote maschio attraverso la figlia",
+    "spiegazione_esatta": "Il nonno affetto trasmette l'X mutato alla figlia, che è portatrice. La figlia può trasmetterlo a un figlio maschio, che manifesta il carattere.",
+    "spiegazione_integrativa": "Per questo il carattere sembra saltare una generazione.",
+    "suggerimenti_trucchi": "Dia-ginica: «attraverso la donna».",
+    "argomento_approfondimento": "Ereditarietà diaginica"
+  },
+  {
+    "id_domanda": 473,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale tra le seguenti condizioni è autosomica dominante?",
+    "opzioni": [
+      "a) Anemia falciforme",
+      "b) Fenilchetonuria",
+      "c) Brachidattilia",
+      "d) Emofilia B",
+      "e) Fibrosi cistica"
+    ],
+    "risposta_esatta": "c) Brachidattilia",
+    "spiegazione_esatta": "La brachidattilia, in cui le dita sono più corte, si manifesta anche con un solo allele mutato, su un autosoma. Altri esempi sono l'ipercolesterolemia familiare e alcune forme di polidattilia.",
+    "spiegazione_integrativa": "Anemia falciforme, fenilchetonuria e fibrosi cistica sono autosomiche recessive; l'emofilia B è recessiva legata all'X.",
+    "suggerimenti_trucchi": "Escludi prima le malattie da carenza enzimatica, di solito recessive.",
+    "argomento_approfondimento": "Malattie autosomiche dominanti: esempi"
+  },
+  {
+    "id_domanda": 474,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Una mutazione si definisce de novo quando:",
+    "opzioni": [
+      "a) è presente in entrambi i genitori sani",
+      "b) riguarda soltanto i cromosomi sessuali",
+      "c) si trasmette da più generazioni in famiglia",
+      "d) colpisce soltanto il DNA mitocondriale",
+      "e) compare nel figlio ma non nei genitori"
+    ],
+    "risposta_esatta": "e) compare nel figlio ma non nei genitori",
+    "spiegazione_esatta": "Una mutazione de novo è nuova: insorge in un gamete o nelle prime divisioni dell'embrione e non è presente nei genitori.",
+    "spiegazione_integrativa": "Spiega perché una malattia dominante può comparire in una famiglia senza casi precedenti. Le altre mutazioni sono di tipo familiare, cioè ereditate.",
+    "suggerimenti_trucchi": "De novo significa «di nuovo inizio»: con quella persona comincia la storia della mutazione.",
+    "argomento_approfondimento": "Mutazioni de novo"
+  },
+  {
+    "id_domanda": 475,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Le emofilie A e B sono un esempio di eterogeneità genetica non allelica perché:",
+    "opzioni": [
+      "a) dipendono da due mutazioni diverse dello stesso gene",
+      "b) dipendono da geni diversi e danno quadri clinici simili",
+      "c) colpiscono organi diversi per la stessa mutazione",
+      "d) si trasmettono una dalla madre e una dal padre",
+      "e) compaiono soltanto in presenza di fattori ambientali"
+    ],
+    "risposta_esatta": "b) dipendono da geni diversi e danno quadri clinici simili",
+    "spiegazione_esatta": "L'emofilia A dipende dal gene del fattore VIII, la B da quello del fattore IX. I geni sono diversi, ma il difetto della coagulazione è simile.",
+    "spiegazione_integrativa": "Se le mutazioni diverse riguardano lo stesso gene, come nella fibrosi cistica, l'eterogeneità è allelica.",
+    "suggerimenti_trucchi": "Non allelica: non è lo stesso gene.",
+    "argomento_approfondimento": "Eterogeneità non allelica: emofilie"
+  },
+  {
+    "id_domanda": 476,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale differenza distingue l'ereditarietà poligenica dall'allelia multipla?",
+    "opzioni": [
+      "a) La prima riguarda un gene, la seconda molti geni",
+      "b) La prima riguarda gli autosomi, la seconda il cromosoma X",
+      "c) La prima riguarda le piante, la seconda gli animali",
+      "d) La prima riguarda più geni, la seconda più alleli di un gene",
+      "e) La prima è sempre recessiva, la seconda sempre dominante"
+    ],
+    "risposta_esatta": "d) La prima riguarda più geni, la seconda più alleli di un gene",
+    "spiegazione_esatta": "Nell'ereditarietà poligenica più geni, in loci diversi, contribuiscono allo stesso carattere. Nell'allelia multipla un solo gene ha più di due alleli nella popolazione.",
+    "spiegazione_integrativa": "La statura è un carattere poligenico; il gruppo AB0 è un esempio di allelia multipla.",
+    "suggerimenti_trucchi": "Poli-genica: molti geni. Allelia multipla: molti alleli.",
+    "argomento_approfondimento": "Caratteri monogenici e poligenici"
+  },
+  {
+    "id_domanda": 477,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Un carattere a variazione continua, come la statura, si distingue da uno a variazione discontinua perché:",
+    "opzioni": [
+      "a) presenta tutti i valori intermedi tra gli estremi",
+      "b) si manifesta soltanto in due forme alternative",
+      "c) dipende da un solo gene con dominanza completa",
+      "d) segue in F2 il rapporto fenotipico 3:1",
+      "e) non risente mai dei fattori ambientali"
+    ],
+    "risposta_esatta": "a) presenta tutti i valori intermedi tra gli estremi",
+    "spiegazione_esatta": "I caratteri a variazione continua hanno tutte le forme intermedie e nella popolazione si distribuiscono secondo una curva a campana.",
+    "spiegazione_integrativa": "I caratteri monogenici, come la forma del seme nel pisello, si presentano invece in poche classi distinte.",
+    "suggerimenti_trucchi": "Continua: come una scala graduata, senza salti.",
+    "argomento_approfondimento": "Variazione continua e discontinua"
+  },
+  {
+    "id_domanda": 478,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nell'epistasi, il gene la cui espressione viene mascherata è detto:",
+    "opzioni": [
+      "a) epistatico",
+      "b) dominante",
+      "c) recessivo",
+      "d) codominante",
+      "e) ipostatico"
+    ],
+    "risposta_esatta": "e) ipostatico",
+    "spiegazione_esatta": "Il gene mascherato è ipostatico; quello che maschera è epistatico.",
+    "spiegazione_integrativa": "Nel Labrador il gene E è epistatico sul gene B. Nel fenotipo Bombay il gene H è epistatico sul gene I.",
+    "suggerimenti_trucchi": "Epi = sopra, ipo = sotto: chi sta sotto resta coperto.",
+    "argomento_approfondimento": "Epistasi: gene epistatico e ipostatico"
+  },
+  {
+    "id_domanda": 479,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nel plasma di un individuo con fenotipo Bombay sono presenti anticorpi:",
+    "opzioni": [
+      "a) soltanto anti-A",
+      "b) soltanto anti-A e anti-B",
+      "c) anti-A, anti-B e anti-H",
+      "d) soltanto anti-D",
+      "e) soltanto anti-H e anti-D"
+    ],
+    "risposta_esatta": "c) anti-A, anti-B e anti-H",
+    "spiegazione_esatta": "Senza sostanza H non si formano neppure gli antigeni A e B. Tutti e tre risultano estranei e il plasma contiene anticorpi contro ciascuno.",
+    "spiegazione_integrativa": "Per questo può ricevere globuli rossi solo da donatori con lo stesso fenotipo: quelli di gruppo 0 sono ricchi di sostanza H.",
+    "suggerimenti_trucchi": "Ogni antigene che manca corrisponde a un anticorpo: qui ne mancano tre.",
+    "argomento_approfondimento": "Fenotipo Bombay: anticorpi"
+  },
+  {
+    "id_domanda": 480,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Si definisce selvatico (wild type) l'allele:",
+    "opzioni": [
+      "a) che causa sempre una malattia",
+      "b) comparso più di recente nella specie",
+      "c) più frequente nella popolazione",
+      "d) presente soltanto negli animali",
+      "e) recessivo rispetto a tutti gli altri"
+    ],
+    "risposta_esatta": "c) più frequente nella popolazione",
+    "spiegazione_esatta": "L'allele selvatico è il più comune in natura e si usa come riferimento. Gli altri si dicono mutati.",
+    "spiegazione_integrativa": "Nel gene c dei conigli l'allele selvatico è c⁺ e dà pelo colorato su tutto il corpo.",
+    "suggerimenti_trucchi": "Selvatico: come si trova di solito in natura.",
+    "argomento_approfondimento": "Allele selvatico"
+  },
+  {
+    "id_domanda": 481,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "In un reincrocio (test cross) una cavia a pelo nero, carattere dominante, dà una prole numerosa tutta a pelo nero. Che cosa si deduce?",
+    "opzioni": [
+      "a) La cavia è con ogni probabilità eterozigote",
+      "b) La cavia è con ogni probabilità omozigote dominante",
+      "c) La cavia è sicuramente omozigote recessiva",
+      "d) Il colore del pelo non dipende dai geni",
+      "e) L'altro genitore non era omozigote recessivo"
+    ],
+    "risposta_esatta": "b) La cavia è con ogni probabilità omozigote dominante",
+    "spiegazione_esatta": "L'omozigote recessivo trasmette solo l'allele recessivo. Se tutta la prole è nera, la cavia ha trasmesso sempre l'allele dominante.",
+    "spiegazione_integrativa": "Un solo figlio con fenotipo recessivo basterebbe a dimostrare che è eterozigote.",
+    "suggerimenti_trucchi": "Nel reincrocio la prole rivela gli alleli del genitore da esaminare.",
+    "argomento_approfondimento": "Reincrocio: interpretazione"
+  },
+  {
+    "id_domanda": 482,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "La mancanza di entrambi i cromosomi omologhi di una coppia si definisce:",
+    "opzioni": [
+      "a) monosomia",
+      "b) trisomia",
+      "c) triploidia",
+      "d) mosaicismo",
+      "e) nullisomia"
+    ],
+    "risposta_esatta": "e) nullisomia",
+    "spiegazione_esatta": "Nella nullisomia (2n − 2) mancano tutti e due gli omologhi di una coppia.",
+    "spiegazione_integrativa": "Nella monosomia ne manca uno solo (2n − 1); nella trisomia ce n'è uno in più (2n + 1).",
+    "suggerimenti_trucchi": "Il prefisso indica le copie presenti: nulli-, mono-, tri-.",
+    "argomento_approfondimento": "Aneuploidie: nullisomia"
+  },
+  {
+    "id_domanda": 483,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Le monosomie autosomiche complete, nella specie umana:",
+    "opzioni": [
+      "a) impediscono di norma lo sviluppo fino alla nascita",
+      "b) sono asintomatiche per tutta la vita",
+      "c) causano soltanto infertilità maschile",
+      "d) corrispondono alla sindrome di Turner",
+      "e) sono più frequenti delle trisomie nei nati vivi"
+    ],
+    "risposta_esatta": "a) impediscono di norma lo sviluppo fino alla nascita",
+    "spiegazione_esatta": "La mancanza di un intero autosoma altera il dosaggio di moltissimi geni e porta al mancato impianto, all'aborto spontaneo o alla morte del feto.",
+    "spiegazione_integrativa": "L'unica monosomia completa compatibile con la vita riguarda un cromosoma sessuale: è la 45,X.",
+    "suggerimenti_trucchi": "Perdere un cromosoma è in genere più grave che averne uno in più.",
+    "argomento_approfondimento": "Monosomie autosomiche"
+  },
+  {
+    "id_domanda": 484,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale insieme di segni è caratteristico della sindrome di Down?",
+    "opzioni": [
+      "a) Statura alta, testicoli piccoli e ginecomastia",
+      "b) Bassa statura, collo corto e ovaie non sviluppate",
+      "c) Anemia microcitica, splenomegalia e deformità ossee",
+      "d) Ipotonia, pieghe epicantiche e difetti cardiaci",
+      "e) Muco denso, sudore salato e infezioni respiratorie"
+    ],
+    "risposta_esatta": "d) Ipotonia, pieghe epicantiche e difetti cardiaci",
+    "spiegazione_esatta": "La trisomia 21 causa ipotonia muscolare, tratti tipici del volto come le pieghe epicantiche, disabilità intellettiva e spesso cardiopatie congenite.",
+    "spiegazione_integrativa": "Gli altri insiemi descrivono, nell'ordine, la sindrome di Klinefelter, la sindrome di Turner, la talassemia major e la fibrosi cistica.",
+    "suggerimenti_trucchi": "Collega ogni gruppo di segni a una condizione, poi scarta.",
+    "argomento_approfondimento": "Sindrome di Down: caratteri"
+  },
+  {
+    "id_domanda": 485,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Il cariotipo 45,X/46,XX indica:",
+    "opzioni": [
+      "a) una trisomia del cromosoma X in tutte le cellule",
+      "b) un mosaico con due popolazioni cellulari diverse",
+      "c) una traslocazione tra due cromosomi X",
+      "d) un individuo con sindrome di Klinefelter",
+      "e) due gemelle con cariotipi differenti"
+    ],
+    "risposta_esatta": "b) un mosaico con due popolazioni cellulari diverse",
+    "spiegazione_esatta": "La barra separa due linee cellulari presenti nello stesso individuo: una con un solo X, l'altra con due.",
+    "spiegazione_integrativa": "Il mosaicismo nasce da una non disgiunzione nelle prime mitosi dell'embrione. È presente in una parte delle pazienti con sindrome di Turner.",
+    "suggerimenti_trucchi": "La barra nella formula significa «e anche», nello stesso individuo.",
+    "argomento_approfondimento": "Sindrome di Turner: mosaicismo"
+  },
+  {
+    "id_domanda": 486,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Un individuo con cariotipo 47,XYY è di norma:",
+    "opzioni": [
+      "a) una femmina con bassa statura e infertilità",
+      "b) un maschio di bassa statura con ginecomastia",
+      "c) una femmina priva di segni evidenti",
+      "d) un individuo non vitale già prima della nascita",
+      "e) un maschio di statura alta e di solito fertile"
+    ],
+    "risposta_esatta": "e) un maschio di statura alta e di solito fertile",
+    "spiegazione_esatta": "Il cromosoma Y in più non impedisce lo sviluppo maschile: la statura è alta e la fertilità è di solito conservata.",
+    "spiegazione_integrativa": "La fertilità conservata lo distingue dalla sindrome di Klinefelter (47,XXY), in cui è frequente l'infertilità.",
+    "suggerimenti_trucchi": "Una X e due Y: maschio, senza X in eccesso.",
+    "argomento_approfondimento": "Aneuploidie dei cromosomi sessuali: XYY"
+  },
+  {
+    "id_domanda": 487,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nella preparazione del cariotipo da sangue, la fitoemoagglutinina (PHA) serve a:",
+    "opzioni": [
+      "a) bloccare le cellule in metafase",
+      "b) colorare le bande dei cromosomi",
+      "c) stimolare i linfociti T a dividersi",
+      "d) rompere la membrana dei globuli rossi",
+      "e) allontanare i cromosomi tra loro"
+    ],
+    "risposta_esatta": "c) stimolare i linfociti T a dividersi",
+    "spiegazione_esatta": "La PHA è un mitogeno: induce i linfociti T, che normalmente non si dividono, a entrare in mitosi.",
+    "spiegazione_integrativa": "La colchicina blocca poi le cellule in metafase; i coloranti come il Giemsa producono le bande.",
+    "suggerimenti_trucchi": "Prima si avvia la divisione, poi la si ferma.",
+    "argomento_approfondimento": "Cariotipo: fitoemoagglutinina"
+  },
+  {
+    "id_domanda": 488,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nel tri-test si misurano nel sangue materno:",
+    "opzioni": [
+      "a) emoglobina, ferro e glucosio",
+      "b) AFP, hCG ed estriolo",
+      "c) FSH, LH e progesterone",
+      "d) fattore VIII, fattore IX e fibrinogeno",
+      "e) anticorpi anti-A, anti-B e anti-D"
+    ],
+    "risposta_esatta": "b) AFP, hCG ed estriolo",
+    "spiegazione_esatta": "Il tri-test misura alfa-fetoproteina, gonadotropina corionica ed estriolo e li valuta insieme all'età della madre.",
+    "spiegazione_integrativa": "È un test di screening: stima una probabilità. Un risultato positivo va confermato con un test diagnostico, come l'amniocentesi.",
+    "suggerimenti_trucchi": "Tri: tre sostanze legate alla gravidanza.",
+    "argomento_approfondimento": "Diagnosi prenatale: tri-test"
+  },
+  {
+    "id_domanda": 489,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale esame prenatale analizza direttamente cellule di origine fetale o placentare per determinare il cariotipo?",
+    "opzioni": [
+      "a) Tri-test",
+      "b) Translucenza nucale",
+      "c) Ecografia morfologica",
+      "d) Test di Coombs indiretto",
+      "e) Villocentesi"
+    ],
+    "risposta_esatta": "e) Villocentesi",
+    "spiegazione_esatta": "Nella villocentesi si prelevano frammenti dei villi coriali, che derivano dallo zigote, e se ne studiano i cromosomi.",
+    "spiegazione_integrativa": "Tri-test e translucenza nucale sono test di screening. Il test di Coombs indiretto cerca anticorpi contro i globuli rossi.",
+    "suggerimenti_trucchi": "Per vedere i cromosomi servono cellule, quindi un prelievo.",
+    "argomento_approfondimento": "Diagnosi prenatale: test diagnostici"
+  },
+  {
+    "id_domanda": 490,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Se dopo la mitosi manca la citocinesi, si ottiene:",
+    "opzioni": [
+      "a) una cellula priva di nucleo",
+      "b) una cellula con cromosomi dimezzati",
+      "c) una cellula con più nuclei",
+      "d) due cellule con nuclei diversi",
+      "e) quattro cellule aploidi"
+    ],
+    "risposta_esatta": "c) una cellula con più nuclei",
+    "spiegazione_esatta": "La mitosi divide il nucleo, la citocinesi il citoplasma. Senza citocinesi i nuclei figli restano nella stessa cellula.",
+    "spiegazione_integrativa": "Ne sono un esempio gli epatociti binucleati.",
+    "suggerimenti_trucchi": "Distingui le due divisioni: nucleo e citoplasma.",
+    "argomento_approfondimento": "Citocinesi: assenza"
+  },
+  {
+    "id_domanda": 491,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nelle cellule animali l'anello contrattile che separa le due cellule figlie è formato da:",
+    "opzioni": [
+      "a) tubulina e chinesina",
+      "b) cheratina e lamine",
+      "c) collagene e fibronectina",
+      "d) coesine e condensine",
+      "e) actina e miosina"
+    ],
+    "risposta_esatta": "e) actina e miosina",
+    "spiegazione_esatta": "Alla fine della divisione i microfilamenti di actina si associano alla miosina e formano un anello che strozza la cellula.",
+    "spiegazione_integrativa": "I microtubuli di tubulina costituiscono invece il fuso mitotico, che separa i cromosomi.",
+    "suggerimenti_trucchi": "Contrarsi è il compito della coppia che lavora anche nel muscolo.",
+    "argomento_approfondimento": "Citocinesi: anello contrattile"
+  },
+  {
+    "id_domanda": 492,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Una chinasi ciclina-dipendente (CDK) diventa attiva quando:",
+    "opzioni": [
+      "a) si lega alla propria ciclina",
+      "b) viene degradata dal proteasoma",
+      "c) si associa a un ribosoma libero",
+      "d) perde il proprio sito catalitico",
+      "e) si lega direttamente al centromero"
+    ],
+    "risposta_esatta": "a) si lega alla propria ciclina",
+    "spiegazione_esatta": "Le CDK sono presenti in forma inattiva. Il legame con la ciclina, che è la subunità regolativa, forma il complesso attivo.",
+    "spiegazione_integrativa": "Le cicline sono prodotte e degradate ciclicamente. Il complesso attivo fosforila le proteine necessarie alla fase successiva.",
+    "suggerimenti_trucchi": "Il nome lo dice: la chinasi «dipende» dalla ciclina.",
+    "argomento_approfondimento": "Chinasi ciclina-dipendenti"
+  },
+  {
+    "id_domanda": 493,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nel passaggio dalla fase G1 alla fase S, i complessi ciclina-CDK fosforilano la proteina pRb e così:",
+    "opzioni": [
+      "a) ne aumentano il freno sul ciclo cellulare",
+      "b) ne provocano il legame ai microtubuli",
+      "c) la trasformano in un enzima di riparo",
+      "d) ne rimuovono il freno sul ciclo cellulare",
+      "e) avviano la separazione dei cromatidi"
+    ],
+    "risposta_esatta": "d) ne rimuovono il freno sul ciclo cellulare",
+    "spiegazione_esatta": "pRb frena l'avanzamento del ciclo. Quando viene fosforilata si inattiva e la cellula può procedere verso la fase S.",
+    "spiegazione_integrativa": "Il gene di pRb è un oncosoppressore: se manca, la divisione può diventare incontrollata, come nel retinoblastoma.",
+    "suggerimenti_trucchi": "Per avanzare bisogna togliere il freno, non premerlo.",
+    "argomento_approfondimento": "Proteina pRb e passaggio G1/S"
+  },
+  {
+    "id_domanda": 494,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale funzione svolge la proteina p53 quando il DNA è danneggiato?",
+    "opzioni": [
+      "a) Accelera l'ingresso della cellula in mitosi",
+      "b) Sintetizza gli inneschi per la replicazione",
+      "c) Arresta il ciclo e può avviare l'apoptosi",
+      "d) Trasporta il DNA danneggiato nel citosol",
+      "e) Condensa i cromosomi in metafase"
+    ],
+    "risposta_esatta": "c) Arresta il ciclo e può avviare l'apoptosi",
+    "spiegazione_esatta": "p53 blocca il ciclo per dare tempo alla riparazione. Se il danno non è riparabile, avvia la morte cellulare programmata.",
+    "spiegazione_integrativa": "È codificata da un oncosoppressore: la sua perdita favorisce l'accumulo di mutazioni e lo sviluppo di tumori.",
+    "suggerimenti_trucchi": "Prima ferma, poi ripara o elimina.",
+    "argomento_approfondimento": "Proteina p53"
+  },
+  {
+    "id_domanda": 495,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "In una cellula umana che si divide ogni 24 ore circa, la fase più breve del ciclo è:",
+    "opzioni": [
+      "a) la fase G1",
+      "b) la fase S",
+      "c) la fase G2",
+      "d) lo stato G0",
+      "e) la fase M"
+    ],
+    "risposta_esatta": "e) la fase M",
+    "spiegazione_esatta": "La fase M dura circa un'ora, contro le 9-11 di G1, le 8-10 di S e le 4 circa di G2.",
+    "spiegazione_integrativa": "La cellula trascorre quindi in interfase la maggior parte del ciclo.",
+    "suggerimenti_trucchi": "La divisione è l'evento più appariscente, ma anche il più rapido.",
+    "argomento_approfondimento": "Ciclo cellulare: durata delle fasi"
+  },
+  {
+    "id_domanda": 496,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Durante la fase G1 del ciclo cellulare:",
+    "opzioni": [
+      "a) si replicano il DNA e gli istoni",
+      "b) la cellula cresce e aumenta di volume",
+      "c) i cromosomi si allineano all'equatore",
+      "d) i cromatidi fratelli si separano",
+      "e) l'involucro nucleare si frammenta"
+    ],
+    "risposta_esatta": "b) la cellula cresce e aumenta di volume",
+    "spiegazione_esatta": "G1 è compresa tra la fase M e la fase S. La cellula cresce e, verso la fine, sintetizza le proteine necessarie a duplicare il DNA.",
+    "spiegazione_integrativa": "La replicazione avviene in S; allineamento e separazione dei cromatidi appartengono alla mitosi.",
+    "suggerimenti_trucchi": "G sta per gap, «intervallo»: non c'è sintesi di DNA.",
+    "argomento_approfondimento": "Fase G1"
+  },
+  {
+    "id_domanda": 497,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale evento caratterizza la profase della mitosi?",
+    "opzioni": [
+      "a) La condensazione della cromatina in cromosomi",
+      "b) La replicazione del DNA nucleare",
+      "c) La separazione dei cromatidi fratelli",
+      "d) La ricomparsa dei nucleoli",
+      "e) La divisione del citoplasma"
+    ],
+    "risposta_esatta": "a) La condensazione della cromatina in cromosomi",
+    "spiegazione_esatta": "In profase la cromatina si condensa, il nucleolo scompare e tra i due centrosomi comincia a formarsi il fuso.",
+    "spiegazione_integrativa": "La separazione dei cromatidi avviene in anafase; i nucleoli ricompaiono in telofase.",
+    "suggerimenti_trucchi": "Prima di spostare i cromosomi, la cellula deve compattarli.",
+    "argomento_approfondimento": "Mitosi: inizio"
+  },
+  {
+    "id_domanda": 498,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "All'inizio della divisione l'involucro nucleare si frammenta in seguito alla:",
+    "opzioni": [
+      "a) defosforilazione delle lamine",
+      "b) acetilazione degli istoni",
+      "c) degradazione delle coesine",
+      "d) fosforilazione delle lamine",
+      "e) metilazione del DNA"
+    ],
+    "risposta_esatta": "d) fosforilazione delle lamine",
+    "spiegazione_esatta": "La fosforilazione fa depolimerizzare le lamine: la lamina nucleare si disgrega e l'involucro si frammenta in vescicole.",
+    "spiegazione_integrativa": "In telofase avviene l'inverso: le lamine vengono defosforilate e l'involucro si riforma.",
+    "suggerimenti_trucchi": "Fosfati aggiunti: la lamina si smonta. Fosfati rimossi: si rimonta.",
+    "argomento_approfondimento": "Lamina nucleare e mitosi"
+  },
+  {
+    "id_domanda": 499,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Dalla mitosi di una cellula aploide si ottengono:",
+    "opzioni": [
+      "a) due cellule diploidi",
+      "b) quattro cellule aploidi",
+      "c) una cellula diploide",
+      "d) quattro cellule diploidi",
+      "e) due cellule aploidi"
+    ],
+    "risposta_esatta": "e) due cellule aploidi",
+    "spiegazione_esatta": "La mitosi conserva il numero dei cromosomi: da una cellula aploide derivano due cellule aploidi.",
+    "spiegazione_integrativa": "È la meiosi, non la mitosi, a dimezzare il corredo cromosomico.",
+    "suggerimenti_trucchi": "Mitosi: le figlie sono sempre uguali alla madre.",
+    "argomento_approfondimento": "Mitosi di cellule aploidi"
+  },
+  {
+    "id_domanda": 500,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "I mitocondri aumentano di numero:",
+    "opzioni": [
+      "a) per mitosi, durante la metafase",
+      "b) per meiosi, durante la profase I",
+      "c) per scissione binaria, durante l'interfase",
+      "d) per gemmazione dall'apparato di Golgi",
+      "e) per sintesi completa a partire dal nucleo"
+    ],
+    "risposta_esatta": "c) per scissione binaria, durante l'interfase",
+    "spiegazione_esatta": "I mitocondri hanno un proprio DNA e si dividono per scissione binaria, come i batteri, durante l'interfase.",
+    "spiegazione_integrativa": "Lo stesso avviene per i cloroplasti delle cellule vegetali.",
+    "suggerimenti_trucchi": "Ricorda l'origine batterica dell'organulo.",
+    "argomento_approfondimento": "Duplicazione dei mitocondri"
+  },
+  {
+    "id_domanda": 501,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Gli individui originati per riproduzione asessuata da un solo genitore costituiscono:",
+    "opzioni": [
+      "a) una popolazione di gameti",
+      "b) un insieme di zigoti",
+      "c) una generazione di ibridi",
+      "d) un clone",
+      "e) un mosaico genetico"
+    ],
+    "risposta_esatta": "d) un clone",
+    "spiegazione_esatta": "Nella riproduzione asessuata i discendenti sono geneticamente identici tra loro e al genitore, salvo nuove mutazioni: formano un clone.",
+    "spiegazione_integrativa": "Avviene per scissione, gemmazione o frammentazione. La riproduzione sessuata produce invece variabilità genetica.",
+    "suggerimenti_trucchi": "Stesso DNA, un solo genitore: è una copia.",
+    "argomento_approfondimento": "Riproduzione asessuata"
+  },
+  {
+    "id_domanda": 502,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Al termine della prima divisione meiotica, nella specie umana, ogni cellula contiene:",
+    "opzioni": [
+      "a) 46 cromosomi monocromatidici",
+      "b) 23 cromosomi dicromatidici",
+      "c) 46 cromosomi dicromatidici",
+      "d) 23 cromosomi monocromatidici",
+      "e) 92 cromosomi monocromatidici"
+    ],
+    "risposta_esatta": "b) 23 cromosomi dicromatidici",
+    "spiegazione_esatta": "In meiosi I si separano gli omologhi: il numero dei cromosomi si dimezza, ma ogni cromosoma ha ancora due cromatidi.",
+    "spiegazione_integrativa": "I cromatidi fratelli si separano in meiosi II, che produce cellule con 23 cromosomi monocromatidici.",
+    "suggerimenti_trucchi": "Meiosi I dimezza i cromosomi, meiosi II divide i cromatidi.",
+    "argomento_approfondimento": "Telofase I: corredo cromosomico"
+  },
+  {
+    "id_domanda": 503,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "L'appaiamento dei cromosomi omologhi (sinapsi) inizia, in profase I, nello stadio di:",
+    "opzioni": [
+      "a) leptotene",
+      "b) pachitene",
+      "c) zigotene",
+      "d) diplotene",
+      "e) diacinesi"
+    ],
+    "risposta_esatta": "c) zigotene",
+    "spiegazione_esatta": "Nello zigotene gli omologhi si appaiano, stabilizzati dal complesso sinaptonemico.",
+    "spiegazione_integrativa": "La sinapsi è completa nel pachitene, dove avviene il crossing-over. Nel diplotene gli omologhi si allontanano e restano uniti nei chiasmi.",
+    "suggerimenti_trucchi": "Zigo- viene dal greco «giogo»: due elementi uniti insieme.",
+    "argomento_approfondimento": "Profase I: sinapsi"
+  },
+  {
+    "id_domanda": 504,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Con tre coppie di cromosomi omologhi, quante combinazioni di gameti può produrre il solo assortimento indipendente?",
+    "opzioni": [
+      "a) 3",
+      "b) 6",
+      "c) 9",
+      "d) 16",
+      "e) 8"
+    ],
+    "risposta_esatta": "e) 8",
+    "spiegazione_esatta": "Le combinazioni sono 2ⁿ, con n uguale al numero di coppie: 2³ = 8.",
+    "spiegazione_integrativa": "Nella specie umana n = 23 e le combinazioni superano gli 8 milioni, senza contare il crossing-over.",
+    "suggerimenti_trucchi": "Per ogni coppia le possibilità sono due: moltiplicale tra loro.",
+    "argomento_approfondimento": "Assortimento indipendente: numero di combinazioni"
+  },
+  {
+    "id_domanda": 505,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "La gonadotropina corionica umana (hCG), prodotta dopo l'annidamento, serve a:",
+    "opzioni": [
+      "a) provocare la rottura del follicolo",
+      "b) avviare la maturazione degli spermatozoi",
+      "c) far sfaldare la mucosa uterina",
+      "d) mantenere attivo il corpo luteo",
+      "e) bloccare la polispermia"
+    ],
+    "risposta_esatta": "d) mantenere attivo il corpo luteo",
+    "spiegazione_esatta": "L'hCG mantiene attivo il corpo luteo, che continua a produrre progesterone: l'endometrio non si sfalda e la gravidanza prosegue.",
+    "spiegazione_integrativa": "L'hCG è prodotta dal trofoblasto. L'ovulazione è invece provocata dal picco di LH.",
+    "suggerimenti_trucchi": "Senza hCG il corpo luteo regredisce e compare la mestruazione.",
+    "argomento_approfondimento": "Gonadotropina corionica (hCG)"
+  },
+  {
+    "id_domanda": 506,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Al momento dell'ovulazione, l'ovocita umano è:",
+    "opzioni": [
+      "a) un ovogonio in mitosi",
+      "b) un ovocita di primo ordine in diplotene",
+      "c) un ovocita di secondo ordine in metafase II",
+      "d) una cellula uovo che ha completato la meiosi",
+      "e) uno zigote in prima divisione"
+    ],
+    "risposta_esatta": "c) un ovocita di secondo ordine in metafase II",
+    "spiegazione_esatta": "Prima dell'ovulazione l'ovocita completa la meiosi I e inizia la meiosi II, che si arresta in metafase II.",
+    "spiegazione_integrativa": "La meiosi II si completa solo con la fecondazione. Il blocco in diplotene riguarda invece l'ovocita di primo ordine.",
+    "suggerimenti_trucchi": "Primo blocco: diplotene. Secondo blocco: metafase II.",
+    "argomento_approfondimento": "Ovulazione: stadio dell'ovocita"
+  },
+  {
+    "id_domanda": 507,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nella fase proliferativa del ciclo uterino, l'ispessimento dell'endometrio è stimolato:",
+    "opzioni": [
+      "a) dal progesterone del corpo luteo",
+      "b) dal testosterone della surrene",
+      "c) dall'hCG del trofoblasto",
+      "d) dall'insulina del pancreas",
+      "e) dagli estrogeni del follicolo"
+    ],
+    "risposta_esatta": "e) dagli estrogeni del follicolo",
+    "spiegazione_esatta": "L'FSH fa crescere il follicolo, che produce estrogeni. Gli estrogeni fanno proliferare l'endometrio.",
+    "spiegazione_integrativa": "Dopo l'ovulazione prevale il progesterone del corpo luteo, che avvia la fase secretiva.",
+    "suggerimenti_trucchi": "Prima metà del ciclo: estrogeni. Seconda metà: progesterone.",
+    "argomento_approfondimento": "Ciclo uterino: ruolo degli estrogeni"
+  },
+  {
+    "id_domanda": 508,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Durante la segmentazione, i blastomeri:",
+    "opzioni": [
+      "a) si dividono per mitosi senza accrescersi",
+      "b) si dividono per meiosi e diventano aploidi",
+      "c) si fondono tra loro formando i gameti",
+      "d) aumentano di volume senza dividersi",
+      "e) migrano formando i tre foglietti"
+    ],
+    "risposta_esatta": "a) si dividono per mitosi senza accrescersi",
+    "spiegazione_esatta": "La segmentazione è una serie di mitosi senza accrescimento: le cellule aumentano di numero e diventano più piccole.",
+    "spiegazione_integrativa": "Il rapporto tra nucleo e citoplasma cresce. La migrazione che forma i foglietti avviene più tardi, nella gastrulazione.",
+    "suggerimenti_trucchi": "Come tagliare una torta: più fette, stessa torta.",
+    "argomento_approfondimento": "Segmentazione dello zigote"
+  },
+  {
+    "id_domanda": 509,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "L'acrosoma dello spermatozoo è una vescicola ricca di enzimi che deriva:",
+    "opzioni": [
+      "a) dai mitocondri",
+      "b) dal nucleolo",
+      "c) dal reticolo liscio",
+      "d) dai perossisomi",
+      "e) dall'apparato di Golgi"
+    ],
+    "risposta_esatta": "e) dall'apparato di Golgi",
+    "spiegazione_esatta": "L'acrosoma ricopre la parte anteriore del nucleo e deriva dall'apparato di Golgi. I suoi enzimi aiutano ad attraversare la zona pellucida.",
+    "spiegazione_integrativa": "I mitocondri si trovano nel tratto intermedio e forniscono l'energia per il movimento della coda.",
+    "suggerimenti_trucchi": "Le vescicole piene di enzimi si formano nel Golgi, come i lisosomi.",
+    "argomento_approfondimento": "Spermatozoo: acrosoma"
+  },
+  {
+    "id_domanda": 510,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale percentuale approssimativa del peso di una cellula è costituita da acqua?",
+    "opzioni": [
+      "a) 1-5%",
+      "b) 20-30%",
+      "c) 40-50%",
+      "d) 70-80%",
+      "e) 95-99%"
+    ],
+    "risposta_esatta": "d) 70-80%",
+    "spiegazione_esatta": "L'acqua è la componente più abbondante della cellula e ne costituisce il 70-80% del peso.",
+    "spiegazione_integrativa": "Il 20-30% è formato dalle biomolecole: proteine, carboidrati, lipidi e acidi nucleici.",
+    "suggerimenti_trucchi": "Acqua e biomolecole si dividono quasi tutto il peso: circa tre quarti e un quarto.",
+    "argomento_approfondimento": "Composizione della cellula: acqua"
+  },
+  {
+    "id_domanda": 511,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale tra i seguenti bioelementi è presente in tracce, ma è essenziale?",
+    "opzioni": [
+      "a) Carbonio",
+      "b) Ferro",
+      "c) Azoto",
+      "d) Ossigeno",
+      "e) Idrogeno"
+    ],
+    "risposta_esatta": "b) Ferro",
+    "spiegazione_esatta": "Il ferro è presente in quantità minime ma è indispensabile, come rame, manganese, zinco, iodio, fluoro e silicio.",
+    "spiegazione_integrativa": "Carbonio, ossigeno, idrogeno e azoto, con fosforo e zolfo, costituiscono circa il 95% della sostanza vivente.",
+    "suggerimenti_trucchi": "Escludi gli elementi che formano lo scheletro delle biomolecole.",
+    "argomento_approfondimento": "Bioelementi in tracce"
+  },
+  {
+    "id_domanda": 512,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Gli elettroni di valenza sono:",
+    "opzioni": [
+      "a) gli elettroni più vicini al nucleo",
+      "b) le particelle prive di carica del nucleo",
+      "c) gli elettroni del livello più esterno",
+      "d) gli elettroni presenti soltanto negli ioni",
+      "e) le particelle che determinano il numero atomico"
+    ],
+    "risposta_esatta": "c) gli elettroni del livello più esterno",
+    "spiegazione_esatta": "Gli elettroni di valenza occupano il livello più esterno dell'atomo. Possono essere condivisi, ceduti o acquistati e partecipano ai legami chimici.",
+    "spiegazione_integrativa": "Il carbonio ne ha quattro e può formare quattro legami covalenti. Il numero atomico indica invece i protoni.",
+    "suggerimenti_trucchi": "Per legarsi agli altri atomi servono gli elettroni che stanno in superficie.",
+    "argomento_approfondimento": "Elettroni di valenza"
+  },
+  {
+    "id_domanda": 513,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quando il cloruro di sodio si scioglie in acqua, gli ioni Na⁺ vengono circondati da molecole d'acqua orientate:",
+    "opzioni": [
+      "a) con l'ossigeno rivolto verso lo ione",
+      "b) con gli idrogeni rivolti verso lo ione",
+      "c) in modo casuale rispetto allo ione",
+      "d) con i legami covalenti già rotti",
+      "e) in modo da formare un clatrato"
+    ],
+    "risposta_esatta": "a) con l'ossigeno rivolto verso lo ione",
+    "spiegazione_esatta": "Lo ione Na⁺ è positivo e attira l'ossigeno, che ha una parziale carica negativa. Si forma un guscio di idratazione, o solvatazione.",
+    "spiegazione_integrativa": "Lo ione Cl⁻ attira invece gli idrogeni. I clatrati si formano attorno ai composti apolari.",
+    "suggerimenti_trucchi": "Cariche opposte si attraggono: qual è il polo negativo dell'acqua?",
+    "argomento_approfondimento": "Idratazione degli ioni"
+  },
+  {
+    "id_domanda": 514,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Rispetto a un legame doppio, il legame semplice tra due atomi di carbonio:",
+    "opzioni": [
+      "a) è sempre ionico",
+      "b) impedisce ogni movimento",
+      "c) si forma soltanto negli anelli",
+      "d) richiede un atomo di azoto",
+      "e) permette la rotazione degli atomi"
+    ],
+    "risposta_esatta": "e) permette la rotazione degli atomi",
+    "spiegazione_esatta": "Il legame semplice permette agli atomi di ruotare. I legami doppi e tripli sono rigidi.",
+    "spiegazione_integrativa": "La rigidità del doppio legame spiega il «gomito» delle catene insature degli acidi grassi.",
+    "suggerimenti_trucchi": "Un solo perno lascia girare, due perni bloccano.",
+    "argomento_approfondimento": "Legami carbonio-carbonio"
+  },
+  {
+    "id_domanda": 515,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "La reazione di condensazione tra due monomeri:",
+    "opzioni": [
+      "a) consuma una molecola d'acqua e rompe un legame",
+      "b) libera ossigeno e rompe un legame covalente",
+      "c) libera una molecola d'acqua e rompe un legame",
+      "d) libera una molecola d'acqua e forma un legame",
+      "e) consuma una molecola d'acqua e forma un legame"
+    ],
+    "risposta_esatta": "d) libera una molecola d'acqua e forma un legame",
+    "spiegazione_esatta": "Nella condensazione due monomeri si uniscono con un legame covalente e si libera una molecola d'acqua.",
+    "spiegazione_integrativa": "L'idrolisi è la reazione inversa: una molecola d'acqua rompe il legame e libera i monomeri.",
+    "suggerimenti_trucchi": "Idro-lisi: rottura con l'acqua. La condensazione fa il contrario.",
+    "argomento_approfondimento": "Condensazione e idrolisi"
+  },
+  {
+    "id_domanda": 516,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nella forma ad anello del glucosio, il gruppo –OH glicosidico è legato al carbonio:",
+    "opzioni": [
+      "a) 1",
+      "b) 2",
+      "c) 3",
+      "d) 4",
+      "e) 6"
+    ],
+    "risposta_esatta": "a) 1",
+    "spiegazione_esatta": "Quando la catena si chiude, il gruppo aldeidico scompare e sul carbonio 1 compare l'–OH glicosidico.",
+    "spiegazione_integrativa": "La sua posizione rispetto al piano dell'anello distingue gli anomeri α e β.",
+    "suggerimenti_trucchi": "Negli aldosi il gruppo aldeidico è all'estremità della catena: da lì parte la numerazione.",
+    "argomento_approfondimento": "Monosaccaridi ciclici: carbonio glicosidico"
+  },
+  {
+    "id_domanda": 517,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Maltosio e cellobiosio, entrambi formati da due molecole di glucosio, differiscono per:",
+    "opzioni": [
+      "a) il numero di atomi di carbonio",
+      "b) la presenza di galattosio",
+      "c) il tipo di legame, α o β",
+      "d) la presenza di gruppi amminici",
+      "e) il numero di monosaccaridi"
+    ],
+    "risposta_esatta": "c) il tipo di legame, α o β",
+    "spiegazione_esatta": "Nel maltosio il legame è α(1→4), nel cellobiosio β(1→4).",
+    "spiegazione_integrativa": "Il lattosio contiene invece glucosio e galattosio, con legame β(1→4).",
+    "suggerimenti_trucchi": "Stessi zuccheri, stessi carboni uniti: cambia solo l'orientamento del legame.",
+    "argomento_approfondimento": "Disaccaridi: cellobiosio"
+  },
+  {
+    "id_domanda": 518,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "L'organismo umano non digerisce la cellulosa perché:",
+    "opzioni": [
+      "a) la cellulosa è formata da amminoacidi",
+      "b) la cellulosa contiene desossiribosio",
+      "c) la cellulosa non contiene glucosio",
+      "d) la cellulosa è un polimero idrofobo",
+      "e) i suoi enzimi non scindono i legami β"
+    ],
+    "risposta_esatta": "e) i suoi enzimi non scindono i legami β",
+    "spiegazione_esatta": "Le unità di glucosio della cellulosa sono unite da legami β-glicosidici, che gli enzimi digestivi umani non riescono a rompere.",
+    "spiegazione_integrativa": "Amido e glicogeno hanno legami α e vengono digeriti. La cellulosa assunta con la dieta costituisce la fibra.",
+    "suggerimenti_trucchi": "Stesso monomero dell'amido, ma legame diverso.",
+    "argomento_approfondimento": "Legame β-glicosidico e digestione"
+  },
+  {
+    "id_domanda": 519,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Un trigliceride è formato da:",
+    "opzioni": [
+      "a) sfingosina e una catena di acido grasso",
+      "b) glicerolo e tre catene di acidi grassi",
+      "c) glicerolo, due acidi grassi e un fosfato",
+      "d) quattro anelli carboniosi condensati",
+      "e) tre molecole di glicerolo e un acido grasso"
+    ],
+    "risposta_esatta": "b) glicerolo e tre catene di acidi grassi",
+    "spiegazione_esatta": "Nel trigliceride ogni gruppo –OH del glicerolo forma un legame estere con un acido grasso.",
+    "spiegazione_integrativa": "Glicerolo, due acidi grassi e un gruppo fosfato formano l'acido fosfatidico, base dei fosfolipidi.",
+    "suggerimenti_trucchi": "Tri: tre acidi grassi. Il glicerolo è uno solo.",
+    "argomento_approfondimento": "Trigliceridi: composizione"
+  },
+  {
+    "id_domanda": 520,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale gruppo comprende soltanto molecole di natura steroidea?",
+    "opzioni": [
+      "a) Insulina, glucagone ed emoglobina",
+      "b) Amido, glicogeno e cellulosa",
+      "c) Ceramide, colina e glicerolo",
+      "d) Colesterolo, sali biliari e ormoni sessuali",
+      "e) Trigliceridi, fosfolipidi e sfingomielina"
+    ],
+    "risposta_esatta": "d) Colesterolo, sali biliari e ormoni sessuali",
+    "spiegazione_esatta": "Colesterolo, sali biliari, ormoni sessuali e ormoni corticosurrenalici condividono lo scheletro a quattro anelli condensati.",
+    "spiegazione_integrativa": "Insulina e glucagone sono ormoni proteici: non tutti gli ormoni sono steroidi.",
+    "suggerimenti_trucchi": "Cerca le molecole che derivano dal colesterolo o gli somigliano.",
+    "argomento_approfondimento": "Steroidi: esempi"
+  },
+  {
+    "id_domanda": 521,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale amminoacido non possiede un carbonio α asimmetrico?",
+    "opzioni": [
+      "a) Alanina",
+      "b) Lisina",
+      "c) Glicina",
+      "d) Valina",
+      "e) Cisteina"
+    ],
+    "risposta_esatta": "c) Glicina",
+    "spiegazione_esatta": "Il gruppo laterale della glicina è un atomo di idrogeno. Il carbonio α lega quindi due idrogeni e non quattro gruppi diversi.",
+    "spiegazione_integrativa": "Gli altri amminoacidi delle proteine sono chirali e appartengono alla serie L.",
+    "suggerimenti_trucchi": "Cerca l'amminoacido con il gruppo R più piccolo.",
+    "argomento_approfondimento": "Amminoacidi: chiralità"
+  },
+  {
+    "id_domanda": 522,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale RNA ribosomiale catalizza la formazione del legame peptidico negli eucarioti?",
+    "opzioni": [
+      "a) 5S",
+      "b) 5,8S",
+      "c) 16S",
+      "d) 18S",
+      "e) 28S"
+    ],
+    "risposta_esatta": "e) 28S",
+    "spiegazione_esatta": "Negli eucarioti l'attività catalitica appartiene all'rRNA 28S, che agisce da ribozima.",
+    "spiegazione_integrativa": "Nei procarioti la stessa funzione è svolta dall'rRNA 23S. In entrambi i casi l'rRNA si trova nella subunità maggiore.",
+    "suggerimenti_trucchi": "Subunità maggiore, rRNA più grande.",
+    "argomento_approfondimento": "Legame peptidico: rRNA catalitico"
+  },
+  {
+    "id_domanda": 523,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Come sono orientati i legami a idrogeno nell'α-elica e nel foglietto β?",
+    "opzioni": [
+      "a) Paralleli all'asse nell'elica, perpendicolari alle catene nel foglietto",
+      "b) Perpendicolari all'asse nell'elica, paralleli alle catene nel foglietto",
+      "c) Paralleli all'asse nell'elica, assenti nel foglietto",
+      "d) Assenti nell'elica, perpendicolari alle catene nel foglietto",
+      "e) Orientati a caso sia nell'elica sia nel foglietto"
+    ],
+    "risposta_esatta": "a) Paralleli all'asse nell'elica, perpendicolari alle catene nel foglietto",
+    "spiegazione_esatta": "Nell'α-elica i legami a idrogeno sono paralleli all'asse della spirale; nel foglietto β sono perpendicolari alla direzione delle catene.",
+    "spiegazione_integrativa": "I gruppi R sporgono verso l'esterno nell'α-elica, al di sopra e al di sotto del piano nel foglietto β.",
+    "suggerimenti_trucchi": "Immagina una molla, con i legami tra una spira e l'altra, e due nastri affiancati.",
+    "argomento_approfondimento": "Struttura secondaria: α-elica e foglietto β"
+  },
+  {
+    "id_domanda": 524,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "La struttura terziaria di una proteina è determinata dalle interazioni tra:",
+    "opzioni": [
+      "a) le basi azotate dei nucleotidi",
+      "b) le estremità N- e C-terminale",
+      "c) due o più catene polipeptidiche",
+      "d) i gruppi laterali R degli amminoacidi",
+      "e) i gruppi N–H e C=O dello scheletro"
+    ],
+    "risposta_esatta": "d) i gruppi laterali R degli amminoacidi",
+    "spiegazione_esatta": "La forma tridimensionale dipende dalle interazioni tra i gruppi R: legami a idrogeno, legami ionici, forze di Van der Waals e ponti disolfuro.",
+    "spiegazione_integrativa": "I legami tra i gruppi N–H e C=O dello scheletro stabilizzano invece la struttura secondaria.",
+    "suggerimenti_trucchi": "Secondaria: scheletro. Terziaria: gruppi laterali.",
+    "argomento_approfondimento": "Struttura terziaria: interazioni"
+  },
+  {
+    "id_domanda": 525,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Un anticorpo è formato da:",
+    "opzioni": [
+      "a) due catene α e due catene β legate al ferro",
+      "b) una sola catena polipeptidica ripiegata",
+      "c) due catene pesanti e due catene leggere",
+      "d) quattro catene pesanti identiche tra loro",
+      "e) tre catene avvolte a formare un'elica"
+    ],
+    "risposta_esatta": "c) due catene pesanti e due catene leggere",
+    "spiegazione_esatta": "Gli anticorpi hanno quattro catene, due pesanti e due leggere, unite da ponti disolfuro.",
+    "spiegazione_integrativa": "Due catene α e due catene β formano invece l'emoglobina. Entrambe le proteine hanno struttura quaternaria.",
+    "suggerimenti_trucchi": "Quattro catene, di due dimensioni diverse.",
+    "argomento_approfondimento": "Struttura quaternaria: anticorpi"
+  },
+  {
+    "id_domanda": 526,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale associazione tra molecole che collaborano con gli enzimi è corretta?",
+    "opzioni": [
+      "a) NAD e FAD: cofattori; Fe e Cu: coenzimi",
+      "b) NAD e FAD: coenzimi; Fe e Cu: cofattori",
+      "c) NAD e Fe: coenzimi; FAD e Cu: cofattori",
+      "d) NAD e FAD: substrati; Fe e Cu: inibitori",
+      "e) NAD e FAD: inibitori; Fe e Cu: substrati"
+    ],
+    "risposta_esatta": "b) NAD e FAD: coenzimi; Fe e Cu: cofattori",
+    "spiegazione_esatta": "NAD, FAD e NADP sono coenzimi, cioè molecole organiche. Gli ioni come ferro e rame sono cofattori.",
+    "spiegazione_integrativa": "Entrambi aiutano l'enzima a svolgere la catalisi. L'inibitore competitivo occupa invece il sito attivo.",
+    "suggerimenti_trucchi": "Molecola organica: coenzima. Ione metallico: cofattore.",
+    "argomento_approfondimento": "Coenzimi e cofattori"
+  },
+  {
+    "id_domanda": 527,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "L'energia di attivazione è l'energia necessaria:",
+    "opzioni": [
+      "a) a sintetizzare l'enzima che catalizza la reazione",
+      "b) a mantenere costante il pH della soluzione",
+      "c) a separare i prodotti dall'enzima",
+      "d) a rendere solubili i substrati in acqua",
+      "e) a formare il complesso attivato dei reagenti"
+    ],
+    "risposta_esatta": "e) a formare il complesso attivato dei reagenti",
+    "spiegazione_esatta": "I reagenti devono scontrarsi con energia sufficiente a formare il complesso attivato, da cui nascono i prodotti.",
+    "spiegazione_integrativa": "Gli enzimi abbassano l'energia di attivazione e quindi accelerano la reazione, senza consumarsi.",
+    "suggerimenti_trucchi": "È la soglia da superare prima che la reazione possa procedere.",
+    "argomento_approfondimento": "Energia di attivazione"
+  },
+  {
+    "id_domanda": 528,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Le proteine fosfatasi regolano l'attività di altre proteine:",
+    "opzioni": [
+      "a) rimuovendo gruppi fosfato",
+      "b) aggiungendo gruppi fosfato",
+      "c) tagliando legami peptidici",
+      "d) aggiungendo catene di zuccheri",
+      "e) legandosi al loro substrato"
+    ],
+    "risposta_esatta": "a) rimuovendo gruppi fosfato",
+    "spiegazione_esatta": "Le fosfatasi rimuovono i gruppi fosfato (defosforilazione), mentre le chinasi li aggiungono prendendoli dall'ATP.",
+    "spiegazione_integrativa": "A seconda della proteina, la fosforilazione può attivarla o inattivarla.",
+    "suggerimenti_trucchi": "Chinasi e fosfatasi fanno lavori opposti sullo stesso gruppo chimico.",
+    "argomento_approfondimento": "Regolazione covalente: fosfatasi"
+  },
+  {
+    "id_domanda": 529,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Chi affermò, nel 1855, che le cellule nascono dalla divisione di altre cellule?",
+    "opzioni": [
+      "a) Robert Hooke",
+      "b) Theodor Schwann",
+      "c) Gregor Mendel",
+      "d) Rudolf Virchow",
+      "e) James Watson"
+    ],
+    "risposta_esatta": "d) Rudolf Virchow",
+    "spiegazione_esatta": "Virchow affermò che ogni cellula deriva dalla divisione di un'altra cellula.",
+    "spiegazione_integrativa": "Hooke osservò per primo le «celle» del sughero (1665). Schleiden e Schwann stabilirono che piante e animali sono formati da cellule (1838-1839).",
+    "suggerimenti_trucchi": "Metti in ordine: prima si vedono, poi si riconoscono ovunque, infine si capisce da dove nascono.",
+    "argomento_approfondimento": "Storia della teoria cellulare"
+  },
+  {
+    "id_domanda": 530,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Le proteine di membrana periferiche:",
+    "opzioni": [
+      "a) attraversano più volte il doppio strato",
+      "b) formano canali per il passaggio degli ioni",
+      "c) si associano alla superficie della membrana",
+      "d) sono inserite nel centro idrofobo",
+      "e) sono sintetizzate all'interno dei lisosomi"
+    ],
+    "risposta_esatta": "c) si associano alla superficie della membrana",
+    "spiegazione_esatta": "Le proteine periferiche non penetrano nel doppio strato: si legano alla sua superficie con legami non covalenti.",
+    "spiegazione_integrativa": "Sul versante citoplasmatico ancorano il citoscheletro. Canali, trasportatori e recettori sono proteine integrali.",
+    "suggerimenti_trucchi": "Periferico significa «al margine», non «dentro».",
+    "argomento_approfondimento": "Proteine di membrana periferiche"
+  },
+  {
+    "id_domanda": 531,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Le membrane cellulari si dicono asimmetriche perché:",
+    "opzioni": [
+      "a) hanno spessore diverso in ogni punto",
+      "b) i due foglietti hanno composizione diversa",
+      "c) contengono proteine soltanto all'esterno",
+      "d) lasciano passare l'acqua in un solo senso",
+      "e) hanno le code dei fosfolipidi all'esterno"
+    ],
+    "risposta_esatta": "b) i due foglietti hanno composizione diversa",
+    "spiegazione_esatta": "I due strati della membrana hanno lipidi e proteine diversi, e i carboidrati si trovano solo sul versante esterno.",
+    "spiegazione_integrativa": "La diversa composizione è alla base delle differenze funzionali tra le membrane dei vari tipi cellulari.",
+    "suggerimenti_trucchi": "Confronta la faccia esterna con quella rivolta verso il citoplasma.",
+    "argomento_approfondimento": "Asimmetria delle membrane"
+  },
+  {
+    "id_domanda": 532,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Un aumento degli acidi grassi insaturi nei fosfolipidi rende la membrana:",
+    "opzioni": [
+      "a) più fluida, perché le catene si impacchettano meno",
+      "b) più rigida, perché le catene si impacchettano di più",
+      "c) più spessa, perché le catene si allungano",
+      "d) priva di proteine, perché le catene le respingono",
+      "e) impermeabile ai gas, perché le catene si saldano"
+    ],
+    "risposta_esatta": "a) più fluida, perché le catene si impacchettano meno",
+    "spiegazione_esatta": "I doppi legami piegano le catene, che si dispongono meno vicine: la membrana diventa più fluida.",
+    "spiegazione_integrativa": "Anche il colesterolo regola la fluidità: limita il movimento delle catene ad alta temperatura e ne impedisce l'impacchettamento a bassa temperatura.",
+    "suggerimenti_trucchi": "È lo stesso motivo per cui l'olio è liquido e il burro è solido.",
+    "argomento_approfondimento": "Fluidità della membrana: acidi grassi"
+  },
+  {
+    "id_domanda": 533,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "La diffusione facilitata mediata da trasportatori è saturabile perché:",
+    "opzioni": [
+      "a) il soluto viene trasportato contro gradiente",
+      "b) l'ATP della cellula si esaurisce rapidamente",
+      "c) la membrana diventa impermeabile all'acqua",
+      "d) il soluto si lega alle code dei fosfolipidi",
+      "e) il numero dei trasportatori è limitato"
+    ],
+    "risposta_esatta": "e) il numero dei trasportatori è limitato",
+    "spiegazione_esatta": "Quando tutti i trasportatori sono occupati, un aumento della concentrazione del soluto non accelera più il trasporto.",
+    "spiegazione_integrativa": "Un esempio è il glucosio nel rene: se la glicemia è molto alta, i trasportatori si saturano e il glucosio compare nelle urine.",
+    "suggerimenti_trucchi": "Pensa ai posti di un traghetto: quando sono pieni, chi resta deve aspettare.",
+    "argomento_approfondimento": "Diffusione facilitata: saturazione"
+  },
+  {
+    "id_domanda": 534,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale coppia di sostanze attraversa la membrana per diffusione semplice?",
+    "opzioni": [
+      "a) Glucosio e amminoacidi",
+      "b) Ioni sodio e ioni potassio",
+      "c) Proteine e polisaccaridi",
+      "d) Ossigeno e anidride carbonica",
+      "e) Nucleotidi e ioni calcio"
+    ],
+    "risposta_esatta": "d) Ossigeno e anidride carbonica",
+    "spiegazione_esatta": "O₂ e CO₂ sono molecole piccole e apolari: attraversano direttamente il doppio strato, secondo gradiente.",
+    "spiegazione_integrativa": "Ioni e molecole polari, come il glucosio, hanno bisogno di canali o di trasportatori.",
+    "suggerimenti_trucchi": "Per sciogliersi nelle code dei fosfolipidi bisogna essere piccoli e apolari.",
+    "argomento_approfondimento": "Diffusione semplice: esempi"
+  },
+  {
+    "id_domanda": 535,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Per ogni molecola di ATP idrolizzata, la pompa Na⁺/K⁺ trasporta:",
+    "opzioni": [
+      "a) 2 Na⁺ fuori dalla cellula e 3 K⁺ dentro",
+      "b) 3 Na⁺ fuori dalla cellula e 2 K⁺ dentro",
+      "c) 3 Na⁺ dentro la cellula e 2 K⁺ fuori",
+      "d) 2 Na⁺ dentro la cellula e 3 K⁺ fuori",
+      "e) 3 Na⁺ e 3 K⁺ fuori dalla cellula"
+    ],
+    "risposta_esatta": "b) 3 Na⁺ fuori dalla cellula e 2 K⁺ dentro",
+    "spiegazione_esatta": "La pompa porta 3 Na⁺ fuori e 2 K⁺ dentro, entrambi contro gradiente.",
+    "spiegazione_integrativa": "Escono più cariche positive di quante ne entrano: la pompa contribuisce così al potenziale di membrana a riposo.",
+    "suggerimenti_trucchi": "Il sodio sta fuori e ha il numero più alto: 3 fuori, 2 dentro.",
+    "argomento_approfondimento": "Pompa Na⁺/K⁺: stechiometria"
+  },
+  {
+    "id_domanda": 536,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Le acquaporine sono:",
+    "opzioni": [
+      "a) pompe che trasportano acqua consumando ATP",
+      "b) vescicole che rilasciano acqua all'esterno",
+      "c) proteine canale che facilitano l'osmosi",
+      "d) lipidi che rendono la membrana impermeabile",
+      "e) enzimi che scindono la molecola d'acqua"
+    ],
+    "risposta_esatta": "c) proteine canale che facilitano l'osmosi",
+    "spiegazione_esatta": "Le acquaporine sono proteine canale specifiche per l'acqua. Servono perché il doppio strato da solo è poco permeabile all'acqua.",
+    "spiegazione_integrativa": "L'acqua si sposta comunque in modo passivo, dal lato con meno soluto a quello con più soluto.",
+    "suggerimenti_trucchi": "Poro per l'acqua: il passaggio è facilitato, non spinto.",
+    "argomento_approfondimento": "Acquaporine"
+  },
+  {
+    "id_domanda": 537,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Un globulo rosso posto in una soluzione di NaCl all'1,3% (ipertonica):",
+    "opzioni": [
+      "a) si gonfia fino alla lisi",
+      "b) mantiene il volume iniziale",
+      "c) assorbe acqua con le acquaporine",
+      "d) espelle sodio e scoppia",
+      "e) perde acqua e si raggrinzisce"
+    ],
+    "risposta_esatta": "e) perde acqua e si raggrinzisce",
+    "spiegazione_esatta": "All'esterno la concentrazione di soluti è maggiore: l'acqua esce dalla cellula per osmosi.",
+    "spiegazione_integrativa": "In soluzione isotonica (0,9%) il volume resta costante; in soluzione ipotonica (0,6%) la cellula si gonfia e può andare in lisi.",
+    "suggerimenti_trucchi": "L'acqua va dove c'è più soluto.",
+    "argomento_approfondimento": "Soluzioni ipertoniche"
+  },
+  {
+    "id_domanda": 538,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Le subunità del ribosoma procariotico 70S sono:",
+    "opzioni": [
+      "a) 40S e 60S",
+      "b) 35S e 35S",
+      "c) 30S e 50S",
+      "d) 20S e 50S",
+      "e) 30S e 40S"
+    ],
+    "risposta_esatta": "c) 30S e 50S",
+    "spiegazione_esatta": "Il ribosoma procariotico 70S è formato da una subunità minore 30S e da una maggiore 50S.",
+    "spiegazione_integrativa": "I valori S non si sommano, perché dipendono anche dalla forma. Negli eucarioti le subunità sono 40S e 60S e il ribosoma è 80S.",
+    "suggerimenti_trucchi": "Non cercare una somma esatta: S misura la velocità di sedimentazione.",
+    "argomento_approfondimento": "Ribosomi procariotici"
+  },
+  {
+    "id_domanda": 539,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale sequenza è usata per ricostruire le parentele evolutive tra gli esseri viventi?",
+    "opzioni": [
+      "a) L'rRNA 16S",
+      "b) Il DNA dei telomeri",
+      "c) Gli introni dell'emoglobina",
+      "d) Il cap dell'mRNA",
+      "e) La coda di poli(A)"
+    ],
+    "risposta_esatta": "a) L'rRNA 16S",
+    "spiegazione_esatta": "La sistematica molecolare confronta geni antichi e fondamentali, come quello dell'rRNA 16S.",
+    "spiegazione_integrativa": "Si confrontano anche le sequenze delle proteine del ribosoma. Da questi studi si distinguono batteri, archei ed eucarioti.",
+    "suggerimenti_trucchi": "Serve una molecola antica, presente in tutti e poco variabile.",
+    "argomento_approfondimento": "Sistematica molecolare"
+  },
+  {
+    "id_domanda": 540,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "I batteri si riproducono per:",
+    "opzioni": [
+      "a) mitosi e citocinesi",
+      "b) meiosi e fecondazione",
+      "c) coniugazione",
+      "d) scissione binaria",
+      "e) trasformazione"
+    ],
+    "risposta_esatta": "d) scissione binaria",
+    "spiegazione_esatta": "Nella scissione binaria il batterio duplica il genoma e si divide in due cellule uguali: è una riproduzione asessuata.",
+    "spiegazione_integrativa": "Coniugazione e trasformazione trasferiscono DNA tra batteri, ma non aumentano il numero di cellule.",
+    "suggerimenti_trucchi": "Non confondere lo scambio di geni con la moltiplicazione.",
+    "argomento_approfondimento": "Procarioti: riproduzione"
+  },
+  {
+    "id_domanda": 541,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale caratteristica dei mitocondri sostiene la teoria endosimbiontica?",
+    "opzioni": [
+      "a) La presenza di enzimi digestivi a pH acido",
+      "b) La continuità con il reticolo endoplasmatico",
+      "c) L'assenza di membrane proprie",
+      "d) La sintesi di tutte le proteine della cellula",
+      "e) Il DNA circolare e i ribosomi di tipo batterico"
+    ],
+    "risposta_esatta": "e) Il DNA circolare e i ribosomi di tipo batterico",
+    "spiegazione_esatta": "I mitocondri hanno un DNA proprio, circolare come quello dei batteri, e ribosomi simili a quelli procariotici.",
+    "spiegazione_integrativa": "Anche i cloroplasti hanno queste caratteristiche. Entrambi derivano da batteri inglobati da una cellula ancestrale.",
+    "suggerimenti_trucchi": "Cerca i tratti che un organulo condivide con un batterio.",
+    "argomento_approfondimento": "Teoria endosimbiontica: prove"
+  },
+  {
+    "id_domanda": 542,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Le creste mitocondriali sono ripiegamenti:",
+    "opzioni": [
+      "a) della membrana esterna",
+      "b) della membrana interna",
+      "c) dello spazio intermembrana",
+      "d) del reticolo endoplasmatico",
+      "e) della membrana nucleare"
+    ],
+    "risposta_esatta": "b) della membrana interna",
+    "spiegazione_esatta": "La membrana interna si ripiega nelle creste, che si estendono nella matrice e aumentano la superficie disponibile.",
+    "spiegazione_integrativa": "Sulle creste si trovano la catena respiratoria e l'ATP sintasi; nella matrice gli enzimi del ciclo di Krebs e il mtDNA.",
+    "suggerimenti_trucchi": "La membrana esterna è liscia: resta una sola possibilità.",
+    "argomento_approfondimento": "Mitocondrio: membrana interna"
+  },
+  {
+    "id_domanda": 543,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale sequenza ordina i filamenti del citoscheletro dal più sottile al più spesso?",
+    "opzioni": [
+      "a) Microtubuli, filamenti intermedi, microfilamenti",
+      "b) Filamenti intermedi, microfilamenti, microtubuli",
+      "c) Microfilamenti, microtubuli, filamenti intermedi",
+      "d) Microfilamenti, filamenti intermedi, microtubuli",
+      "e) Microtubuli, microfilamenti, filamenti intermedi"
+    ],
+    "risposta_esatta": "d) Microfilamenti, filamenti intermedi, microtubuli",
+    "spiegazione_esatta": "I microfilamenti misurano 7 nm, i filamenti intermedi 8-10 nm, i microtubuli 25 nm.",
+    "spiegazione_integrativa": "Sono formati, nell'ordine, da actina, proteine fibrose come le cheratine e tubulina.",
+    "suggerimenti_trucchi": "Gli «intermedi» si chiamano così proprio per il loro diametro.",
+    "argomento_approfondimento": "Citoscheletro: diametro dei filamenti"
+  },
+  {
+    "id_domanda": 544,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "La parete di un centriolo è formata da:",
+    "opzioni": [
+      "a) nove triplette di microtubuli",
+      "b) nove coppie di microfilamenti",
+      "c) tredici triplette di filamenti intermedi",
+      "d) due catene di actina intrecciate",
+      "e) otto subunità di nucleoporine"
+    ],
+    "risposta_esatta": "a) nove triplette di microtubuli",
+    "spiegazione_esatta": "Il centriolo ha struttura 9×3: nove triplette di microtubuli formano un cilindro cavo.",
+    "spiegazione_integrativa": "Tredici è invece il numero dei protofilamenti di un microtubulo. Il centrosoma contiene due centrioli.",
+    "suggerimenti_trucchi": "Ricorda 9×3 per il centriolo e 13 per il microtubulo.",
+    "argomento_approfondimento": "Centrioli: struttura"
+  },
+  {
+    "id_domanda": 545,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quali componenti sono tipici della matrice extracellulare?",
+    "opzioni": [
+      "a) Tubulina e dineina",
+      "b) Lamine e nucleoporine",
+      "c) Collagene e fibronectine",
+      "d) Istoni e condensine",
+      "e) Actina e miosina"
+    ],
+    "risposta_esatta": "c) Collagene e fibronectine",
+    "spiegazione_esatta": "La matrice extracellulare, secreta dalle cellule animali, è formata da carboidrati, proteine fibrose come il collagene e glicoproteine come le fibronectine.",
+    "spiegazione_integrativa": "Le integrine della membrana la riconoscono. Le cellule tumorali invasive perdono la capacità di legarsi alla matrice.",
+    "suggerimenti_trucchi": "Escludi le proteine che lavorano dentro la cellula o nel nucleo.",
+    "argomento_approfondimento": "Matrice extracellulare"
+  },
+  {
+    "id_domanda": 546,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quali proteine vengono sintetizzate sui ribosomi adesi al reticolo endoplasmatico rugoso?",
+    "opzioni": [
+      "a) Le proteine destinate al nucleo",
+      "b) Le proteine che restano nel citosol",
+      "c) Le proteine importate nei perossisomi",
+      "d) Gli istoni e le DNA polimerasi",
+      "e) Le proteine secrete all'esterno"
+    ],
+    "risposta_esatta": "e) Le proteine secrete all'esterno",
+    "spiegazione_esatta": "Sui ribosomi adesi al RER si completa la sintesi delle proteine di secrezione, di membrana e dei lisosomi.",
+    "spiegazione_integrativa": "Le proteine destinate a citosol, nucleo, mitocondri e perossisomi sono completate sui ribosomi liberi. Istoni e DNA polimerasi lavorano nel nucleo.",
+    "suggerimenti_trucchi": "Ciò che deve uscire dalla cellula passa prima dal reticolo.",
+    "argomento_approfondimento": "Ribosomi liberi e adesi"
+  },
+  {
+    "id_domanda": 547,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nel ciclo dell'HIV, la trascrittasi inversa:",
+    "opzioni": [
+      "a) traduce l'RNA virale in proteine",
+      "b) inserisce il provirus nel cromosoma",
+      "c) copia l'RNA virale in DNA",
+      "d) lega il recettore CD4 del linfocita",
+      "e) trascrive il provirus in RNA"
+    ],
+    "risposta_esatta": "c) copia l'RNA virale in DNA",
+    "spiegazione_esatta": "L'HIV è un retrovirus: il suo genoma è RNA e la trascrittasi inversa lo copia in DNA a doppia elica.",
+    "spiegazione_integrativa": "L'integrasi inserisce poi il DNA virale in un cromosoma della cellula. Il legame al CD4 dipende dalla glicoproteina gp120.",
+    "suggerimenti_trucchi": "Inversa rispetto alla trascrizione normale, che va dal DNA all'RNA.",
+    "argomento_approfondimento": "HIV: trascrittasi inversa"
+  },
+  {
+    "id_domanda": 548,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "L'HIV infetta soprattutto:",
+    "opzioni": [
+      "a) i globuli rossi maturi",
+      "b) i linfociti T CD4+",
+      "c) le cellule del fegato",
+      "d) i neuroni sensitivi",
+      "e) le cellule della cute"
+    ],
+    "risposta_esatta": "b) i linfociti T CD4+",
+    "spiegazione_esatta": "Il virus riconosce il recettore CD4 e infetta i linfociti T che lo espongono, cellule che coordinano le difese immunitarie.",
+    "spiegazione_integrativa": "La loro progressiva diminuzione porta, senza terapia, all'AIDS.",
+    "suggerimenti_trucchi": "Il bersaglio spiega la malattia: colpite le cellule di difesa, si riducono le difese.",
+    "argomento_approfondimento": "HIV: cellule bersaglio"
+  },
+  {
+    "id_domanda": 549,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Il fuoco di Sant'Antonio (herpes zoster) è dovuto:",
+    "opzioni": [
+      "a) a una prima infezione da virus dell'influenza",
+      "b) all'integrazione dell'HIV in un cromosoma",
+      "c) a un'infezione batterica dei nervi",
+      "d) alla riattivazione del virus della varicella",
+      "e) a una mutazione ereditaria della cute"
+    ],
+    "risposta_esatta": "d) alla riattivazione del virus della varicella",
+    "spiegazione_esatta": "Dopo la varicella il virus varicella-zoster resta latente nei neuroni. Se si riattiva, causa l'herpes zoster.",
+    "spiegazione_integrativa": "Stress e calo delle difese possono favorire la riattivazione. Anche l'herpes simplex resta latente nei neuroni.",
+    "suggerimenti_trucchi": "Il nome del virus unisce le due malattie: varicella e zoster.",
+    "argomento_approfondimento": "Virus latenti"
+  },
+  {
+    "id_domanda": 550,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quali basi azotate sono purine?",
+    "opzioni": [
+      "a) Citosina e timina",
+      "b) Uracile e guanina",
+      "c) Adenina e timina",
+      "d) Citosina e uracile",
+      "e) Adenina e guanina"
+    ],
+    "risposta_esatta": "e) Adenina e guanina",
+    "spiegazione_esatta": "Adenina e guanina sono purine, formate da due anelli. Citosina, timina e uracile sono pirimidine, con un solo anello.",
+    "spiegazione_integrativa": "Nella doppia elica una purina si appaia sempre con una pirimidina: il diametro resta così costante.",
+    "suggerimenti_trucchi": "Le purine sono due e hanno due anelli.",
+    "argomento_approfondimento": "Basi azotate: purine e pirimidine"
+  },
+  {
+    "id_domanda": 551,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nel DNA-B, la distanza tra due coppie di basi consecutive è di:",
+    "opzioni": [
+      "a) 2 nm",
+      "b) 3,4 nm",
+      "c) 0,34 nm",
+      "d) 10 nm",
+      "e) 30 nm"
+    ],
+    "risposta_esatta": "c) 0,34 nm",
+    "spiegazione_esatta": "Le coppie di basi distano 0,34 nm l'una dall'altra.",
+    "spiegazione_integrativa": "Un giro completo misura 3,4 nm e contiene 10 coppie di basi; il diametro è di 2 nm. Le fibre di cromatina misurano 10 e 30 nm.",
+    "suggerimenti_trucchi": "Dieci coppie per giro: la distanza è un decimo del passo.",
+    "argomento_approfondimento": "Doppia elica: misure"
+  },
+  {
+    "id_domanda": 552,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Il genoma nucleare di una cellula umana aploide è formato da circa:",
+    "opzioni": [
+      "a) 16.569 coppie di basi",
+      "b) 4 milioni di coppie di basi",
+      "c) 20.000 coppie di basi",
+      "d) 3,2 miliardi di coppie di basi",
+      "e) 6,4 miliardi di coppie di basi"
+    ],
+    "risposta_esatta": "d) 3,2 miliardi di coppie di basi",
+    "spiegazione_esatta": "Uno spermatozoo o una cellula uovo contengono circa 3,2 × 10⁹ coppie di basi.",
+    "spiegazione_integrativa": "Una cellula somatica diploide ne contiene circa il doppio, 6,4 miliardi. 16.569 è la dimensione del DNA mitocondriale.",
+    "suggerimenti_trucchi": "Controlla sempre se la domanda parla di cellula aploide o diploide.",
+    "argomento_approfondimento": "Genoma umano aploide"
+  },
+  {
+    "id_domanda": 553,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Durante l'assemblaggio dell'ottamero istonico, quali istoni formano il tetramero iniziale?",
+    "opzioni": [
+      "a) H2A e H2B",
+      "b) H3 e H4",
+      "c) H1 e H3",
+      "d) H2A e H4",
+      "e) H1 e H2B"
+    ],
+    "risposta_esatta": "b) H3 e H4",
+    "spiegazione_esatta": "Due dimeri H3-H4 si uniscono nel tetramero, al quale si associano poi due dimeri H2A-H2B.",
+    "spiegazione_integrativa": "L'istone H1 non fa parte dell'ottamero: si lega nel punto in cui il DNA entra ed esce dal nucleosoma.",
+    "suggerimenti_trucchi": "Prima il cuore H3-H4, poi si aggiungono i dimeri H2A-H2B.",
+    "argomento_approfondimento": "Nucleosoma: assemblaggio"
+  },
+  {
+    "id_domanda": 554,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "La fibra di cromatina da 30 nm, detta anche solenoide:",
+    "opzioni": [
+      "a) non è accessibile agli apparati di trascrizione",
+      "b) è formata da DNA privo di proteine",
+      "c) è il massimo compattamento del cromosoma",
+      "d) contiene nucleosomi distesi a collana di perle",
+      "e) si trova soltanto nelle cellule procariotiche"
+    ],
+    "risposta_esatta": "a) non è accessibile agli apparati di trascrizione",
+    "spiegazione_esatta": "Nella fibra da 30 nm i nucleosomi si dispongono a spirale e la cromatina non è accessibile a replicazione e trascrizione.",
+    "spiegazione_integrativa": "La collana di perle è la fibra da 10 nm, accessibile. Il massimo compattamento è il cromosoma metafasico, spesso 1400 nm.",
+    "suggerimenti_trucchi": "Più la fibra è compatta, meno gli enzimi riescono a raggiungere il DNA.",
+    "argomento_approfondimento": "Fibra da 30 nm"
+  },
+  {
+    "id_domanda": 555,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "I domini ad ansa della cromatina si formano grazie al legame del DNA con:",
+    "opzioni": [
+      "a) l'ottamero istonico",
+      "b) le proteine SSB",
+      "c) la DNA ligasi",
+      "d) le nucleoporine",
+      "e) le proteine scaffold"
+    ],
+    "risposta_esatta": "e) le proteine scaffold",
+    "spiegazione_esatta": "Le proteine scaffold, cioè di impalcatura, sono non istoniche. Si legano a sequenze specifiche, le SAR, e organizzano la cromatina in anse.",
+    "spiegazione_integrativa": "I domini ad ansa prendono contatto con la lamina nucleare. L'ottamero istonico forma invece il nucleosoma.",
+    "suggerimenti_trucchi": "Dopo gli istoni, i livelli superiori richiedono proteine non istoniche.",
+    "argomento_approfondimento": "Domini ad ansa"
+  },
+  {
+    "id_domanda": 556,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nel nucleo in interfase ogni cromosoma:",
+    "opzioni": [
+      "a) è libero di muoversi ed è mescolato agli altri",
+      "b) è agganciato ai microtubuli del fuso",
+      "c) occupa un'area specifica, detta territorio",
+      "d) si trova sempre all'interno del nucleolo",
+      "e) è appaiato al proprio cromosoma omologo"
+    ],
+    "risposta_esatta": "c) occupa un'area specifica, detta territorio",
+    "spiegazione_esatta": "Il DNA di ciascun cromosoma occupa un'area distinta del nucleo, il territorio cromosomico o nucleare.",
+    "spiegazione_integrativa": "Lo spostamento di una regione fuori dal proprio territorio può influenzare l'attivazione o la repressione dei geni.",
+    "suggerimenti_trucchi": "Cromosomi distesi, ma ciascuno al proprio posto.",
+    "argomento_approfondimento": "Territori cromosomici"
+  },
+  {
+    "id_domanda": 557,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "La sigla 14q21 indica una regione situata:",
+    "opzioni": [
+      "a) sul braccio corto del cromosoma 21",
+      "b) sul braccio corto del cromosoma 14",
+      "c) sul braccio lungo del cromosoma 21",
+      "d) sul braccio lungo del cromosoma 14",
+      "e) sul centromero del cromosoma 14"
+    ],
+    "risposta_esatta": "d) sul braccio lungo del cromosoma 14",
+    "spiegazione_esatta": "Il primo numero indica il cromosoma, la lettera q il braccio lungo. Le cifre seguenti indicano regione 2 e banda 1.",
+    "spiegazione_integrativa": "Il braccio corto si indica con la lettera p.",
+    "suggerimenti_trucchi": "p sta per petit, «piccolo»; q è la lettera successiva e indica l'altro braccio.",
+    "argomento_approfondimento": "Nomenclatura citogenetica"
+  },
+  {
+    "id_domanda": 558,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "L'esperimento di Griffith (1928) dimostrò che:",
+    "opzioni": [
+      "a) il DNA si replica in modo semiconservativo",
+      "b) le basi A e T sono in quantità uguale",
+      "c) il DNA ha una struttura a doppia elica",
+      "d) i geni si trovano sui cromosomi",
+      "e) batteri uccisi possono trasformare batteri vivi"
+    ],
+    "risposta_esatta": "e) batteri uccisi possono trasformare batteri vivi",
+    "spiegazione_esatta": "Griffith scoprì che un «principio trasformante», presente in batteri uccisi al calore, poteva modificare batteri vivi.",
+    "spiegazione_integrativa": "Nel 1944 Avery, MacLeod e McCarty identificarono il principio trasformante nel DNA.",
+    "suggerimenti_trucchi": "Griffith scoprì l'effetto, Avery ne identificò la causa.",
+    "argomento_approfondimento": "Esperimento di Griffith"
+  },
+  {
+    "id_domanda": 559,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale conclusione trassero Hershey e Chase nel 1952?",
+    "opzioni": [
+      "a) Il materiale ereditario è il DNA, non le proteine",
+      "b) Il materiale ereditario è formato da proteine",
+      "c) Il DNA è formato da due filamenti antiparalleli",
+      "d) L'RNA può essere copiato in DNA",
+      "e) Il codice genetico è formato da triplette"
+    ],
+    "risposta_esatta": "a) Il materiale ereditario è il DNA, non le proteine",
+    "spiegazione_esatta": "Hershey e Chase confermarono che a essere trasmesso di generazione in generazione è il DNA e non le proteine.",
+    "spiegazione_integrativa": "In precedenza si riteneva che il materiale genetico fossero le proteine, perché costruite con 20 amminoacidi diversi.",
+    "suggerimenti_trucchi": "Il dubbio dell'epoca era tra due candidati: DNA o proteine.",
+    "argomento_approfondimento": "Esperimento di Hershey e Chase"
+  },
+  {
+    "id_domanda": 560,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nell'esperimento di Meselson e Stahl, dopo due generazioni in terreno con ¹⁴N il DNA risulta:",
+    "opzioni": [
+      "a) tutto pesante",
+      "b) tutto intermedio",
+      "c) metà pesante e metà leggero",
+      "d) metà intermedio e metà leggero",
+      "e) tutto leggero"
+    ],
+    "risposta_esatta": "d) metà intermedio e metà leggero",
+    "spiegazione_esatta": "Alla seconda replicazione ogni molecola intermedia ne produce una intermedia e una leggera: si osservano due bande uguali.",
+    "spiegazione_integrativa": "Dopo una sola generazione la banda è unica e intermedia. La banda leggera della seconda generazione esclude il modello dispersivo.",
+    "suggerimenti_trucchi": "I due filamenti pesanti di partenza non spariscono: restano in metà delle molecole.",
+    "argomento_approfondimento": "Meselson e Stahl: seconda generazione"
+  },
+  {
+    "id_domanda": 561,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Che cosa distingue la topoisomerasi I dalla topoisomerasi II?",
+    "opzioni": [
+      "a) La I sintetizza DNA, la II lo degrada",
+      "b) La I taglia un filamento, la II ne taglia due",
+      "c) La I taglia due filamenti, la II ne taglia uno",
+      "d) La I agisce sull'RNA, la II sul DNA",
+      "e) La I separa le basi, la II salda i frammenti"
+    ],
+    "risposta_esatta": "b) La I taglia un filamento, la II ne taglia due",
+    "spiegazione_esatta": "La topoisomerasi I taglia un solo filamento, la topoisomerasi II li taglia entrambi. Entrambe risolvono i superavvolgimenti.",
+    "spiegazione_integrativa": "Dopo il taglio il DNA viene richiuso. La separazione delle basi è compito dell'elicasi, la saldatura dei frammenti della ligasi.",
+    "suggerimenti_trucchi": "Il numero romano corrisponde ai filamenti tagliati.",
+    "argomento_approfondimento": "DNA topoisomerasi I e II"
+  },
+  {
+    "id_domanda": 562,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nel filamento ritardato, prima della saldatura dei frammenti di Okazaki, gli inneschi di RNA vengono:",
+    "opzioni": [
+      "a) tradotti in brevi peptidi",
+      "b) metilati e conservati",
+      "c) rimossi e sostituiti con DNA",
+      "d) allungati dalla primasi",
+      "e) trasformati in telomeri"
+    ],
+    "risposta_esatta": "c) rimossi e sostituiti con DNA",
+    "spiegazione_esatta": "Le RNasi rimuovono gli inneschi e una DNA polimerasi riempie gli spazi vuoti. Infine la DNA ligasi salda i frammenti.",
+    "spiegazione_integrativa": "Negli eucarioti i vuoti sono riempiti dalla DNA polimerasi δ, nei procarioti dalla DNA polimerasi I.",
+    "suggerimenti_trucchi": "L'ordine è: togliere, riempire, saldare.",
+    "argomento_approfondimento": "Rimozione degli inneschi"
+  },
+  {
+    "id_domanda": 563,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nei procarioti, quale DNA polimerasi sintetizza sia il filamento guida sia quello ritardato?",
+    "opzioni": [
+      "a) DNA polimerasi α",
+      "b) DNA polimerasi δ",
+      "c) DNA polimerasi ε",
+      "d) DNA polimerasi I",
+      "e) DNA polimerasi III"
+    ],
+    "risposta_esatta": "e) DNA polimerasi III",
+    "spiegazione_esatta": "Nei procarioti la DNA polimerasi III allunga entrambi i filamenti.",
+    "spiegazione_integrativa": "La DNA polimerasi I riempie i vuoti lasciati dagli inneschi. Le polimerasi α, δ ed ε sono eucariotiche.",
+    "suggerimenti_trucchi": "Numeri romani: procarioti. Lettere greche: eucarioti.",
+    "argomento_approfondimento": "DNA polimerasi dei procarioti"
+  },
+  {
+    "id_domanda": 564,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nelle cellule somatiche prive di telomerasi, l'accorciamento dei telomeri porta:",
+    "opzioni": [
+      "a) alla senescenza replicativa",
+      "b) alla divisione senza limite",
+      "c) alla formazione di gameti",
+      "d) alla sintesi continua di DNA",
+      "e) all'aumento dei cromosomi"
+    ],
+    "risposta_esatta": "a) alla senescenza replicativa",
+    "spiegazione_esatta": "Raggiunta una lunghezza minima dei telomeri, la cellula smette di dividersi: è la senescenza replicativa.",
+    "spiegazione_integrativa": "In molti tumori la telomerasi si riattiva e le cellule possono dividersi senza limite.",
+    "suggerimenti_trucchi": "Il telomero funziona come un contatore delle divisioni.",
+    "argomento_approfondimento": "Telomeri e senescenza"
+  },
+  {
+    "id_domanda": 565,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nei nucleosomi del centromero, quale variante sostituisce l'istone H3?",
+    "opzioni": [
+      "a) H1",
+      "b) TERC",
+      "c) CENP-A",
+      "d) H2B",
+      "e) TBP"
+    ],
+    "risposta_esatta": "c) CENP-A",
+    "spiegazione_esatta": "Nel centromero una parte dei nucleosomi contiene CENP-A al posto dell'istone H3.",
+    "spiegazione_integrativa": "Il centromero, come i telomeri, è formato da eterocromatina costitutiva.",
+    "suggerimenti_trucchi": "La sigla aiuta: CEN come centromero.",
+    "argomento_approfondimento": "Cromatina del centromero"
+  },
+  {
+    "id_domanda": 566,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale tra i seguenti è un esempio di eterocromatina facoltativa?",
+    "opzioni": [
+      "a) Il DNA dei telomeri",
+      "b) Il DNA centromerico",
+      "c) Un gene in trascrizione",
+      "d) Il corpo di Barr",
+      "e) L'organizzatore nucleolare"
+    ],
+    "risposta_esatta": "d) Il corpo di Barr",
+    "spiegazione_esatta": "Il corpo di Barr è un cromosoma X inattivato: la sua cromatina è condensata solo in certe cellule e può tornare attiva.",
+    "spiegazione_integrativa": "Centromeri e telomeri sono invece eterocromatina costitutiva, sempre condensata.",
+    "suggerimenti_trucchi": "Facoltativa: non è condensata in tutte le cellule né per sempre.",
+    "argomento_approfondimento": "Eterocromatina facoltativa"
+  },
+  {
+    "id_domanda": 567,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "La deacetilazione delle code istoniche determina:",
+    "opzioni": [
+      "a) l'apertura della cromatina e la trascrizione",
+      "b) la rottura dei legami tra le basi del DNA",
+      "c) la sostituzione dell'istone H1 con CENP-A",
+      "d) la mutazione della sequenza del gene",
+      "e) la chiusura della cromatina, meno accessibile"
+    ],
+    "risposta_esatta": "e) la chiusura della cromatina, meno accessibile",
+    "spiegazione_esatta": "Senza gruppi acetile gli istoni si legano più saldamente al DNA: la cromatina si chiude e il gene è meno accessibile.",
+    "spiegazione_integrativa": "L'acetilazione ha l'effetto opposto. Le modifiche epigenetiche non cambiano la sequenza delle basi.",
+    "suggerimenti_trucchi": "Acetile presente: cromatina aperta. Acetile rimosso: cromatina chiusa.",
+    "argomento_approfondimento": "Deacetilazione degli istoni"
+  },
+  {
+    "id_domanda": 568,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Che cosa distingue gli esoni dagli introni?",
+    "opzioni": [
+      "a) Gli esoni non vengono trascritti, gli introni sì",
+      "b) Gli esoni restano nell'mRNA maturo, gli introni vengono rimossi",
+      "c) Gli esoni si trovano nel promotore, gli introni nel terminatore",
+      "d) Gli esoni sono formati da DNA, gli introni da RNA",
+      "e) Gli esoni sono presenti nei procarioti, gli introni nei virus"
+    ],
+    "risposta_esatta": "b) Gli esoni restano nell'mRNA maturo, gli introni vengono rimossi",
+    "spiegazione_esatta": "Esoni e introni sono entrambi trascritti. Lo splicing rimuove gli introni e unisce gli esoni nell'mRNA maturo.",
+    "spiegazione_integrativa": "Gli esoni comprendono anche le regioni non tradotte (UTR), non solo la sequenza codificante.",
+    "suggerimenti_trucchi": "Esone: si esprime. Introne: sta dentro e viene tolto.",
+    "argomento_approfondimento": "Esoni e introni"
+  },
+  {
+    "id_domanda": 569,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Durante lo splicing, l'estremità 5' dell'introne si lega a un nucleotide interno contenente:",
+    "opzioni": [
+      "a) guanina",
+      "b) citosina",
+      "c) adenina",
+      "d) uracile",
+      "e) timina"
+    ],
+    "risposta_esatta": "c) adenina",
+    "spiegazione_esatta": "L'estremità 5' dell'introne si lega all'adenina del punto di ramificazione e forma la struttura a cappio, o lariat.",
+    "spiegazione_integrativa": "Lo spliceosoma riconosce anche le sequenze GU all'estremità 5' e AG all'estremità 3' dell'introne.",
+    "suggerimenti_trucchi": "Il cappio si chiude sulla base che sta «in mezzo» all'introne, non alle sue estremità.",
+    "argomento_approfondimento": "Splicing: punto di ramificazione"
+  },
+  {
+    "id_domanda": 570,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale funzione svolge il cap all'estremità 5' dell'mRNA?",
+    "opzioni": [
+      "a) Segnala la fine della traduzione",
+      "b) Codifica per la metionina iniziale",
+      "c) Permette la rimozione degli introni",
+      "d) Protegge l'mRNA e ne favorisce il legame al ribosoma",
+      "e) Indica il punto di aggiunta della coda di poli(A)"
+    ],
+    "risposta_esatta": "d) Protegge l'mRNA e ne favorisce il legame al ribosoma",
+    "spiegazione_esatta": "Il cap protegge l'mRNA dalle nucleasi, ne aumenta la stabilità e ne permette il posizionamento sulla subunità minore del ribosoma.",
+    "spiegazione_integrativa": "Il segnale di poliadenilazione è la sequenza AAUAAA, vicina all'estremità 3'.",
+    "suggerimenti_trucchi": "Un cappuccio protegge la testa e la rende riconoscibile.",
+    "argomento_approfondimento": "Funzioni del cap"
+  },
+  {
+    "id_domanda": 571,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "La coda di poli(A) dell'mRNA eucariotico:",
+    "opzioni": [
+      "a) stabilizza l'mRNA e ne favorisce l'uscita dal nucleo",
+      "b) viene tradotta in una catena di lisine",
+      "c) impedisce il legame dell'mRNA al ribosoma",
+      "d) è codificata dal primo esone del gene",
+      "e) unisce tra loro gli esoni durante lo splicing"
+    ],
+    "risposta_esatta": "a) stabilizza l'mRNA e ne favorisce l'uscita dal nucleo",
+    "spiegazione_esatta": "La coda di poli(A) aumenta la stabilità dell'mRNA e ne permette il passaggio dal nucleo al citoplasma.",
+    "spiegazione_integrativa": "È aggiunta dopo la trascrizione dalla poli(A) polimerasi, senza uno stampo di DNA. Gli mRNA degli istoni ne sono privi.",
+    "suggerimenti_trucchi": "Più lunga è la coda, più a lungo dura l'mRNA.",
+    "argomento_approfondimento": "Funzioni della coda di poli(A)"
+  },
+  {
+    "id_domanda": 572,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "L'apolipoproteina B prodotta nell'intestino è più corta di quella del fegato perché:",
+    "opzioni": [
+      "a) il gene intestinale ha perso un esone",
+      "b) l'mRNA intestinale è privo del cap",
+      "c) l'editing crea un codone di stop nell'mRNA",
+      "d) i ribosomi intestinali sono più piccoli",
+      "e) la proteina viene tagliata nei lisosomi"
+    ],
+    "risposta_esatta": "c) l'editing crea un codone di stop nell'mRNA",
+    "spiegazione_esatta": "Nell'intestino una citosina dell'mRNA viene deaminata a uracile: il codone CAA diventa UAA, uno stop. La traduzione si ferma prima.",
+    "spiegazione_integrativa": "Il gene è lo stesso nei due tessuti. Nel fegato l'mRNA non viene modificato e la proteina è completa.",
+    "suggerimenti_trucchi": "C diventa U: confronta CAA con UAA.",
+    "argomento_approfondimento": "Editing dell'RNA: apolipoproteina B"
+  },
+  {
+    "id_domanda": 573,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Se il filamento stampo del DNA è 3'-TACGGA-5', l'RNA trascritto è:",
+    "opzioni": [
+      "a) 5'-TACGGA-3'",
+      "b) 5'-UACGGA-3'",
+      "c) 5'-ATGCCT-3'",
+      "d) 3'-AUGCCU-5'",
+      "e) 5'-AUGCCU-3'"
+    ],
+    "risposta_esatta": "e) 5'-AUGCCU-3'",
+    "spiegazione_esatta": "L'RNA è complementare e antiparallelo allo stampo: T→A, A→U, C→G, G→C. Si ottiene 5'-AUGCCU-3'.",
+    "spiegazione_integrativa": "Il filamento codificante del DNA ha la stessa sequenza dell'RNA, con T al posto di U.",
+    "suggerimenti_trucchi": "Controlla tre cose: complementarietà, uracile al posto della timina, direzione.",
+    "argomento_approfondimento": "Trascrizione: sequenza dell'RNA"
+  },
+  {
+    "id_domanda": 574,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quali amminoacidi sono specificati da un solo codone?",
+    "opzioni": [
+      "a) Leucina e serina",
+      "b) Metionina e triptofano",
+      "c) Glicina e alanina",
+      "d) Arginina e lisina",
+      "e) Valina e prolina"
+    ],
+    "risposta_esatta": "b) Metionina e triptofano",
+    "spiegazione_esatta": "Metionina (AUG) e triptofano (UGG) hanno un unico codone.",
+    "spiegazione_integrativa": "Gli altri amminoacidi hanno da due a sei codoni sinonimi. Leucina, serina e arginina ne hanno sei.",
+    "suggerimenti_trucchi": "Uno è l'amminoacido del codone di inizio.",
+    "argomento_approfondimento": "Codice genetico: codoni unici"
+  },
+  {
+    "id_domanda": 575,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quali sono i codoni di stop nell'mRNA?",
+    "opzioni": [
+      "a) AUG, UGG e UAA",
+      "b) UUU, AAA e GGG",
+      "c) AUA, AUG e UAG",
+      "d) UAA, UAG e UGA",
+      "e) TAA, TAG e TGA"
+    ],
+    "risposta_esatta": "d) UAA, UAG e UGA",
+    "spiegazione_esatta": "UAA, UAG e UGA non specificano di norma alcun amminoacido e segnalano la fine della traduzione.",
+    "spiegazione_integrativa": "TAA, TAG e TGA sono le triplette corrispondenti nel filamento codificante del DNA. AUG è il codone di inizio.",
+    "suggerimenti_trucchi": "Cominciano tutti con U. Nell'mRNA non c'è mai la T.",
+    "argomento_approfondimento": "Codoni di stop"
+  },
+  {
+    "id_domanda": 576,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Con quale legame l'amminoacido si unisce al proprio tRNA?",
+    "opzioni": [
+      "a) Estere, con l'estremità 3' del tRNA",
+      "b) Peptidico, con l'anticodone del tRNA",
+      "c) A idrogeno, con il braccio D del tRNA",
+      "d) Fosfodiesterico, con l'estremità 5' del tRNA",
+      "e) Glicosidico, con il braccio variabile del tRNA"
+    ],
+    "risposta_esatta": "a) Estere, con l'estremità 3' del tRNA",
+    "spiegazione_esatta": "Il gruppo carbossilico dell'amminoacido forma un legame estere con l'–OH all'estremità 3' del tRNA.",
+    "spiegazione_integrativa": "La reazione è catalizzata dall'amminoacil-tRNA sintetasi e consuma ATP. L'energia conservata nel legame serve a formare il legame peptidico.",
+    "suggerimenti_trucchi": "Gruppo carbossilico più gruppo –OH: quale legame si forma?",
+    "argomento_approfondimento": "Amminoacil-tRNA: legame"
+  },
+  {
+    "id_domanda": 577,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale tappa della sintesi proteica è ATP-dipendente e precede quelle che consumano GTP?",
+    "opzioni": [
+      "a) L'ingresso del tRNA nel sito A",
+      "b) La traslocazione del ribosoma",
+      "c) Il rilascio della catena completa",
+      "d) L'unione delle due subunità",
+      "e) Il caricamento dell'amminoacido sul tRNA"
+    ],
+    "risposta_esatta": "e) Il caricamento dell'amminoacido sul tRNA",
+    "spiegazione_esatta": "L'attivazione dell'amminoacido e il suo legame al tRNA richiedono ATP. Inizio, allungamento e terminazione consumano GTP.",
+    "spiegazione_integrativa": "L'enzima è l'amminoacil-tRNA sintetasi: ne esistono circa 20, in genere una per amminoacido.",
+    "suggerimenti_trucchi": "ATP prima del ribosoma, GTP sul ribosoma.",
+    "argomento_approfondimento": "Fasi della sintesi proteica"
+  },
+  {
+    "id_domanda": 578,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale amminoacido porta il tRNA iniziatore nei procarioti?",
+    "opzioni": [
+      "a) Metionina non formilata",
+      "b) Selenocisteina",
+      "c) Formil-metionina",
+      "d) Triptofano",
+      "e) Pirrolisina"
+    ],
+    "risposta_esatta": "c) Formil-metionina",
+    "spiegazione_esatta": "Nei procarioti il tRNA iniziatore porta la formil-metionina.",
+    "spiegazione_integrativa": "Negli eucarioti porta una metionina non formilata. In entrambi i casi il codone di inizio è AUG.",
+    "suggerimenti_trucchi": "Il codone è lo stesso, cambia una modifica chimica dell'amminoacido.",
+    "argomento_approfondimento": "Inizio della traduzione: primo amminoacido"
+  },
+  {
+    "id_domanda": 579,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Durante la traslocazione, il ribosoma avanza lungo l'mRNA di:",
+    "opzioni": [
+      "a) un nucleotide",
+      "b) due nucleotidi",
+      "c) quattro nucleotidi",
+      "d) tre nucleotidi",
+      "e) dieci nucleotidi"
+    ],
+    "risposta_esatta": "d) tre nucleotidi",
+    "spiegazione_esatta": "Il ribosoma si sposta di un codone, cioè di tre nucleotidi, verso l'estremità 3' dell'mRNA, con consumo di GTP.",
+    "spiegazione_integrativa": "Il tRNA con la catena passa dal sito A al sito P e il tRNA scarico dal sito P al sito E.",
+    "suggerimenti_trucchi": "Il codice è a triplette: ogni passo legge un codone.",
+    "argomento_approfondimento": "Traslocazione del ribosoma"
+  },
+  {
+    "id_domanda": 580,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Il sito E del ribosoma accoglie:",
+    "opzioni": [
+      "a) il tRNA scarico che lascia il ribosoma",
+      "b) il tRNA che porta un nuovo amminoacido",
+      "c) il tRNA legato alla catena in crescita",
+      "d) il fattore di rilascio della catena",
+      "e) la sequenza di Shine-Dalgarno"
+    ],
+    "risposta_esatta": "a) il tRNA scarico che lascia il ribosoma",
+    "spiegazione_esatta": "Il sito E, di uscita, contiene il tRNA privo di amminoacido che sta per lasciare il ribosoma.",
+    "spiegazione_integrativa": "Il nuovo amminoacil-tRNA entra nel sito A, dove si lega anche il fattore di rilascio; il sito P contiene il tRNA con la catena.",
+    "suggerimenti_trucchi": "E come exit, «uscita».",
+    "argomento_approfondimento": "Sito E del ribosoma"
+  },
+  {
+    "id_domanda": 581,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale tra i seguenti processi è una modifica post-traduzionale?",
+    "opzioni": [
+      "a) Capping",
+      "b) Poliadenilazione",
+      "c) Splicing dell'mRNA",
+      "d) Traslocazione",
+      "e) Glicosilazione"
+    ],
+    "risposta_esatta": "e) Glicosilazione",
+    "spiegazione_esatta": "La glicosilazione aggiunge catene di zuccheri alla proteina già sintetizzata o in corso di sintesi.",
+    "spiegazione_integrativa": "Altri esempi sono fosforilazione, idrossilazione e rimozione della metionina iniziale. Capping, poliadenilazione e splicing riguardano l'mRNA.",
+    "suggerimenti_trucchi": "Post-traduzionale: riguarda la proteina, non l'RNA.",
+    "argomento_approfondimento": "Modifiche post-traduzionali"
+  },
+  {
+    "id_domanda": 582,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Il traslocone è:",
+    "opzioni": [
+      "a) il fattore che sposta il ribosoma sull'mRNA",
+      "b) il canale proteico della membrana del RER",
+      "c) la vescicola che va dal RER al Golgi",
+      "d) l'enzima che marca le proteine difettose",
+      "e) il tRNA che inizia la sintesi proteica"
+    ],
+    "risposta_esatta": "b) il canale proteico della membrana del RER",
+    "spiegazione_esatta": "Il traslocone è un canale della membrana del RER: attraverso di esso la catena in sintesi entra nel lume.",
+    "spiegazione_integrativa": "Il ribosoma vi arriva grazie alla particella SRP, che riconosce il peptide segnale.",
+    "suggerimenti_trucchi": "Non confonderlo con la traslocazione, che è un movimento del ribosoma.",
+    "argomento_approfondimento": "Traslocone"
+  },
+  {
+    "id_domanda": 583,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nell'apparato di Golgi, la faccia trans:",
+    "opzioni": [
+      "a) riceve le vescicole provenienti dal RER",
+      "b) è il sito di sintesi delle proteine",
+      "c) è rivolta verso l'involucro nucleare",
+      "d) è il lato da cui partono le vescicole",
+      "e) contiene i geni degli RNA ribosomali"
+    ],
+    "risposta_esatta": "d) è il lato da cui partono le vescicole",
+    "spiegazione_esatta": "La faccia trans è rivolta verso la membrana plasmatica. Da essa si staccano le vescicole secretorie e quelle destinate ai lisosomi.",
+    "spiegazione_integrativa": "La faccia cis è il lato di ingresso, rivolto verso il nucleo e il reticolo endoplasmatico.",
+    "suggerimenti_trucchi": "Cis: al di qua, si entra. Trans: al di là, si esce.",
+    "argomento_approfondimento": "Apparato di Golgi: facce cis e trans"
+  },
+  {
+    "id_domanda": 584,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Gli enzimi del reticolo endoplasmatico liscio favoriscono l'eliminazione di farmaci e sostanze tossiche:",
+    "opzioni": [
+      "a) racchiudendoli in vescicole a pH acido",
+      "b) legandoli a molecole di ubiquitina",
+      "c) trasformandoli in composti più idrosolubili",
+      "d) incorporandoli nei fosfolipidi di membrana",
+      "e) trasportandoli nel nucleo della cellula"
+    ],
+    "risposta_esatta": "c) trasformandoli in composti più idrosolubili",
+    "spiegazione_esatta": "Con reazioni come l'idrossilazione, il REL rende queste sostanze più solubili in acqua: possono così essere eliminate con le urine.",
+    "spiegazione_integrativa": "Il REL è abbondante nelle cellule del fegato. Sintetizza anche fosfolipidi e steroidi.",
+    "suggerimenti_trucchi": "Per uscire con l'urina una sostanza deve sciogliersi in acqua.",
+    "argomento_approfondimento": "Reticolo liscio e detossificazione"
+  },
+  {
+    "id_domanda": 585,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale amminoacido N-terminale rende una proteina molto instabile, con emivita di circa 2 minuti?",
+    "opzioni": [
+      "a) Metionina",
+      "b) Glicina",
+      "c) Alanina",
+      "d) Serina",
+      "e) Arginina"
+    ],
+    "risposta_esatta": "e) Arginina",
+    "spiegazione_esatta": "L'arginina all'estremità N-terminale è un segnale destabilizzante: nel lievito l'emivita è di circa 2 minuti.",
+    "spiegazione_integrativa": "Metionina, glicina, alanina, serina e treonina sono invece stabilizzanti, con emivite superiori a 20 ore.",
+    "suggerimenti_trucchi": "Escludi l'amminoacido con cui comincia ogni proteina: non può essere un segnale di distruzione immediata.",
+    "argomento_approfondimento": "Degradazione delle proteine: segnale N-terminale"
+  },
+  {
+    "id_domanda": 586,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Un individuo è un mosaico genetico quando:",
+    "opzioni": [
+      "a) ha ereditato due alleli diversi dai genitori",
+      "b) ha cellule con DNA diverso derivate da uno stesso zigote",
+      "c) possiede geni provenienti da due specie diverse",
+      "d) esprime in ogni cellula tutti i propri geni",
+      "e) deriva dalla fusione di quattro gameti"
+    ],
+    "risposta_esatta": "b) ha cellule con DNA diverso derivate da uno stesso zigote",
+    "spiegazione_esatta": "Una mutazione somatica, o una non disgiunzione mitotica, crea popolazioni di cellule geneticamente diverse nello stesso individuo.",
+    "spiegazione_integrativa": "Tutte derivano da un solo zigote. La mutazione somatica passa al clone cellulare, non ai figli.",
+    "suggerimenti_trucchi": "Una sola origine, tessere diverse.",
+    "argomento_approfondimento": "Mosaico genetico"
+  },
+  {
+    "id_domanda": 587,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale sostituzione di base nel DNA è una trasversione?",
+    "opzioni": [
+      "a) A sostituita da G",
+      "b) C sostituita da T",
+      "c) G sostituita da A",
+      "d) A sostituita da T",
+      "e) T sostituita da C"
+    ],
+    "risposta_esatta": "d) A sostituita da T",
+    "spiegazione_esatta": "Nella trasversione una purina è sostituita da una pirimidina, o viceversa: A è una purina, T una pirimidina.",
+    "spiegazione_integrativa": "Le altre sostituzioni avvengono tra basi della stessa classe e sono transizioni, più frequenti.",
+    "suggerimenti_trucchi": "Classifica prima le basi: A e G purine, C e T pirimidine.",
+    "argomento_approfondimento": "Trasversioni"
+  },
+  {
+    "id_domanda": 588,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "La delezione di tre nucleotidi consecutivi nella regione codificante:",
+    "opzioni": [
+      "a) non sposta la cornice di lettura",
+      "b) causa sempre una mutazione frameshift",
+      "c) non modifica mai la proteina",
+      "d) impedisce la trascrizione del gene",
+      "e) raddoppia la lunghezza della proteina"
+    ],
+    "risposta_esatta": "a) non sposta la cornice di lettura",
+    "spiegazione_esatta": "Si perdono tre nucleotidi, cioè un numero pari a un codone: la cornice di lettura resta invariata.",
+    "spiegazione_integrativa": "La proteina perde di norma un amminoacido e l'effetto può essere grave, come nella mutazione F508del della fibrosi cistica.",
+    "suggerimenti_trucchi": "Dividi per tre: se il resto è zero, la cornice non si sposta.",
+    "argomento_approfondimento": "Delezioni multiple di tre"
+  },
+  {
+    "id_domanda": 589,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quale coppia di alterazioni cromosomiche è sbilanciata?",
+    "opzioni": [
+      "a) Inversioni e traslocazioni reciproche",
+      "b) Inversioni paracentriche e pericentriche",
+      "c) Delezioni e duplicazioni",
+      "d) Traslocazioni reciproche e robertsoniane",
+      "e) Crossing-over e assortimento indipendente"
+    ],
+    "risposta_esatta": "c) Delezioni e duplicazioni",
+    "spiegazione_esatta": "Delezioni e duplicazioni modificano la quantità di materiale genetico: il dosaggio genico è alterato.",
+    "spiegazione_integrativa": "Inversioni e traslocazioni sono di regola bilanciate, perché cambiano la posizione dei geni e non la loro quantità.",
+    "suggerimenti_trucchi": "Chiediti se dopo l'alterazione i geni sono di più, di meno o soltanto spostati.",
+    "argomento_approfondimento": "Riarrangiamenti bilanciati e sbilanciati"
+  },
+  {
+    "id_domanda": 590,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Quanti cromosomi ha, di norma, il portatore sano di una traslocazione robertsoniana?",
+    "opzioni": [
+      "a) 44",
+      "b) 45",
+      "c) 46",
+      "d) 47",
+      "e) 48"
+    ],
+    "risposta_esatta": "b) 45",
+    "spiegazione_esatta": "I bracci lunghi di due cromosomi acrocentrici si uniscono in un solo cromosoma: il totale scende a 45.",
+    "spiegazione_integrativa": "I bracci corti vanno persi senza effetti. Il portatore è sano, ma può produrre gameti sbilanciati.",
+    "suggerimenti_trucchi": "Due cromosomi diventano uno.",
+    "argomento_approfondimento": "Traslocazione robertsoniana: portatore"
+  },
+  {
+    "id_domanda": 591,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Un bambino con sindrome di Down può avere 46 cromosomi se:",
+    "opzioni": [
+      "a) la trisomia riguarda il cromosoma 18",
+      "b) ha perso un cromosoma sessuale",
+      "c) possiede un solo cromosoma 21",
+      "d) ha due cromosomi 14 in più",
+      "e) un terzo 21 è unito a un altro cromosoma"
+    ],
+    "risposta_esatta": "e) un terzo 21 è unito a un altro cromosoma",
+    "spiegazione_esatta": "Nella traslocazione robertsoniana il braccio lungo di un 21 è unito a un altro acrocentrico, spesso il 14. Le copie del 21 sono tre, ma i cromosomi totali restano 46.",
+    "spiegazione_integrativa": "È la causa di circa il 4% dei casi. Conviene analizzare il cariotipo dei genitori per cercare un portatore.",
+    "suggerimenti_trucchi": "Conta le copie del 21, non soltanto i cromosomi.",
+    "argomento_approfondimento": "Sindrome di Down da traslocazione"
+  },
+  {
+    "id_domanda": 592,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Secondo il modello dei due colpi, il retinoblastoma compare quando in una cellula della retina:",
+    "opzioni": [
+      "a) si perde una sola copia del gene RB1",
+      "b) si attiva la telomerasi in tutte le cellule",
+      "c) si forma il cromosoma Philadelphia",
+      "d) sono alterate entrambe le copie del gene RB1",
+      "e) si duplica l'intero cromosoma 13"
+    ],
+    "risposta_esatta": "d) sono alterate entrambe le copie del gene RB1",
+    "spiegazione_esatta": "Una copia normale di RB1 basta a frenare la divisione. Il tumore nasce quando sono perse o mutate entrambe.",
+    "spiegazione_integrativa": "Nella forma ereditaria il primo colpo è già presente in tutte le cellule; in quella sporadica entrambi avvengono nella stessa cellula della retina.",
+    "suggerimenti_trucchi": "Due copie del freno, due guasti per restare senza freno.",
+    "argomento_approfondimento": "Retinoblastoma: modello dei due colpi"
+  },
+  {
+    "id_domanda": 593,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Il cromosoma Philadelphia, tipico della leucemia mieloide cronica, deriva da una traslocazione tra i cromosomi:",
+    "opzioni": [
+      "a) 9 e 22",
+      "b) 14 e 21",
+      "c) 8 e 14",
+      "d) 5 e 13",
+      "e) X e Y"
+    ],
+    "risposta_esatta": "a) 9 e 22",
+    "spiegazione_esatta": "La traslocazione reciproca t(9;22) unisce i geni BCR e ABL1 sul cromosoma 22 accorciato, detto Philadelphia.",
+    "spiegazione_integrativa": "La traslocazione è acquisita, non ereditata. La traslocazione tra 14 e 21 è invece legata a forme di sindrome di Down.",
+    "suggerimenti_trucchi": "Il cromosoma accorciato è uno dei più piccoli: il 22.",
+    "argomento_approfondimento": "Cromosoma Philadelphia"
+  },
+  {
+    "id_domanda": 594,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nella leucemia mieloide cronica la proteina di fusione BCR-ABL1 è:",
+    "opzioni": [
+      "a) un oncosoppressore inattivo",
+      "b) un canale del cloro difettoso",
+      "c) una tirosin-chinasi sempre attiva",
+      "d) un enzima di riparo del DNA",
+      "e) un recettore per gli estrogeni"
+    ],
+    "risposta_esatta": "c) una tirosin-chinasi sempre attiva",
+    "spiegazione_esatta": "BCR-ABL1 fosforila di continuo i suoi bersagli e stimola la proliferazione senza bisogno di fattori di crescita.",
+    "spiegazione_integrativa": "L'imatinib occupa la tasca dell'ATP di questa proteina e ne blocca l'attività.",
+    "suggerimenti_trucchi": "Un acceleratore bloccato, non un freno rotto.",
+    "argomento_approfondimento": "Proteina BCR-ABL1"
+  },
+  {
+    "id_domanda": 595,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Un isocromosoma è un cromosoma:",
+    "opzioni": [
+      "a) con le due estremità unite ad anello",
+      "b) privo del centromero",
+      "c) formato da due cromosomi non omologhi",
+      "d) con un segmento ruotato di 180°",
+      "e) con due bracci identici tra loro"
+    ],
+    "risposta_esatta": "e) con due bracci identici tra loro",
+    "spiegazione_esatta": "L'isocromosoma si forma quando il centromero si divide in senso trasversale: un braccio è duplicato, l'altro è perso.",
+    "spiegazione_integrativa": "L'isocromosoma del braccio lungo dell'X si trova in alcune pazienti con sindrome di Turner.",
+    "suggerimenti_trucchi": "Iso = uguale: uguali sono i due bracci.",
+    "argomento_approfondimento": "Isocromosoma"
+  },
+  {
+    "id_domanda": 596,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Il gene XIST, responsabile dell'inattivazione dell'X, produce:",
+    "opzioni": [
+      "a) un ormone che agisce sulle gonadi",
+      "b) un RNA che ricopre il cromosoma da inattivare",
+      "c) un enzima che degrada il cromosoma X",
+      "d) una proteina che lega il testosterone",
+      "e) un istone presente solo nei maschi"
+    ],
+    "risposta_esatta": "b) un RNA che ricopre il cromosoma da inattivare",
+    "spiegazione_esatta": "XIST produce un lungo RNA non codificante che ricopre il cromosoma X da cui è trascritto e ne spegne i geni.",
+    "spiegazione_integrativa": "L'inattivazione non è completa: circa il 15% dei geni dell'X le sfugge.",
+    "suggerimenti_trucchi": "Il prodotto finale di XIST non viene tradotto.",
+    "argomento_approfondimento": "Gene XIST"
+  },
+  {
+    "id_domanda": 597,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nella fenilchetonuria lo sviluppo può essere normale se fin dalla nascita si segue una dieta:",
+    "opzioni": [
+      "a) ricca di fenilalanina",
+      "b) priva di ferro",
+      "c) ricca di lattosio",
+      "d) povera di fenilalanina",
+      "e) priva di vitamina D"
+    ],
+    "risposta_esatta": "d) povera di fenilalanina",
+    "spiegazione_esatta": "Manca l'enzima che trasforma la fenilalanina in tirosina. Ridurre la fenilalanina nella dieta ne evita l'accumulo, tossico per il cervello.",
+    "spiegazione_integrativa": "È un esempio di come l'ambiente possa modificare il fenotipo di una malattia genetica. Per questo si esegue lo screening neonatale.",
+    "suggerimenti_trucchi": "Se una sostanza non può essere smaltita, bisogna introdurne meno.",
+    "argomento_approfondimento": "Fenilchetonuria e ambiente"
+  },
+  {
+    "id_domanda": 598,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Il gene CFTR, mutato nella fibrosi cistica, codifica per:",
+    "opzioni": [
+      "a) un fattore della coagulazione",
+      "b) una catena dell'emoglobina",
+      "c) un enzima dei melanosomi",
+      "d) un recettore per il colesterolo",
+      "e) un canale del cloro"
+    ],
+    "risposta_esatta": "e) un canale del cloro",
+    "spiegazione_esatta": "CFTR è un canale del cloro delle membrane epiteliali. Se non funziona, il muco diventa denso e ostruisce bronchi e dotti del pancreas.",
+    "spiegazione_integrativa": "Un solo gene colpisce più organi (pleiotropia). Le molte mutazioni note dello stesso gene sono un esempio di eterogeneità allelica.",
+    "suggerimenti_trucchi": "Il sudore molto salato suggerisce un difetto nel trasporto di uno ione.",
+    "argomento_approfondimento": "Fibrosi cistica: proteina CFTR"
+  },
+  {
+    "id_domanda": 599,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Una condizione che imita una malattia genetica ma è dovuta all'ambiente si definisce:",
+    "opzioni": [
+      "a) fenocopia",
+      "b) pleiotropia",
+      "c) epistasi",
+      "d) eteroplasmia",
+      "e) anticipazione"
+    ],
+    "risposta_esatta": "a) fenocopia",
+    "spiegazione_esatta": "Nella fenocopia il fenotipo è simile a quello di una malattia genetica, ma non dipende da una mutazione ereditaria.",
+    "spiegazione_integrativa": "Un esempio è la sordità del bambino causata dalla rosolia contratta dalla madre in gravidanza.",
+    "suggerimenti_trucchi": "È copiato il fenotipo, non il genotipo.",
+    "argomento_approfondimento": "Fenocopia"
+  },
+  {
+    "id_domanda": 600,
+    "materia": "BIOLOGIA APPLICATA E GENETICA",
+    "testo_domanda": "Nella malattia di Huntington l'espansione della tripletta CAG causa, nella proteina:",
+    "opzioni": [
+      "a) la perdita di una fenilalanina",
+      "b) la comparsa di un codone di stop precoce",
+      "c) una catena di glutammine troppo lunga",
+      "d) la sostituzione di una glicina con valina",
+      "e) la scomparsa della metionina iniziale"
+    ],
+    "risposta_esatta": "c) una catena di glutammine troppo lunga",
+    "spiegazione_esatta": "CAG codifica per la glutammina. L'espansione allunga la sequenza di glutammine della huntingtina, che diventa tossica per i neuroni.",
+    "spiegazione_integrativa": "La malattia è autosomica dominante. Con 40 o più ripetizioni la penetranza è completa.",
+    "suggerimenti_trucchi": "Traduci la tripletta: a quale amminoacido corrisponde CAG?",
+    "argomento_approfondimento": "Malattia di Huntington: prodotto genico"
+  }
+]
