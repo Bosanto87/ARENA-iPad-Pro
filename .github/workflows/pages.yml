@@ -3,16 +3,7 @@ name: Pubblica ARENA su GitHub Pages
 on:
   push:
     branches: [arena-ipad-v15]
-    paths:
-      - "ARENA_IPAD_PRO_13_M5_v15.zip"
-      - ".github/workflows/pages.yml"
-      - "database_domande/**"
-      - "js/**"
-      - "sw.js"
-      - "index.html"
-      - "style.css"
-      - "capitoli.json"
-      - "fonts/**"
+    paths-ignore: ["README.md", "DOCUMENTAZIONE/**"]
   workflow_dispatch:
 
 permissions:
@@ -23,7 +14,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
+  # Se una prova fallisce, la pubblicazione non parte e online resta la versione precedente
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sintassi del codice
+        run: for f in js/*.js sw.js; do node --check "$f"; done
+      - name: Database, capitoli e versioni
+        run: python3 prove/dati.py
+      - name: Uso dell'app in Chrome
+        working-directory: prove
+        run: npm ci && npm test
+
+  pubblica:
+    needs: prova
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -32,86 +41,18 @@ jobs:
       pages: write
       id-token: write
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Verifica e prepara il pacchetto ARENA
-        shell: bash
+      - uses: actions/checkout@v4
+      - name: Prepara il sito
         run: |
-          test -f ARENA_IPAD_PRO_13_M5_v15.zip
-          mkdir -p /tmp/arena-source _site
-          unzip -q ARENA_IPAD_PRO_13_M5_v15.zip -d /tmp/arena-source
-          ROOT="/tmp/arena-source/ARENA_IPAD_PRO_13_M5_v15"
-          # Lo zip resta la base: i JSON e i file dell'app aggiornati nel repository
-          # hanno la precedenza sulle copie contenute nel pacchetto.
-          if [ -d "database_domande" ]; then
-            cp -R database_domande/. "$ROOT/database_domande/"
-          fi
-          if [ -d "js" ]; then
-            cp -R js/. "$ROOT/js/"
-          fi
-          if [ -d "fonts" ]; then
-            cp -R fonts/. "$ROOT/fonts/"
-          fi
-          for f in sw.js index.html style.css capitoli.json; do
-            if [ -f "$f" ]; then cp "$f" "$ROOT/$f"; fi
-          done
-          test -f "$ROOT/index.html"
-          test -f "$ROOT/manifest.webmanifest"
-          test -f "$ROOT/database_domande/BIOLOGIA_APPLICATA_GENETICA.json"
-          python3 - <<'PY'
-          import json
-          import re
-          from pathlib import Path
-          folder = Path("/tmp/arena-source/ARENA_IPAD_PRO_13_M5_v15/database_domande")
-          index = json.loads((folder / "indice.json").read_text(encoding="utf-8"))
-          assert "BIOLOGIA_APPLICATA_GENETICA.json" in index, "Il database base non è indicizzato."
-          seen = set()
-          for name in index:
-              questions = json.loads((folder / name).read_text(encoding="utf-8"))
-              for q in questions:
-                  where = f"{name}, domanda {q['id_domanda']}"
-                  assert q["id_domanda"] not in seen, f"ID duplicato: {where}."
-                  assert len(q["opzioni"]) == 5, f"Opzioni diverse da 5: {where}."
-                  assert q["opzioni"].count(q["risposta_esatta"]) == 1, f"Chiave di risposta non valida: {where}."
-                  seen.add(q["id_domanda"])
-              print(f"{name}: {len(questions)} domande.")
-          page = (folder.parent / "index.html").read_text(encoding="utf-8")
-          worker = (folder.parent / "sw.js").read_text(encoding="utf-8")
-          versions = set(re.findall(r"\?v=(\d+)", page)) | set(re.findall(r"const V = '(\d+)'", worker))
-          assert len(versions) == 1, f"Versioni diverse tra index.html e sw.js: {sorted(versions)}."
-          print(f"Database pronto: {len(seen)} domande.")
-          # Ogni domanda indicata in capitoli.json deve esistere e stare in un solo capitolo
-          chapters = json.loads((folder.parent / "capitoli.json").read_text(encoding="utf-8"))
-          known = {str(i) for i in seen}
-          for subject, items in chapters.items():
-              used = set()
-              for item in items:
-                  for part in item["domande"].split(","):
-                      first, _, last = part.strip().partition("-")
-                      for n in range(int(first), int(last or first) + 1):
-                          assert str(n) in known, f"{subject}: la domanda {n} dei capitoli non esiste."
-                          assert n not in used, f"{subject}: la domanda {n} sta in due capitoli."
-                          used.add(n)
-              print(f"{subject}: {len(items)} gruppi, {len(used)} domande.")
-          PY
-          cp "$ROOT/index.html" "$ROOT/style.css" "$ROOT/manifest.webmanifest" "$ROOT/sw.js" "$ROOT/capitoli.json" _site/
-          cp -R "$ROOT/js" "$ROOT/fonts" "$ROOT/icone" "$ROOT/database_domande" _site/
-          # Le note di lavorazione restano nel repository: l'app non le usa.
-          rm -f _site/database_domande/LEGGIMI*
+          mkdir _site
+          cp -R index.html style.css sw.js manifest.webmanifest capitoli.json js fonts icone database_domande _site/
           touch _site/.nojekyll
-          echo "Sito pronto: $(find _site -type f | wc -l) file."
-
-      - name: Configura GitHub Pages
-        uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v5
         with:
           enablement: true
-
-      - name: Carica il sito
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-
       - name: Pubblica
         id: deployment
         uses: actions/deploy-pages@v4

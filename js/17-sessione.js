@@ -130,7 +130,8 @@ function startShortSession() {
     return n;
   };
   const due = getSpacedDueIds().sort((a, b) => S.spaced[a].nextReview - S.spaced[b].nextReview).map(id => byId.get(id)).filter(Boolean);
-  const errors = Object.entries(S.wrong).sort((a, b) => b[1].count - a[1].count).map(([id]) => byId.get(id)).filter(Boolean);
+  const today = _dayKey(Date.now()); // rifare oggi un errore già confermato oggi non serve
+  const errors = Object.entries(S.wrong).filter(([, w]) => !w.ok?.includes(today)).sort((a, b) => b[1].count - a[1].count).map(([id]) => byId.get(id)).filter(Boolean);
   const unseen = shuffle(S.db.filter(q => !S.seen.has(String(q.id_domanda))));
   let nDue = take(due, Math.ceil(size * .5));
   let nErr = take(errors, Math.ceil(size * .25));

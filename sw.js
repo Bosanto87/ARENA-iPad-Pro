@@ -4,8 +4,8 @@
    installato può caricare il pool anche senza una successiva connessione. */
 'use strict';
 
-const V = '6'; // stesso numero di ?v= in index.html
-const CACHE = `arena-v${V}-ipad`;
+const V = '7'; // stesso numero di ?v= in index.html
+const CACHE = `arena-v${V}`;
 const SHELL = [
   './', './index.html', `./style.css?v=${V}`, './manifest.webmanifest',
   './icone/arena.svg', './icone/arena-180.png', './icone/arena-192.png', './icone/arena-512.png',
@@ -15,7 +15,7 @@ const SHELL = [
   `./js/05-avvio-quiz.js?v=${V}`, `./js/06-domanda.js?v=${V}`, `./js/07-motore-quiz.js?v=${V}`, `./js/08-risultati.js?v=${V}`,
   `./js/09-pannelli.js?v=${V}`, `./js/10-flashcard-avvio.js?v=${V}`, `./js/11-colonne-calendario.js?v=${V}`,
   `./js/12-sincronizzazione.js?v=${V}`, `./js/13-mazzi.js?v=${V}`, `./js/14-extra.js?v=${V}`, `./js/15-ipados.js?v=${V}`,
-  `./js/16-capitoli.js?v=${V}`, `./js/17-sessione.js?v=${V}`, `./js/18-font.js?v=${V}`, './capitoli.json',
+  `./js/16-capitoli.js?v=${V}`, `./js/17-sessione.js?v=${V}`, `./js/18-font.js?v=${V}`, `./js/19-registro.js?v=${V}`, './capitoli.json',
   './fonts/encode-sans.woff2', './fonts/commissioner-greco.woff2', './fonts/source-serif-4.woff2', './fonts/source-serif-4-greco.woff2',
   './fonts/bricolage-grotesque.woff2', './fonts/geist.woff2', './fonts/instrument-serif.woff2',
   './fonts/inter.woff2', './fonts/manrope.woff2', './fonts/sora.woff2',

@@ -6,6 +6,8 @@
 function buildSetupSubjectChecklist() {
   const host=el('subjChecklist');
   const pillsHost=el('quickSubjPills');
+  // Con una sola materia le scorciatoie di selezione sono di troppo
+  el('setupSubjCard')?.classList.toggle('is-single', getDbComposition().length===1);
 
   // Quick pills — rebuild keeping "Tutte"
   pillsHost.innerHTML=`<button class="qspill" data-subj="all">${_si('infinity', 13)} Tutte</button>`;
@@ -294,8 +296,8 @@ function startCustomQuiz() {
     el('optShuffle').checked, el('optShuffleOpts').checked,
     el('optTimer').checked, false);
 }
-/* Prova d'esame da EXAM_SIZE domande, estratte in proporzione al peso di
-   ciascuna materia nel database caricato. */
+/* Prova d'esame da EXAM_SIZE domande, divise in proporzione tra le materie e, in
+   ogni materia, tra i capitoli. */
 function startExamSimulation() {
   if (!S.db.length) { toast('Carica prima un database di domande','error'); return; }
   const target = Math.min(EXAM_SIZE, S.db.length);
@@ -303,7 +305,7 @@ function startExamSimulation() {
   const quotas = allocateProportional(target, getDbComposition());
   const sample = [];
   Object.entries(quotas).forEach(([s, n]) => {
-    sample.push(...weightedSample(S.db.filter(q => q.materia === s), n));
+    sample.push(...sampleAcrossChapters(S.db.filter(q => q.materia === s), n));
   });
   // La deduplica per testo di weightedSample può restituire meno domande: completa dal resto del DB
   if (sample.length < target) {
@@ -321,80 +323,40 @@ function retryWrongFromSession(wrongIds) {
   launchQuiz(pool,true,true,true,false);
 }
 
+/* Adattivo: le domande vengono dalle aree con più margine (capitoli o, se una materia
+   non ne ha, la materia intera), rispettando materie e capitoli scelti. */
+const ADAPTIVE_FOCUS = 6;
 function startAdaptiveQuiz() {
-  const selectedSubs = getSelectedSubjects();
-  const activeSubs   = selectedSubs.length ? selectedSubs : SUBJECTS;
-  const targetTotal  = parseInt(el('qtySlider')?.value || '20');
-
-  // Calcola pesi inversi (materie deboli pesano di più)
-  const entries = [];
-  let totalWeight = 0;
-  activeSubs.forEach(s => {
-    const st  = S.stats[s];
-    const pct = (st && st.total >= 5) ? st.correct / st.total : 0.5;
-    const pool = buildPool([s], 'all', 'setup');
-    if (!pool.length) return;
-    const w = (1 - pct) + 0.1; // +0.1 per non azzerare mai
-    entries.push({ s, w, pool });
-    totalWeight += w;
+  const subjects = getSelectedSubjects();
+  const pool = buildPool(subjects.length ? subjects : SUBJECTS, 'all', 'setup');
+  if (!pool.length) { toast('Nessuna domanda disponibile','warning'); return; }
+  const target = Math.min(parseInt(el('qtySlider')?.value || '20', 10), pool.length);
+  const groups = new Map();
+  pool.forEach(q => {
+    const k = chapterOf(q.id_domanda, q.materia)?.key || q.materia;
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(q);
   });
-  if (!entries.length) { toast('Nessuna domanda disponibile','warning'); return; }
-
-  // Ordina per peso decrescente (peggiori prima)
-  entries.sort((a, b) => b.w - a.w);
-
-  // Distribuzione proporzionale in due passate:
-  // Pass 1 — assegna quote proporzionali (floor, mai 0)
-  const quotas = entries.map(e => Math.max(1, Math.floor(targetTotal * e.w / totalWeight)));
-  let assigned = quotas.reduce((a, b) => a + b, 0);
-
-  // Pass 2 — distribuisci il resto (targetTotal - assigned) sulle materie
-  // con più "spazio" rispetto alla loro quota proporzionale ideale,
-  // partendo dalla più debole (già ordinate per peso desc)
-  let leftover = targetTotal - assigned;
-  for (let i = 0; leftover > 0 && i < entries.length; i++) {
-    const ideal = targetTotal * entries[i].w / totalWeight;
-    const extra = Math.min(leftover, Math.round(ideal - quotas[i]));
-    if (extra > 0) { quotas[i] += extra; leftover -= extra; }
+  const focus = weakUnits(u => groups.has(u.key)).slice(0, ADAPTIVE_FOCUS);
+  const sum = focus.reduce((s, u) => s + u.gain, 0) || 1;
+  const quotas = allocateProportional(target, focus.map(u => [u.key, u.gain / sum]));
+  const sample = Object.entries(quotas).flatMap(([k, n]) => weightedSample(groups.get(k), Math.min(n, groups.get(k).length)));
+  // Capitoli piccoli possono non bastare: il resto arriva dalle altre domande scelte
+  if (sample.length < target) {
+    const have = new Set(sample.map(q => String(q.id_domanda)));
+    sample.push(...weightedSample(pool.filter(q => !have.has(String(q.id_domanda))), target - sample.length));
   }
-  // Se rimane ancora (rounding) aggiungi agli indici iniziali
-  for (let i = 0; leftover > 0; i = (i + 1) % entries.length) {
-    quotas[i]++; leftover--;
-  }
-
-  // Campiona rispettando quota e disponibilità pool
-  const sample = [];
-  let remaining = targetTotal;
-  entries.forEach(({ pool }, i) => {
-    if (remaining <= 0) return;
-    const take = Math.min(quotas[i], pool.length, remaining);
-    const picked = weightedSample(pool, take);
-    sample.push(...picked);
-    remaining -= picked.length;
-  });
-  // Ricicla eventuale avanzo sulle materie con pool rimasto
-  if (remaining > 0) {
-    entries.forEach(({ pool }) => {
-      if (remaining <= 0) return;
-      const alreadyPicked = new Set(sample.map(q => String(q.id_domanda)));
-      const leftPool = pool.filter(q => !alreadyPicked.has(String(q.id_domanda)));
-      const extra = weightedSample(leftPool, Math.min(remaining, leftPool.length));
-      sample.push(...extra);
-      remaining -= extra.length;
-    });
-  }
-
-  if (!sample.length) { toast('Nessuna domanda disponibile','warning'); return; }
-  const breakdown = entries.map(e => `${SUBJ_SHORT[e.s]||e.s}`).join(', ');
-  toast(`🧠 Adattivo — ${sample.length} domande · focus su: ${breakdown}`, 'success', 3500);
+  const names = focus.slice(0, 3).map(u => u.chap ? u.chap.label : SUBJ_SHORT[u.subj] || u.subj).join(', ');
+  S._adaptiveNext = true;
   launchQuiz(sample, true, true, el('optTimer')?.checked ?? true, false);
+  if (S.quiz.active) toast(`Adattivo: ${sample.length} domande, soprattutto da ${names}`, 'info', 3600);
 }
 
 /* Sessione Ottimale: un click, zero configurazione. Unisce tre cose che
    l'app già sa ma che oggi restano informazioni da consultare separatamente:
    ripetizioni in scadenza (getSpacedDueIds), misconcezioni da disinnescare
-   (getMisconceptions) e un lotto dalla materia dove studiare oggi conviene
-   di più (computeStudyPriority). Dedup per id, tetto a 30 domande. */
+   (getMisconceptions) e un lotto dai capitoli dove studiare oggi conviene
+   di più (weakUnits). Dedup per id, tetto a 30 domande. */
 function startOptimalSession() {
   const dueIds  = getSpacedDueIds();
   const duePool = S.db.filter(q => dueIds.includes(String(q.id_domanda)));
@@ -403,12 +365,11 @@ function startOptimalSession() {
   const miscPool = S.db.filter(q => miscIds.includes(String(q.id_domanda)));
 
   let priorityPool = [];
-  const priority = computeStudyPriority();
-  if (priority && priority.length) {
-    const topSubj  = priority[0].subj;
+  if (SUBJECTS.some(s => (S.stats[s]?.total || 0) >= 5)) {
+    const top      = new Set(weakUnits().slice(0, 3).map(u => u.key)); // tre capitoli più deboli
     const excluded = new Set([...dueIds, ...miscIds]);
-    const subjPool = S.db.filter(q => q.materia === topSubj && !excluded.has(String(q.id_domanda)));
-    priorityPool   = weightedSample(subjPool, Math.min(10, subjPool.length));
+    const weakPool = S.db.filter(q => top.has(chapterOf(q.id_domanda, q.materia)?.key || q.materia) && !excluded.has(String(q.id_domanda)));
+    priorityPool   = weightedSample(weakPool, Math.min(10, weakPool.length));
   }
 
   // Pianificatore verso l'esame: con una data impostata entra anche la quota
@@ -460,6 +421,7 @@ function startSpacedReview() {
 }
 function launchQuiz(rawQ, doShQ, doShO, useTimer, official) {
   S.quiz.active=true; S.quiz.official=official;
+  S.quiz.adaptive=!!S._adaptiveNext; S._adaptiveNext=false;
   // Leggi obiettivo sessione dal campo HTML (se presente e non è un retry)
   if (!S._isRetrySession) {
     const goalEl = el('sessionGoalInput');

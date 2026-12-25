@@ -35,33 +35,37 @@ const sessVoto30  = sess => sess.voto30 ?? (sess.total > 0 ? sess.correct / sess
 const fmtSessVoto = sess => { const l = voto30Label(sessVoto30(sess), sess.total ? sess.correct / sess.total : 0); return l === '30L' ? l : l + '/30'; };
 
 function calcExamScore30() {
+  // Stima dal modello (19-registro.js): risposte recenti, capitolo per capitolo
   const RING_C = 2 * Math.PI * 42;
+  const model = knowledgeModel();
   const breakdown = {};
   let acc = 0, wSum = 0;
   getDbComposition().forEach(([s, weight]) => {
-    const st      = S.stats[s] || { total:0, correct:0 };
-    const rate    = st.total > 0 ? st.correct / st.total : 0;
-    const hasData = st.total >= 3;
-    breakdown[s]  = { rate, weight, hasData, answered: st.total };
+    const answered = S.stats[s]?.total || 0, hasData = answered >= 3;
+    const rate = hasData ? modelRate(s) : 0;
+    breakdown[s] = { rate, weight, hasData, answered };
     if (hasData) { acc += rate * weight; wSum += weight; }
   });
   const accuracy = wSum > 0 ? acc / wSum : 0;
   Object.values(breakdown).forEach(b => { b.contrib = b.hasData && wSum > 0 ? b.rate * b.weight / wSum * 30 : 0; });
   const voto = accuracy * 30;
   // Esito sul voto arrotondato, coerente con quanto mostrato (17,9 → "18" → sufficiente)
-  return { voto, accuracy, coverage: wSum, lode: accuracy > 0.98, passed: Math.round(voto) >= PASS_GRADE, max: 30, breakdown, RING_C };
+  return { voto, accuracy, coverage: model.total ? model.seen / model.total : 0, units: model.units, lode: accuracy > 0.98, passed: Math.round(voto) >= PASS_GRADE, breakdown, RING_C };
 }
 
 function renderExamCard() {
   const host = el('dashExamCard');
   if (!host) return;
+  const hasData = SUBJECTS.some(s => (S.stats[s]?.total||0) >= 3);
+  const model = S.db.length ? knowledgeModel() : null;
+  // Sotto metà del database la stima poggia su capitoli mai provati: va detto accanto al voto
+  const provisional = hasData && model && model.seen < model.total / 2;
   const head = `
     <div class="card-head exam-card-head">
       <div class="card-head-icon" aria-hidden="true">${_si('grad-cap', 16)}</div>
       <h3>Proiezione Voto</h3>
-      <span class="exam-card-tag">in trentesimi · sufficienza ${PASS_GRADE}/30</span>
+      <span class="exam-card-tag">${provisional ? 'stima provvisoria' : `sufficienza ${PASS_GRADE}/30`}</span>
     </div>`;
-  const hasData = SUBJECTS.some(s => (S.stats[s]?.total||0) >= 3);
   if (!hasData || !S.db.length) {
     host.innerHTML = head + `<div class="exam-empty">${emptyState('exam', S.db.length
       ? 'Rispondi ad almeno 3 domande di una materia per attivare la proiezione del voto'
@@ -109,10 +113,10 @@ function renderExamCard() {
           <span class="exam-gap">${gapTxt}</span>
         </div>
         <div class="exam-metrics">
-          <div class="exam-metric"><span class="exam-metric-val">${Math.round(r.accuracy*100)}\u202F%</span><span class="exam-metric-lbl">Accuratezza pesata</span></div>
-          <div class="exam-metric"><span class="exam-metric-val">${Math.round(r.coverage*100)}\u202F%</span><span class="exam-metric-lbl">Copertura DB</span></div>
-          <div class="exam-metric"><span class="exam-metric-val">${band}</span><span class="exam-metric-lbl">Fascia Monte Carlo</span></div>
-          <div class="exam-metric"><span class="exam-metric-val">${SUBJECTS.length}</span><span class="exam-metric-lbl">Materie</span></div>
+          <div class="exam-metric"><span class="exam-metric-val">${Math.round(r.accuracy*100)}\u202F%</span><span class="exam-metric-lbl">Preparazione stimata</span></div>
+          <div class="exam-metric"><span class="exam-metric-val">${Math.round(r.coverage*100)}\u202F%</span><span class="exam-metric-lbl">Domande viste</span></div>
+          <div class="exam-metric"><span class="exam-metric-val">${band}</span><span class="exam-metric-lbl">Voto probabile</span></div>
+          <div class="exam-metric"><span class="exam-metric-val">${r.units.filter(u => u.seen).length}/${r.units.length}</span><span class="exam-metric-lbl">${r.units.some(u => u.chap) ? 'Capitoli iniziati' : 'Materie iniziate'}</span></div>
         </div>
         <div class="exam-scale" aria-hidden="true">
           <div class="exam-scale-track">
@@ -135,13 +139,10 @@ function renderExamCard() {
 
 /* ── INDICE DI PRONTEZZA + ANALISI GIORNALIERA ───────────────── */
 function calcProntezza() {
-  // 1. Performance ponderata sul peso reale di ogni materia nel DB (0-50)
-  let perfScore = 0;
-  getDbComposition().forEach(([s, weight]) => {
-    const st   = S.stats[s] || { total:0, correct:0 };
-    const rate  = st.total >= 5 ? st.correct / st.total : (st.total >= 1 ? st.correct / st.total * 0.5 : 0);
-    perfScore  += rate * weight * 50;
-  });
+  // 1. Preparazione stimata (0-50), ridotta finché il database è visto solo in parte
+  const model = knowledgeModel();
+  const coverage = model.total ? model.seen / model.total : 0;
+  const perfScore = model.seen ? modelRate() * 50 * (0.4 + 0.6 * coverage) : 0;
   // 2. Costanza settimanale (0-20)
   const now   = Date.now();
   const week  = 7 * 24 * 3600 * 1000;
@@ -159,84 +160,41 @@ function calcProntezza() {
   return Math.round(Math.max(0, Math.min(100, perfScore + consistScore + trendBonus - spacedPen)));
 }
 
-/* Proiezione voto via simulazione Monte Carlo: usa l'accuratezza storica
-   reale per materia (S.stats) e una prova da EXAM_SIZE domande ripartite in
-   proporzione al peso di ogni materia nel database caricato. Restituisce una
-   fascia di voto in trentesimi (10°-90° percentile), non una media secca —
-   onesto sull'incertezza invece di un unico numero. Serve almeno una materia
-   con 5+ risposte, altrimenti la stima sarebbe solo rumore attorno al 50%. */
-function getExamComposition() {
-  if (!S.db.length) return null;
-  const quotas = allocateProportional(Math.min(EXAM_SIZE, S.db.length), getDbComposition());
-  const composition = Object.entries(quotas).map(([s, n]) => [s, { total: n }]);
-  if (!composition.some(([s]) => (S.stats[s]?.total || 0) >= 5)) return null;
-  return composition.length ? composition : null;
-}
-
-/* Simula N esami Monte Carlo data una composizione (materia -> n. domande) e,
-   opzionalmente, un override di accuratezza per una singola materia (usato da
-   computeStudyPriority per il confronto "e se migliorassi qui?"). Ritorna solo
-   la mediana: basta e avanza per un confronto relativo tra materie, e permette
-   N più basso (più veloce) rispetto alla proiezione completa con percentili. */
-function simulateMedianScore(composition, N, overrideSubj, overrideP) {
-  const scores = [];
-  for (let i = 0; i < N; i++) {
-    let score = 0;
-    for (const [subj, d] of composition) {
-      let p;
-      if (subj === overrideSubj) p = overrideP;
-      else { const st = S.stats[subj]; p = (st && st.total >= 5) ? st.correct / st.total : 0.5; }
-      let correct = 0;
-      for (let k = 0; k < d.total; k++) { if (Math.random() < p) correct++; }
-      score += correct * SCORE.correct + (d.total - correct) * SCORE.wrong;
-    }
-    scores.push(score);
-  }
-  scores.sort((a,b) => a-b);
-  return scores[Math.floor(0.5 * (N - 1))];
-}
-
+/* Fascia di voto probabile: prove simulate da EXAM_SIZE domande divise tra i capitoli
+   come nella Simulazione d'Esame. La preparazione di ogni capitolo varia entro la sua
+   incertezza, quindi con pochi dati la fascia è larga. Il risultato resta in memoria
+   finché non arrivano nuove risposte, così il numero non balla a ogni apertura. */
+let _projCache = { model: null, value: null };
 function computeExamProjection() {
-  const composition = getExamComposition();
-  if (!composition) return null;
-  const N = 4000;
-  const scores = [];
+  if (!S.db.length || !SUBJECTS.some(s => (S.stats[s]?.total || 0) >= 5)) return null;
+  const model = knowledgeModel();
+  if (_projCache.model === model) return _projCache.value;
+  const size = Math.min(EXAM_SIZE, model.total);
+  const quotas = allocateProportional(size, model.units.map(u => [u.key, u.n / model.total]));
+  const parts = model.units.filter(u => quotas[u.key]).map(u => ({ ...u, k: quotas[u.key] }));
+  const gauss = () => Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
+  const N = 3000, scores = [];
   for (let i = 0; i < N; i++) {
-    let score = 0;
-    for (const [subj, d] of composition) {
-      const st = S.stats[subj];
-      const p = (st && st.total >= 5) ? st.correct / st.total : 0.5;
-      let correct = 0;
-      for (let k = 0; k < d.total; k++) { if (Math.random() < p) correct++; }
-      score += correct * SCORE.correct + (d.total - correct) * SCORE.wrong;
+    let ok = 0;
+    for (const u of parts) {
+      const p = Math.min(1, Math.max(0, u.p + u.sd * gauss()));
+      for (let k = 0; k < u.k; k++) if (Math.random() < p) ok++;
     }
-    scores.push(score);
+    scores.push(ok / size * 30);
   }
-  scores.sort((a,b) => a-b);
-  const maxScore = composition.reduce((a,[,d]) => a + d.total, 0) * SCORE.correct;
-  const pct = q => maxScore > 0 ? scores[Math.floor(q * (N - 1))] / maxScore * 30 : 0;
-  return { p10: pct(0.1), p50: pct(0.5), p90: pct(0.9), max: 30 };
+  scores.sort((a, b) => a - b);
+  const pct = q => scores[Math.floor(q * (N - 1))];
+  _projCache = { model, value: { p10: pct(0.1), p50: pct(0.5), p90: pct(0.9) } };
+  return _projCache.value;
 }
 
-/* Quale materia vale di più studiare OGGI: per ognuna, simula "e se la tua
-   accuratezza salisse di 5 punti percentuali?" e misura di quanto si sposta
-   la mediana del punteggio atteso. La materia col delta più alto non è detto
-   sia quella con l'accuratezza più bassa — dipende anche da quanto pesa nella
-   composizione proporzionale del database (stessa usata da computeExamProjection). */
+/* Quale materia conviene studiare oggi: punti dell'esame ancora da guadagnare */
 function computeStudyPriority() {
-  const composition = getExamComposition();
-  if (!composition) return null;
-  const N = 1500;
-  const baseline = simulateMedianScore(composition, N);
-  const deltas = composition.map(([subj, d]) => {
-    const st = S.stats[subj];
-    const pBase = (st && st.total >= 5) ? st.correct / st.total : 0.5;
-    const pBumped = Math.min(1, pBase + 0.05);
-    const bumped = simulateMedianScore(composition, N, subj, pBumped);
-    return { subj, delta: bumped - baseline, accuracy: Math.round(pBase * 100), questions: d.total };
-  });
-  deltas.sort((a, b) => b.delta - a.delta);
-  return deltas;
+  if (!S.db.length || !SUBJECTS.some(s => (S.stats[s]?.total || 0) >= 5)) return null;
+  return getDbComposition().map(([subj, weight]) => {
+    const rate = modelRate(subj);
+    return { subj, delta: weight * (1 - rate) * 30, accuracy: Math.round(rate * 100) };
+  }).sort((a, b) => b.delta - a.delta);
 }
 
 function generateBriefing() {
@@ -285,10 +243,10 @@ function generateBriefing() {
   }
   // Su quale materia un'ora di studio oggi sposta di più il punteggio atteso
   const priority = computeStudyPriority();
-  if (priority && priority.length > 1 && priority[0].delta > 0.15) {
+  if (priority && priority.length > 1 && priority[0].delta > 1) {
     const top = priority[0];
     lines.push({ icon:'chart-line-up', color:'var(--green)',
-      text:`Oggi conviene puntare su ${top.subj} (${top.accuracy}%) — è dove un miglioramento sposta di più il punteggio atteso` });
+      text:`Oggi conviene puntare su ${top.subj} (${top.accuracy}%) — è dove restano più punti da guadagnare` });
   }
   // Rendimento sotto pressione: simulazione a tempo vs pratica libera
   const pressure = computePressurePerformance();

@@ -112,22 +112,20 @@ function recordAnswer(q, ans) {
   
   markSeen(id); 
   updateSpaced(id, !!ans.correct); // senza questa chiamata i quiz non alimentavano i ripassi
+  logAnswer(id, ans);
   st.total++;
 
   if (ans.correct) {
     st.correct++;
     
     // --- LOGICA CACCIATORE DI TESCHI ---
-    if (S.wrong[id] && S.wrong[id].count >= 5) {
+    if (S.wrong[id] && S.wrong[id].count >= 5 && (S.wrong[id].ok || []).some(d => d !== _dayKey(Date.now()))) {
       S.stats.recoveredChronic = (S.stats.recoveredChronic || 0) + 1;
       checkBadge('skullHunter', S.stats.recoveredChronic >= 10);
     }
     
-    // Pulizia banca errori
-    if (S.wrong[id]) { 
-      S.wrong[id].count = Math.max(0, (S.wrong[id].count || 1) - 1); 
-      if (!S.wrong[id].count) delete S.wrong[id]; 
-    }
+    // Esce dagli errori solo dopo due risposte giuste in giorni diversi (19-registro.js)
+    ans.recovery = confirmError(id);
     S.omitted.delete(id);
   } 
   else if (ans.omitted) {
@@ -151,6 +149,7 @@ function recordAnswer(q, ans) {
     
     // --- LOGICA AMNESIA ---
     S.wrong[id].count++;
+    S.wrong[id].ok = []; // un nuovo sbaglio azzera le conferme
     if (S.wrong[id].count === 5) {
       S.stats.amnesiaCount = (S.stats.amnesiaCount || 0) + 1;
       checkBadge('amnesia', S.stats.amnesiaCount >= 5);
@@ -176,9 +175,8 @@ function markSeen(id) {
   S.seenAt[String(id)] = Date.now();
   // Rimosso il limite: il sistema ricorderà ora tutto il database.
   
-  // Debounce: evita 1 write per risposta (saveState persiste già al termine quiz)
-  clearTimeout(markSeen._t);
-  markSeen._t = setTimeout(() => { lsSet(LS.seen, [...S.seen]); lsSet(LS.seenAt, S.seenAt); }, 2000);
+  // Scrittura immediata: su iPad l'app può chiudersi subito dopo la risposta
+  lsSet(LS.seen, [...S.seen]); lsSet(LS.seenAt, S.seenAt);
 }
 
 /* ── SPACED REPETITION (Ebbinghaus) ─────────────────────────── */
@@ -242,9 +240,7 @@ function updateSpaced(id, correct) {
   }
   card.nextReview = now + card.interval * DAY;
   contagionToClusterSiblings(id, correct, now, DAY);
-  // Debounce: evita 1 write per risposta durante il quiz
-  clearTimeout(_spacedSaveTimer);
-  _spacedSaveTimer = setTimeout(() => lsSet(LS.spaced, S.spaced), 1500);
+  lsSet(LS.spaced, S.spaced);
 }
 
 /* Collega la ripetizione spaziata ai Gruppi di Debolezza: se rispondi a una
@@ -380,7 +376,7 @@ function checkEndBadges(sess) {
   checkBadge('flagmaster', S.flagged.size >= 30);
   if (sess.flagsCount >= 10) checkBadge('anxious', true);
   
-  S.stats.adaptiveCount = (S.stats.adaptiveCount || 0) + (sess.type === 'adaptive' ? 1 : 0);
+  S.stats.adaptiveCount = (S.stats.adaptiveCount || 0) + (S.quiz.adaptive ? 1 : 0);
   checkBadge('adaptive', S.stats.adaptiveCount >= 5);
   if (sess.type === 'spaced' && sess.total >= 10) checkBadge('spacedHero', true);
   if (sess.type === 'custom' && sess.subjects.length >= 3 && sess.total >= 15) checkBadge('chameleon', true);

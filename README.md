@@ -1,26 +1,31 @@
-# ARENA iPad Pro — pubblicazione
+# ARENA
 
-Repository dedicato alla versione iPad Pro 13" di ARENA.
+Quiz e simulazioni d'esame per Infermieristica. Una sola versione per PC e iPad.
 
-## Caricamento iniziale
+- **Sito:** https://bosanto87.github.io/ARENA-iPad-Pro/
+- **Ramo pubblicato:** `arena-ipad-v15`
 
-Caricare nella radice di questa branch il file:
+## Aggiornare
 
-`ARENA_IPAD_PRO_13_M5_v15.zip`
+1. Modificare i file.
+2. Aumentare il numero di versione: `?v=` in `index.html` e `V` in `sw.js` (devono coincidere).
+3. Caricare le modifiche su `arena-ipad-v15`. GitHub esegue le prove e, solo se passano, pubblica il sito.
 
-Il file deve essere il pacchetto completo v15 fornito insieme alle istruzioni. Non caricare la cartella estratta e non rinominare lo ZIP.
+## Aggiungere domande
 
-Dopo il commit, GitHub Actions estrae il progetto, prepara i file web e pubblica il sito su GitHub Pages.
+1. Mettere il file JSON in `database_domande/` e aggiungerne il nome a `indice.json`.
+2. Assegnare le domande ai capitoli in `capitoli.json`, se la materia li usa.
+3. Non cambiare ID e nomi dei file già pubblicati: i progressi sono legati a quelli.
 
-## Pubblicazione
+## Prove sul computer
 
-- Branch: `arena-ipad-v15`
-- Workflow: `.github/workflows/pages.yml`
-- Destinazione: GitHub Pages
-- URL previsto: `https://bosanto87.github.io/ARENA-iPad-Pro/`
-
-Dopo il primo caricamento, controllare la scheda **Actions** e attendere che il workflow "Pubblica ARENA su GitHub Pages" termini con esito verde. Se GitHub chiede di configurare Pages, scegliere **Settings → Pages → Source: GitHub Actions**.
+```
+python3 prove/dati.py
+cd prove && npm ci && npm test
+```
 
 ## Installazione su iPad
 
-Aprire l'indirizzo HTTPS in Safari su iPad, quindi usare **Condividi → Aggiungi alla schermata Home**. L'installazione e il funzionamento offline vanno poi collaudati sul dispositivo reale.
+Aprire il sito in Safari, poi **Condividi → Aggiungi alla schermata Home**.
+
+Crediti e licenze dei font: `fonts/CREDITI_FONT.md`.

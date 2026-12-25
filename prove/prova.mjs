@@ -1,0 +1,178 @@
+/* Prove automatiche di ARENA. Aprono l'app in Chrome e la usano come farebbe lo studente.
+   Uso: node prova.mjs [cartella dell'app]   (predefinita: la cartella superiore)
+   Se una prova fallisce il programma termina con errore e il sito non viene pubblicato. */
+import { chromium } from 'playwright-core';
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(process.argv[2] || path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+const server = http.createServer((req, res) => {
+  const name = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  const file = path.join(root, name === '/' ? 'index.html' : name);
+  if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
+  res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
+  fs.createReadStream(file).pipe(res);
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const url = `http://localhost:${server.address().port}/index.html`;
+const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chrome' });
+
+const problems = [];
+/* Ogni «dispositivo» è un profilo separato del browser; l'orologio si può spostare di giorni */
+async function device({ touch = false } = {}) {
+  const ctx = await browser.newContext({ viewport: touch ? { width: 1032, height: 1376 } : { width: 1440, height: 900 }, hasTouch: touch, isMobile: touch, reducedMotion: 'reduce' });
+  await ctx.addInitScript(() => {
+    const Real = Date; window.__days = Number(sessionStorage.getItem('giorni') || 0);
+    window.Date = class extends Real { constructor(...a) { a.length ? super(...a) : super(Real.now() + window.__days * 864e5); } static now() { return Real.now() + window.__days * 864e5; } };
+  });
+  const page = await ctx.newPage();
+  page.on('pageerror', e => problems.push(e.message));
+  page.on('console', m => { if (m.type() === 'error') problems.push(m.text()); });
+  const ready = () => page.waitForFunction(() => typeof S !== 'undefined' && S.db.length > 0 && _device.id && (Object.keys(_chapters).length || true));
+  await page.goto(url); await ready(); await page.waitForTimeout(700);
+  return { ctx, page, run: (f, a) => page.evaluate(f, a), reload: async () => { await page.reload(); await ready(); await page.waitForTimeout(700); },
+    day: async d => { await page.evaluate(n => { window.__days = n; sessionStorage.setItem('giorni', n); }, d); } };
+}
+/* Risponde alle domande del quiz aperto: right(i) dice se rispondere giusto */
+const answer = (d, n, right) => d.run(([count, pattern]) => {
+  for (let k = 0; k < count; k++) {
+    const q = S.quiz.questions[S.quiz.idx], ok = q._opts.findIndex(o => o.isCorrect);
+    document.querySelectorAll('.option-btn')[pattern[k] ? ok : (ok + 1) % q._opts.length].click();
+    if (k < count - 1) nextQuestion();
+  }
+}, [n, Array.from({ length: n }, (_, i) => right(i))]);
+const totals = d => d.run(() => ({ stats: S.stats[S.db[0].materia], seen: S.seen.size, sessions: S.sessions.length, log: _log.length, wrong: Object.keys(S.wrong).sort() }));
+
+let passed = 0;
+async function prova(name, fn) {
+  try { await fn(); passed++; console.log('OK   ' + name); }
+  catch (e) { console.error('ERRORE  ' + name + '\n' + e.stack); process.exitCode = 1; }
+}
+
+const pc = await device(), pad = await device({ touch: true });
+const total = await pc.run(() => S.db.length);
+
+await prova('database: una sola risposta giusta e nessun capitolo mancante', async () => {
+  const r = await pc.run(() => ({
+    keys: S.db.filter(q => prepareQuestions([q], true, true)[0]._opts.filter(o => o.isCorrect).length !== 1).length,
+    chapters: S.db.filter(q => hasChapters(q.materia) && !chapterOf(q.id_domanda, q.materia)).map(q => q.id_domanda),
+  }));
+  assert.equal(r.keys, 0); assert.deepEqual(r.chapters, []); assert.ok(total >= 600);
+});
+await prova('filtro per capitolo in Avvia Quiz', async () => {
+  await pc.page.click('.bnav-btn[data-panel="setup"]');
+  await pc.page.click('#setupChapters summary');
+  await pc.page.locator('#setupChapters .chap-row').nth(8).click();
+  await pc.page.locator('#setupChapters .chap-row').nth(9).click();
+  await pc.run(() => { el('qtySlider').value = 10; el('qtySlider').dispatchEvent(new Event('input')); });
+  await pc.page.click('#btnStartQuiz');
+  const labels = await pc.run(() => [...new Set(S.quiz.questions.map(q => chapterOf(q._id, q.materia).label))].sort());
+  assert.ok(labels.every(l => ['Cap. 9', 'Cap. 10'].includes(l)), labels.join());
+});
+await prova('quiz in sospeso: si riprende identico dopo la chiusura', async () => {
+  await answer(pc, 4, i => i % 2);
+  const state = () => pc.run(() => JSON.stringify([S.quiz.idx, S.quiz.questions.map(q => [q._id, q._opts.map(o => o.text)]), S.quiz.answers.map(a => a.chosen)]));
+  const before = await state();
+  await pc.page.waitForTimeout(300); await pc.reload();
+  await pc.page.click('[data-resume="go"]');
+  assert.equal(await state(), before);
+});
+await prova('solo le domande con risposta diventano «viste»', async () => {
+  await pc.run(() => endQuiz());
+  const r = await totals(pc);
+  assert.equal(r.seen, 4); assert.equal(r.stats.total, 4); assert.equal(r.log, 4);
+  assert.equal(await pc.run(() => Object.keys(S.spaced).length), 4);
+});
+await prova('risultati: capitoli da ripassare ed errori in cima', async () => {
+  const r = await pc.run(() => ({ rows: document.querySelectorAll('#resSubjects [data-chapter]').length, first: document.querySelector('#reviewList .review-item').className }));
+  assert.ok(r.rows >= 1); assert.match(r.first, /ri-wrong/);
+});
+await prova('un errore esce solo dopo due risposte giuste in giorni diversi', async () => {
+  const id = await pc.run(() => Object.keys(S.wrong)[0]);
+  const fix = () => pc.run(x => { launchQuiz(S.db.filter(q => String(q.id_domanda) === x), true, true, false, false); }, id).then(() => answer(pc, 1, () => 1)).then(() => pc.run(() => endQuiz()));
+  const still = () => pc.run(x => !!S.wrong[x], id);
+  await fix(); assert.equal(await still(), true, 'uscita dopo una sola risposta');
+  await fix(); assert.equal(await still(), true, 'uscita dopo due risposte nello stesso giorno');
+  await pc.day(1); await fix(); assert.equal(await still(), false, 'non è uscita il giorno dopo');
+});
+await prova('simulazione: domande divise tra i capitoli', async () => {
+  await pc.run(() => { _chapSel.setup.clear(); startExamSimulation(); });
+  const r = await pc.run(() => { const n = {}; S.quiz.questions.forEach(q => { const k = chapterOf(q._id, q.materia).key; n[k] = (n[k] || 0) + 1; }); return { len: S.quiz.questions.length, uniq: new Set(S.quiz.questions.map(q => q._id)).size, chapters: Object.keys(n).length, max: Math.max(...Object.values(n)) }; });
+  assert.equal(r.len, 30); assert.equal(r.uniq, 30); assert.ok(r.chapters >= 14, `capitoli: ${r.chapters}`); assert.ok(r.max <= 5);
+});
+await prova('adattivo: punta sui capitoli deboli', async () => {
+  // Prova d'esame: tutto giusto tranne il capitolo 16
+  const plan = await pc.run(() => S.quiz.questions.map(q => chapterOf(q._id, q.materia).label !== 'Cap. 16'));
+  await answer(pc, 30, i => plan[i]); await pc.run(() => endQuiz());
+  const weak = await pc.run(() => { navigateTo('setup'); el('qtySlider').value = 20; startAdaptiveQuiz(); const c = {}; S.quiz.questions.forEach(q => { const l = chapterOf(q._id, q.materia).label; c[l] = (c[l] || 0) + 1; }); return { n: S.quiz.questions.length, top: Object.entries(c).sort((a, b) => b[1] - a[1])[0][0] }; });
+  assert.equal(weak.n, 20); assert.equal(weak.top, 'Cap. 16');
+  await pc.run(() => suspendQuiz());
+});
+await prova('proiezione: fascia larga con pochi dati, più stretta con molti', async () => {
+  const p = await pc.run(() => { const r = calcExamScore30(), x = computeExamProjection(); return { v: r.voto, c: r.coverage, lo: x.p10, hi: x.p90, seen: S.seen.size / S.db.length }; });
+  assert.ok(p.v > 0 && p.v <= 30); assert.ok(Math.abs(p.c - p.seen) < 1e-9); assert.ok(p.hi - p.lo >= 4);
+});
+await prova('registro e statistiche coincidono', async () => {
+  const ok = await pc.run(() => { const r = rebuildFromRegistro(), s = S.db[0].materia; return JSON.stringify([r.stats[s].total, r.stats[s].correct, r.stats[s].wrong]) === JSON.stringify([S.stats[s].total, S.stats[s].correct, S.stats[s].wrong]); });
+  assert.ok(ok);
+});
+await prova('unione PC e iPad: somma esatta, ripetibile, uguale nei due versi', async () => {
+  await pad.run(() => startExamSimulation()); await answer(pad, 30, i => i % 3); await pad.run(() => { saveNoteForQuestion(S.quiz.questions[0]._id, 'nota da iPad'); endQuiz(); });
+  const a = await totals(pc), b = await totals(pad);
+  const fromPc = await pc.run(() => JSON.stringify(buildProfileData())), fromPad = await pad.run(() => JSON.stringify(buildProfileData()));
+  await pc.run(p => mergeProgress(JSON.parse(p)), fromPad);
+  const m = await totals(pc);
+  assert.equal(m.stats.total, a.stats.total + b.stats.total); assert.equal(m.stats.correct, a.stats.correct + b.stats.correct);
+  assert.equal(m.log, a.log + b.log); assert.equal(m.sessions, a.sessions + b.sessions);
+  await pc.run(p => mergeProgress(JSON.parse(p)), fromPad);
+  assert.deepEqual(await totals(pc), m, 'la seconda unione ha cambiato i conteggi');
+  await pad.run(p => mergeProgress(JSON.parse(p)), fromPc);
+  assert.deepEqual(await totals(pad), m, 'i due dispositivi non coincidono');
+  await pad.run(p => mergeProgress(JSON.parse(p)), await pc.run(() => JSON.stringify(buildProfileData())));
+  assert.deepEqual(await totals(pad), m);
+  assert.ok(await pc.run(() => Object.values(S.notes).some(n => n.includes('nota da iPad'))));
+});
+await prova('unione dopo una copia: lo storico in comune non raddoppia', async () => {
+  const one = await device(), two = await device();
+  // Storico precedente al registro, poi copiato sull'altro dispositivo con «Importa»
+  await one.run(() => startExamSimulation()); await answer(one, 30, i => i % 2); await one.run(() => endQuiz());
+  const old = await one.run(() => { const p = buildProfileData(); delete p.registro; delete p.basi; delete p.dispositivo; return JSON.stringify(p); });
+  for (const d of [one, two]) await d.run(p => { applyProfile(JSON.parse(p)); }, old);
+  await two.day(1);
+  await two.run(() => startExamSimulation()); await answer(two, 30, () => 1); await two.run(() => endQuiz());
+  await one.run(p => mergeProgress(JSON.parse(p)), await two.run(() => JSON.stringify(buildProfileData())));
+  const t = await totals(one);
+  assert.equal(t.stats.total, 60); assert.equal(t.sessions, 2);
+  await two.run(p => mergeProgress(JSON.parse(p)), await one.run(() => JSON.stringify(buildProfileData())));
+  assert.equal((await totals(two)).stats.total, 60);
+  await one.ctx.close(); await two.ctx.close();
+});
+await prova('sessione da 10 minuti', async () => {
+  await pad.run(() => { navigateTo('dashboard'); startShortSession(); });
+  const n = await pad.run(() => S.quiz.questions.length); assert.ok(n >= 8 && n <= 24);
+  await pad.run(() => suspendQuiz());
+});
+await prova('tutte le schermate si aprono, chiaro e scuro', async () => {
+  for (const d of [pc, pad]) for (const t of ['light', 'dark']) for (const p of ['dashboard', 'setup', 'stats', 'goals', 'errors', 'flagged', 'omitted', 'flashcard']) {
+    const wide = await d.run(([theme, panel]) => { document.documentElement.setAttribute('data-theme', theme); S.quiz.active = false; navigateTo(panel); return el('contentHost').scrollWidth - el('contentHost').clientWidth; }, [t, p]);
+    assert.ok(wide <= 1, `${p}: contenuto più largo dello schermo di ${wide} px`);
+  }
+});
+await prova('funziona senza rete', async () => {
+  await pad.page.waitForFunction(() => navigator.serviceWorker?.controller || navigator.serviceWorker?.ready.then(() => true));
+  await pad.reload(); await pad.page.waitForTimeout(1500);
+  await pad.ctx.setOffline(true); await pad.reload();
+  assert.equal(await pad.run(() => S.db.length), total); assert.ok(await pad.run(() => Object.keys(_chapters).length > 0));
+  await pad.ctx.setOffline(false);
+});
+await prova('nessun errore nella console', async () => {
+  const real = problems.filter(p => !/Failed to load resource|ERR_INTERNET_DISCONNECTED/.test(p));
+  assert.deepEqual(real, []);
+});
+
+console.log(`\n${passed} prove superate`);
+await browser.close(); server.close();

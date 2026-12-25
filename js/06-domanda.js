@@ -10,19 +10,12 @@ function renderQuestion() {
   const isLast = S.quiz.idx === tot - 1;
   const col = SUBJ_COLOR[q.materia] || '#888';
 
-  // Topbar pill (subject + num badge)
   el('qNumBadge').textContent = `${S.quiz.idx + 1} / ${tot}`;
-  const pill = el('qSubjPill');
-  pill.textContent = q.materia || '';
-  pill.style.background   = hexRgba(col, .13);
-  pill.style.borderColor  = hexRgba(col, .32);
-  pill.style.color        = col;
 
   // Question card — colour strip via CSS custom property
   const card = el('questionCard');
   card.style.setProperty('--q-col', col);
   el('qCardSubj').textContent = q.materia || '';
-  el('qCardNum').textContent  = `${S.quiz.idx + 1} / ${tot}`;
   // Badge fonte (nome file senza estensione)
   const srcBadgeEl = el('qSourceBadge');
   if (srcBadgeEl) {
@@ -239,9 +232,7 @@ function selectOption(optIdx, confident) {
       if (!S.speed[mat]) S.speed[mat] = { totalMs:0, count:0 };
       S.speed[mat].totalMs += elapsed;
       S.speed[mat].count++;
-      // Persisti speed con debounce (non ogni risposta)
-      clearTimeout(_speedSaveTimer);
-      _speedSaveTimer = setTimeout(() => lsSet(LS.speed, S.speed), 2000);
+      lsSet(LS.speed, S.speed);
     }
   }
   timerStop(); setTimerIcons(false);
@@ -410,6 +401,10 @@ function initPalette() {
 }
 
 /* ── DEEP DIVE ───────────────────────────────────────────────── */
+const RECOVERY_TEXT = {
+  half: 'Era tra i tuoi errori: ne esce con un\'altra risposta giusta, in un altro giorno.',
+  done: 'Seconda conferma: la domanda esce dai tuoi errori.',
+};
 function showDeepDive(q) {
   el('deepDivePanel').hidden = false;
   // Esito in testa all'analisi: icona + testo (non solo colore), annunciato ai lettori di schermo
@@ -422,7 +417,7 @@ function showDeepDive(q) {
       ? ['is-skip', ans.timedOut ? 'clock' : 'minus-circle', ans.timedOut ? 'Tempo scaduto' : 'Domanda omessa']
       : ['is-ko', 'x-circle', 'Risposta errata'];
   verdict.className = `dd-verdict ${cls}`;
-  verdict.innerHTML = `<span class="dd-verdict-icon">${_si(icon, 18)}</span><span class="dd-verdict-txt"><strong>${title}</strong></span>${ans.correct ? '' : `<span class="sr-only">Risposta esatta: ${esc(correctTxt)}</span>`}`;
+  verdict.innerHTML = `<span class="dd-verdict-icon">${_si(icon, 18)}</span><span class="dd-verdict-txt"><strong>${title}</strong>${RECOVERY_TEXT[ans.recovery] ? `<span>${RECOVERY_TEXT[ans.recovery]}</span>` : ''}</span>${ans.correct ? '' : `<span class="sr-only">Risposta esatta: ${esc(correctTxt)}</span>`}`;
   // Contenuti: ogni riquadro compare solo se la domanda ha quel campo
   const fill = (block, textEl, value) => {
     const v = String(value || '').trim();

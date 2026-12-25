@@ -80,29 +80,18 @@ function renderResults(sess) {
   // Numeri della sessione (tutti calcolati dalle risposte reali)
   const times = S.quiz.answers.map(a => a.elapsedMs).filter(Boolean);
   const avgS = times.length ? Math.round(times.reduce((x, y) => x + y, 0) / times.length / 1000) : null;
+  const recovered = S.quiz.answers.filter(a => a.recovery === 'done').length;
   const tile = (cls, icon, val, lbl) =>
     `<div class="res-stat ${cls}"><span class="res-stat-icon">${_si(icon, 16)}</span><span class="res-stat-val">${val}</span><span class="res-stat-lbl">${lbl}</span></div>`;
   el('scoreTiles').innerHTML = [
-    tile('is-ok',   'check-circle', sess.correct, 'Corrette'),
-    tile('is-ko',   'x-circle',     sess.wrong,   'Errate'),
-    tile('is-skip', 'minus-circle', sess.omitted, 'Omesse'),
-    tile('',        'chart-bar',    precision === null ? '—' : precision + '\u202F%', 'Precisione sulle risposte date'),
+    // Corrette, errate e omesse sono già nel riepilogo in alto
+    answered < sess.total && tile('', 'chart-bar', precision === null ? '—' : precision + '\u202F%', 'Precisione sulle risposte date'),
+    recovered > 0 && tile('is-ok', 'check-circle', recovered, recovered === 1 ? 'Domanda uscita dagli errori' : 'Domande uscite dagli errori'),
     tile('',        'clock',        fmtTime(sess.elapsed), 'Tempo totale'),
     tile('',        'timer-fill',   avgS === null ? '—' : avgS + ' s', 'Tempo medio per risposta'),
-  ].join('');
+  ].filter(Boolean).join('');
 
-  // Per materia
-  const rows = Object.entries(sess.bySubj || {}).filter(([, d]) => d.total > 0)
-    .sort((x, y) => (CURRICULUM_INFO[x[0]]?.order ?? 99) - (CURRICULUM_INFO[y[0]]?.order ?? 99));
-  el('resSubjects').innerHTML = rows.length ? rows.map(([s, d]) => {
-    const p = Math.round(d.correct / d.total * 100);
-    return `<div class="res-subj" style="--c:${SUBJ_COLOR[s] || 'var(--accent)'}">
-      <span class="res-subj-name" title="${esc(s)}">${esc(SUBJ_SHORT[s] || s)}</span>
-      <span class="res-subj-bar"><span style="width:${p}%"></span></span>
-      <span class="res-subj-val">${d.correct}/${d.total}</span>
-      <span class="res-subj-pct">${p}\u202F%</span>
-    </div>`;
-  }).join('') : emptyState('chart-bar', 'Nessuna materia in questa sessione');
+  renderResultAreas();
 
   renderReviewList('all');
   // Review chips — delegated to stable #reviewChips container
@@ -118,9 +107,42 @@ function renderResults(sess) {
     });
   }
 }
+/* Dove hai sbagliato: capitoli (o materie senza capitoli), dal peggiore. Quelli senza
+   errori stanno in una riga sola, perché non richiedono nulla. */
+function renderResultAreas() {
+  const areas = new Map();
+  S.quiz.answers.forEach((a, i) => {
+    const q = S.quiz.questions[i], c = chapterOf(q._id, q.materia);
+    const key = c ? c.key : q.materia;
+    if (!areas.has(key)) areas.set(key, { key, c, subj: q.materia, total: 0, ok: 0 });
+    const r = areas.get(key); r.total++; if (a.correct) r.ok++;
+  });
+  const all = [...areas.values()];
+  const short = r => r.c ? r.c.label : SUBJ_SHORT[r.subj] || r.subj;
+  const bad = all.filter(r => r.ok < r.total).sort((x, y) => (y.total - y.ok) - (x.total - x.ok) || x.ok / x.total - y.ok / y.total);
+  const order = new Map(Object.values(_chapters).flat().map((c, i) => [c.key, i]));
+  const good = all.filter(r => r.ok === r.total).sort((x, y) => (order.get(x.key) ?? 99) - (order.get(y.key) ?? 99));
+  el('resAreasTitle').textContent = bad.length ? 'Dove ripassare' : 'Nessun errore';
+  el('resSubjects').innerHTML = bad.map(r => {
+    const p = Math.round(r.ok / r.total * 100), name = r.c ? chapterName(r.c) : r.subj;
+    return `<div class="res-subj" style="--c:${SUBJ_COLOR[r.subj] || 'var(--accent)'}">
+      <span class="res-subj-name">${esc(name)}</span>
+      <span class="res-subj-bar"><span style="width:${p}%"></span></span>
+      <span class="res-subj-val">${r.ok}/${r.total}</span>
+      ${r.c ? `<button type="button" class="btn btn-ghost btn-sm" data-chapter="${esc(r.key)}" aria-label="Ripassa ${esc(name)}">Ripassa</button>` : `<span class="res-subj-pct">${p}\u202F%</span>`}
+    </div>`;
+  }).join('') + (good.length ? `<p class="res-areas-ok">${_si('check-circle', 16)}<span>Senza errori: ${good.map(r => esc(short(r))).join(', ')}</span></p>` : '');
+  const host = el('resSubjects');
+  if (!host._bound) {
+    host._bound = true;
+    host.addEventListener('click', e => { const b = e.target.closest('[data-chapter]'); if (b) startChapterQuiz(b.dataset.chapter); });
+  }
+}
 function renderReviewList(filter) {
   const list = el('reviewList');
-  let items = S.quiz.answers.map((a,i) => ({a, q:S.quiz.questions[i]}));
+  // Prima gli errori, poi le omesse: sono le domande da rileggere
+  const rank = a => a.correct ? 2 : a.chosen ? 0 : 1;
+  let items = S.quiz.answers.map((a,i) => ({a, q:S.quiz.questions[i]})).sort((x, y) => rank(x.a) - rank(y.a));
   if (filter==='wrong')   items = items.filter(x => x.a.chosen&&!x.a.correct&&!x.a.omitted);
   if (filter==='correct') items = items.filter(x => x.a.correct);
   if (filter==='omitted') items = items.filter(x => x.a.omitted);
@@ -220,8 +242,6 @@ function updateGauge() {
 
 /* ── RICERCA GLOBALE ─────────────────────────────────────────── */
 let _searchTimeout = null;
-let _speedSaveTimer = null;
-let _spacedSaveTimer = null;
 function openGlobalSearch() {
   const modal = el('modalGlobalSearch');
   if (!modal) return;
@@ -304,7 +324,9 @@ function renderStats() {
     statsBtns._statsBound = true;
     el('btnExportProfile').addEventListener('click', exportProfile);
     el('btnImportProfile').addEventListener('click', () => el('importInput').click());
-    el('importInput').addEventListener('change', e => importProfile(e.target.files[0]));
+    el('importInput').addEventListener('change', e => { confirmImport(e.target.files[0]); e.target.value = ''; });
+    el('btnMergeProfile').addEventListener('click', () => el('mergeInput').click());
+    el('mergeInput').addEventListener('change', e => { mergeFile(e.target.files[0]); e.target.value = ''; });
     el('btnResetStats').addEventListener('click', resetStats);
     el('btnResetAll').addEventListener('click', resetAll);
   }

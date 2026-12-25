@@ -84,6 +84,7 @@ function filterErrors(page = 0) {
           <span class="err-heat-dot" title="${heat.label}">${heat.dot}</span>
           <span class="err-count-badge ${heat.cls}-badge">×${w.count}</span>
           ${qSourceBadge(id, w.subject)}
+          ${w.ok?.length ? `<span class="err-confirm" title="Manca una risposta giusta, in un altro giorno">${w.ok.length} di ${CONFIRM_DAYS}</span>` : ''}
           <span class="err-q-text">${esc(w.text||'')}</span>
           <button class="card-del-btn" data-del-err="${esc(id)}" title="Elimina dalla banca errori" aria-label="Elimina">
             ${_si('trash', 13)}
@@ -507,20 +508,21 @@ function buildProfileData() {
     seenAt: S.seenAt,
     calibrationLog: S.calibrationLog,
     omitted: [...S.omitted],
+    dispositivo: _device.id,
+    basi: _device.basi,
+    registro: _log,
     extra: typeof collectExtraProfile === 'function' ? collectExtraProfile() : undefined,
     exportDate: new Date().toISOString()
   };
 }
 function exportProfile() {
   const p = buildProfileData();
-  downloadJSON(p, `sim_profilo_${new Date().toISOString().slice(0,10)}.json`);
-  toast('Profilo esportato!', 'success');
+  downloadJSON(p, `arena_progressi_${new Date().toISOString().slice(0,10)}.json`);
 }
 function downloadJSON(data,filename) {
   // NOTE: a.click() on file:// triggers a Chrome security warning.
   // We show a modal instead — user clicks the link manually (one real click is fine).
   const json = JSON.stringify(data,null,2);
-  const uri = 'data:application/json;charset=utf-8,' + encodeURIComponent(json);
 
   // Reuse or create the export modal
   let modal = document.getElementById('exportModal');
@@ -535,20 +537,40 @@ function downloadJSON(data,filename) {
           <button type="button" class="icon-btn" id="exportModalClose" aria-label="Chiudi">${_si('x', 12)}</button>
         </div>
         <p style="font-size:.85rem;color:var(--txt-2);margin-bottom:1rem;line-height:1.6">
-          Clicca il link qui sotto per scaricare il file.<br>
-          <span style="font-size:.75rem;color:var(--txt-3)">(Necessario un clic manuale su file://)</span>
+          Il file resta tuo: ARENA non lo invia a nessuno.
         </p>
-        <a id="exportLink" class="btn btn-primary btn-full" style="text-decoration:none"></a>
+        <button type="button" id="exportShare" class="btn btn-primary btn-full" style="margin-bottom:8px">Condividi o salva in File</button>
+        <a id="exportLink" class="btn btn-ghost btn-full" style="text-decoration:none"></a>
       </div>`;
     document.body.appendChild(modal);
     modal.addEventListener('click', e => { if(e.target===modal) modal.classList.add('hidden'); });
     document.getElementById('exportModalClose').addEventListener('click', () => modal.classList.add('hidden'));
   }
   const link = document.getElementById('exportLink');
-  link.href = uri;
+  if (link.href.startsWith('blob:')) URL.revokeObjectURL(link.href);
+  const blob = new Blob([json], { type: 'application/json' });
+  link.href = URL.createObjectURL(blob);
   link.download = filename;
-  link.textContent = '⬇ ' + filename;
+  link.textContent = `Scarica ${filename}`;
+  // Nell'app installata su iPad il download non è affidabile: lì si usa il foglio Condividi
+  const share = document.getElementById('exportShare');
+  const file = new File([blob], filename, { type: 'application/json' });
+  share.hidden = !navigator.canShare?.({ files: [file] });
+  link.classList.toggle('btn-primary', share.hidden); link.classList.toggle('btn-ghost', !share.hidden);
+  share.onclick = async () => {
+    try { await navigator.share({ files: [file] }); modal.classList.add('hidden'); }
+    catch (e) { if (e.name !== 'AbortError') toast('Condivisione non riuscita: usa «Scarica»', 'warning'); }
+  };
   modal.classList.remove('hidden');
+}
+function confirmImport(file) {
+  if (!file) return;
+  showConfirm({
+    heading: 'Sostituire i dati di questo dispositivo?',
+    body: 'I progressi attuali lasciano il posto a quelli del file.\nPer sommare PC e iPad usa «Unisci».\nPrima salvo una copia: puoi tornare indietro con «Ripristina».',
+    okLabel: 'Sostituisci', okIcon: 'ph-trash', danger: true,
+    onOk: async () => { await runBackup({ force: true }); importProfile(file); }
+  });
 }
 function importProfile(file) {
   if (!file) return;
@@ -584,7 +606,8 @@ function applyProfile(p) {
       if (isArr(p.omitted))  { S.omitted  = new Set(p.omitted.map(String));       lsSet(LS.omitted,  [...S.omitted]);     }
       if (isArr(p.db) && p.db.length) { S.db = p.db; lsSet(LS.db, S.db); syncDynamicSubjects(); }
       if (isObj(p.extra) && typeof applyExtraProfile === 'function') applyExtraProfile(p.extra);
-      updateHUD(); refreshDashboard(); updateUploadUI();
+      adoptRegistro(p); // dopo extra: la base usa anche i conteggi per argomento
+      updateHUD(); refreshDashboard(); updateUploadUI(); updateErrorCount(); updateFlagCount(); updateOmitCount();
 }
 
 function resetStats() {
@@ -595,7 +618,7 @@ function resetStats() {
     onOk: () => {
       S.stats=blankStats(); S.sessions=[]; S.wrong={}; S.streak={cur:0,best:0}; S.badges=new Set();
       S.flagged=new Set(); S.seen=new Set(); S.notes={}; S.spaced={}; S.speed={}; S.reviewLog=[]; S.errorCooc={}; S.dailyShown={date:'',texts:[]}; S.seenAt={}; S.calibrationLog=[];
-      dropSuspendedQuiz();
+      dropSuspendedQuiz(); _topicStats = {}; lsSet(TOPICS_KEY, {}); S.omitted = new Set(); updateOmitCount(); resetRegistro();
       saveState(); updateHUD(); updateFlagCount(); updateErrorCount(); renderStats(); refreshDashboard();
       toast('Statistiche azzerate','info');
     }
@@ -618,6 +641,7 @@ function resetAll() {
       if (keepBackups) await IDB.set('sim_backups', keepBackups);
       if (keepDir) await IDB.set('sim_backup_dir', keepDir);
       if (keepFonts) await IDB.set(USER_FONTS_KEY, keepFonts);
+      _topicStats = {}; S.omitted = new Set(); updateOmitCount(); resetRegistro();
       if (Object.keys(_chapters).length) initChapters();
       S.subjMeta={}; syncDynamicSubjects();
       updateUploadUI(); updateHUD(); updateFlagCount(); updateErrorCount(); refreshDashboard();

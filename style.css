@@ -2498,6 +2498,30 @@ html[data-font="dispense"] .dd-expl-block .dd-block-text,html[data-font="dispens
 .select-wrap:has(select[id$="ChapFilter"]) .cs-trigger{flex:1;min-width:0;overflow:hidden}
 .select-wrap:has(select[id$="ChapFilter"]) .cs-panel{width:min(420px,80vw)}
 .subj-check-name{-webkit-line-clamp:3}
+.err-confirm{flex-shrink:0;font-size:var(--fs-2xs);font-weight:700;color:var(--green);background:var(--green-dim);padding:3px 8px;border-radius:var(--r-full);white-space:nowrap}
+/* I giorni all'esame sono già nella card «Esame» di Home e Obiettivi */
+body:has(#panel-dashboard.active) #examCountdown,body:has(#panel-goals.active) #examCountdown{visibility:hidden} /* occupa posto: il calendario si apre da qui */
+.exam-date-pop{background:var(--bg-card)}
+/* Avvia Quiz: l'essenziale in vista, il resto in «Altre opzioni» */
+.setup-main{grid-column:span 7;display:flex;flex-direction:column;gap:16px}
+.setup-main > .card + .card{margin-top:0}
+.setup-more{grid-column:1/-1}
+.setup-more > summary{display:flex;align-items:baseline;gap:12px;padding:16px 20px;cursor:pointer;list-style:none;border:1px solid var(--border-1);border-radius:var(--r-xl);background:var(--bg-card);font-size:var(--fs-base);font-weight:600;color:var(--txt-0)}
+.setup-more > summary::-webkit-details-marker{display:none}
+.setup-more > summary small{font-size:var(--fs-sm);font-weight:450;color:var(--txt-2)}
+.setup-more > summary .chap-caret{margin-left:auto;align-self:center}
+.setup-more[open] > summary{margin-bottom:16px}
+.setup-more[open] > summary .chap-caret{transform:rotate(180deg)}
+.setup-more .setup-opts{grid-column:1/-1}
+.setup-subj.is-single .subj-checklist{grid-template-columns:1fr}
+.setup-subj.is-single .quick-subject-pills,.setup-subj.is-single .subj-divider,.setup-subj.is-single .sel-actions,.setup-subj.is-single .card-hint{display:none}
+@container setup (max-width: 900px){.setup-main,.setup-side{grid-column:1/-1}}
+/* Risultati */
+.res-stats{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.res-subj{grid-template-columns:minmax(0,3fr) minmax(80px,2fr) auto auto}
+.res-subj-name{white-space:normal;line-height:1.35}
+.res-areas-ok{display:flex;align-items:center;gap:8px;padding:14px 0 4px;font-size:var(--fs-sm);color:var(--txt-2)}
+.res-areas-ok svg{color:var(--green)}
 .st-danger{grid-column:span 12;padding-bottom:18px}
 .danger-actions{display:flex;flex-wrap:wrap;gap:10px;padding:0 20px}
 .dd-expl-block{grid-column:1/-1}
@@ -2507,6 +2531,7 @@ html[data-font="dispense"] .dd-expl-block .dd-block-text,html[data-font="dispens
    Ottimizzazioni per viewport tablet in CSS pixel; non dipendono
    dalla risoluzione fisica né bloccano l'orientamento.
    ───────────────────────────────────────────────────────────── */
+@media (pointer: coarse) {
 html {
   min-height: 100%;
   height: 100%;
@@ -2521,6 +2546,7 @@ body {
   padding-top: env(safe-area-inset-top, 0px);
   padding-left: env(safe-area-inset-left, 0px);
   padding-right: env(safe-area-inset-right, 0px);
+}
 }
 .content-host,
 .dash-scroll,

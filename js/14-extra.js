@@ -267,7 +267,7 @@ startExamSimulation = function () {
   if (!rule) return _startExamOrig();
   const pool = S.db.filter(q => q.materia === subj[0]);
   if (!pool.length) { toast('Nessuna domanda per questa materia', 'error'); return; }
-  const sample = weightedSample(pool, Math.min(rule.n, pool.length));
+  const sample = sampleAcrossChapters(pool, rule.n);
   if (sample.length < rule.n) toast(`⚠️ Solo ${sample.length} domande disponibili su ${rule.n}`, 'warning', 5000);
   launchQuiz(sample, true, true, rule.timer, true);
 };
