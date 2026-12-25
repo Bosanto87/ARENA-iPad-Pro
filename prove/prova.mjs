@@ -120,7 +120,7 @@ await prova('registro e statistiche coincidono', async () => {
   const ok = await pc.run(() => { const r = rebuildFromRegistro(), s = S.db[0].materia; return JSON.stringify([r.stats[s].total, r.stats[s].correct, r.stats[s].wrong]) === JSON.stringify([S.stats[s].total, S.stats[s].correct, S.stats[s].wrong]); });
   assert.ok(ok);
 });
-await prova('unione PC e iPad: somma esatta, ripetibile, uguale nei due versi', async () => {
+await prova('unione dei progressi: somma esatta, ripetibile, uguale nei due versi', async () => {
   await pad.run(() => startExamSimulation()); await answer(pad, 30, i => i % 3); await pad.run(() => { saveNoteForQuestion(S.quiz.questions[0]._id, 'nota da iPad'); endQuiz(); });
   const a = await totals(pc), b = await totals(pad);
   const fromPc = await pc.run(() => JSON.stringify(buildProfileData())), fromPad = await pad.run(() => JSON.stringify(buildProfileData()));
@@ -135,6 +135,20 @@ await prova('unione PC e iPad: somma esatta, ripetibile, uguale nei due versi', 
   await pad.run(p => mergeProgress(JSON.parse(p)), await pc.run(() => JSON.stringify(buildProfileData())));
   assert.deepEqual(await totals(pad), m);
   assert.ok(await pc.run(() => Object.values(S.notes).some(n => n.includes('nota da iPad'))));
+});
+await prova('unione di tre dispositivi: stesso totale in qualsiasi ordine', async () => {
+  const [a, b, c] = [await device(), await device(), await device()];
+  for (const [d, n] of [[a, 30], [b, 20], [c, 10]]) { await d.run(() => startExamSimulation()); await answer(d, n, i => i % 2); await d.run(() => endQuiz()); }
+  const file = d => d.run(() => JSON.stringify(buildProfileData()));
+  const add = (d, f) => d.run(p => mergeProgress(JSON.parse(p)), f);
+  const [fa, fb, fc] = [await file(a), await file(b), await file(c)];
+  await add(b, fc);
+  await add(a, await file(b)); await add(a, fc); // il telefono arriva due volte: dentro il file di b e da solo
+  await add(c, fb); await add(c, fa); await add(b, await file(c));
+  const t = await totals(a);
+  assert.equal(t.stats.total, 60); assert.equal(t.sessions, 3);
+  assert.deepEqual(await totals(b), t); assert.deepEqual(await totals(c), t);
+  for (const d of [a, b, c]) await d.ctx.close();
 });
 await prova('unione dopo una copia: lo storico in comune non raddoppia', async () => {
   const one = await device(), two = await device();

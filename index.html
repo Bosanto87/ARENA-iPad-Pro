@@ -29,8 +29,8 @@
   <meta name="theme-color" content="#f4f3ef" />
   <link rel="apple-touch-icon" sizes="180x180" href="icone/arena-180.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="icone/arena-192.png" />
-  <link rel="stylesheet" href="icone.css?v=10" />
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="icone.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head>
 <body>
   <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -733,7 +733,7 @@
             <svg class="ic ic-export" width="14" height="14" aria-hidden="true"></svg> Esporta
           </button>
           <button type="button" class="btn btn-primary btn-sm" id="btnMergeProfile" title="Somma i progressi di un altro dispositivo, senza contare due volte la stessa risposta">
-            <svg class="ic ic-arrows-clockwise" width="14" height="14" aria-hidden="true"></svg> Unisci PC e iPad
+            <svg class="ic ic-arrows-clockwise" width="14" height="14" aria-hidden="true"></svg> Unisci progressi
           </button>
           <input type="file" id="importInput" accept=".json,application/json" hidden />
           <input type="file" id="mergeInput" accept=".json,application/json" hidden />
@@ -788,7 +788,7 @@
           <div class="card-head">
             <h3 id="dataTitle">Copie di sicurezza</h3>
           </div>
-          <p class="card-hint">ARENA salva una copia al giorno. «Importa» sostituisce i dati: per sommare PC e iPad usa «Unisci».</p>
+          <p class="card-hint">ARENA salva una copia al giorno. «Importa» sostituisce i dati: per sommare i progressi di più dispositivi usa «Unisci progressi».</p>
           <div class="danger-actions">
             <button type="button" class="btn btn-sm" id="btnBackupNow" title="Salva subito una copia completa (dati e domande)">
             <svg class="ic ic-cloud-check" width="14" height="14" aria-hidden="true"></svg> Backup ora
@@ -1321,25 +1321,25 @@
 
   <!-- Logica divisa per area; ordine di caricamento obbligatorio (scope globale condiviso). -->
   <!-- ?v= cambia a ogni pubblicazione (stesso numero in sw.js): evita che il browser mescoli file vecchi e nuovi -->
-  <script src="js/01-base.js?v=10"></script>
-  <script src="js/02-interfaccia.js?v=10"></script>
-  <script src="js/03-dati.js?v=10"></script>
-  <script src="js/04-dashboard.js?v=10"></script>
-  <script src="js/05-avvio-quiz.js?v=10"></script>
-  <script src="js/06-domanda.js?v=10"></script>
-  <script src="js/07-motore-quiz.js?v=10"></script>
-  <script src="js/08-risultati.js?v=10"></script>
-  <script src="js/09-pannelli.js?v=10"></script>
-  <script src="js/10-flashcard-avvio.js?v=10"></script>
-  <script src="js/11-colonne-calendario.js?v=10"></script>
-  <script src="js/12-sincronizzazione.js?v=10"></script>
-  <script src="js/13-mazzi.js?v=10"></script>
-  <script src="js/14-extra.js?v=10"></script>
-  <script src="js/16-capitoli.js?v=10"></script>
-  <script src="js/17-sessione.js?v=10"></script>
-  <script src="js/18-font.js?v=10"></script>
-  <script src="js/19-registro.js?v=10"></script>
-  <script src="js/20-gesti.js?v=10"></script>
-  <script src="js/15-ipados.js?v=10"></script>
+  <script src="js/01-base.js?v=11"></script>
+  <script src="js/02-interfaccia.js?v=11"></script>
+  <script src="js/03-dati.js?v=11"></script>
+  <script src="js/04-dashboard.js?v=11"></script>
+  <script src="js/05-avvio-quiz.js?v=11"></script>
+  <script src="js/06-domanda.js?v=11"></script>
+  <script src="js/07-motore-quiz.js?v=11"></script>
+  <script src="js/08-risultati.js?v=11"></script>
+  <script src="js/09-pannelli.js?v=11"></script>
+  <script src="js/10-flashcard-avvio.js?v=11"></script>
+  <script src="js/11-colonne-calendario.js?v=11"></script>
+  <script src="js/12-sincronizzazione.js?v=11"></script>
+  <script src="js/13-mazzi.js?v=11"></script>
+  <script src="js/14-extra.js?v=11"></script>
+  <script src="js/16-capitoli.js?v=11"></script>
+  <script src="js/17-sessione.js?v=11"></script>
+  <script src="js/18-font.js?v=11"></script>
+  <script src="js/19-registro.js?v=11"></script>
+  <script src="js/20-gesti.js?v=11"></script>
+  <script src="js/15-ipados.js?v=11"></script>
 </body>
 </html>

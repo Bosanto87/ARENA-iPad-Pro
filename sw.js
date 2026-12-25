@@ -4,7 +4,7 @@
    installato può caricare il pool anche senza una successiva connessione. */
 'use strict';
 
-const V = '10'; // stesso numero di ?v= in index.html
+const V = '11'; // stesso numero di ?v= in index.html
 const CACHE = `arena-v${V}`;
 const SHELL = [
   './', './index.html', `./style.css?v=${V}`, `./icone.css?v=${V}`, './manifest.webmanifest',

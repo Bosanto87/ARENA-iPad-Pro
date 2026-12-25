@@ -563,7 +563,7 @@ function confirmImport(file) {
   if (!file) return;
   showConfirm({
     heading: 'Sostituire i dati di questo dispositivo?',
-    body: 'I progressi attuali lasciano il posto a quelli del file.\nPer sommare PC e iPad usa «Unisci».\nPrima salvo una copia: puoi tornare indietro con «Ripristina».',
+    body: 'I progressi attuali lasciano il posto a quelli del file.\nPer sommare i progressi di più dispositivi usa «Unisci progressi».\nPrima salvo una copia: puoi tornare indietro con «Ripristina».',
     okLabel: 'Sostituisci', okIcon: 'trash', danger: true,
     onOk: async () => { await runBackup({ force: true }); importProfile(file); }
   });
