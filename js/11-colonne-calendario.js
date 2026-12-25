@@ -335,6 +335,7 @@ async function init() {
   autoLoadQuestionFiles(); // JSON della cartella database_domande/ (solo via http)
   initGoals();
   initDecks(); // mazzi tematici (13-mazzi.js)
+  initGestures(); // gesti e vibrazione (20-gesti.js)
   initRegistro(); // registro delle risposte (19-registro.js)
   initExtra(); // backup, argomenti, regole d'esame (14-extra.js)
   initSessione(); // quiz in sospeso e sessione da 10 minuti (17-sessione.js)

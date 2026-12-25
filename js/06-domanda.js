@@ -102,7 +102,10 @@ const HOLD_MS = 550;
 function bindOptionGesture(btn, i) {
   const ring = btn.querySelector('.opt-press-ring');
   const edge = btn.querySelector('.opt-press-edge');
-  let pressTs = 0, pressed = false, raf = null, handledByPointer = false;
+  let pressTs = 0, pressed = false, raf = null, handledByPointer = false, origin = null;
+  addTapticLabel(btn);
+  // Con l'interruttore nativo il clic deve arrivare prima che la risposta disattivi il pulsante
+  const answer = confident => usesTaptic() ? setTimeout(selectOption, 60, i, confident) : selectOption(i, confident);
   const askConfidence = () => el('optAskConfidence')?.checked;
 
   const frame = () => {
@@ -113,7 +116,9 @@ function bindOptionGesture(btn, i) {
     edge.style.height = (16 + pct * 0.5) + '%';
     if (pct < 100) raf = requestAnimationFrame(frame);
   };
-  const start = () => {
+  const start = e => {
+    handledByPointer = false;
+    origin = { x: e.clientX, y: e.clientY };
     if (S.answered || !askConfidence()) return;
     pressed = true; pressTs = Date.now();
     edge.style.transition = 'none';
@@ -129,14 +134,16 @@ function bindOptionGesture(btn, i) {
     edge.style.height = '16%';
     edge.style.background = 'transparent';
   };
-  const finish = () => {
+  const finish = e => {
     if (S.answered) return;
-    if (!askConfidence()) { handledByPointer = true; selectOption(i, null); return; }
+    // Il dito si è spostato: è uno scorrimento, non una risposta
+    if (origin && Math.hypot(e.clientX - origin.x, e.clientY - origin.y) > 14) { handledByPointer = true; cancelPress(); return; }
+    if (!askConfidence()) { handledByPointer = true; answer(null); return; }
     if (!pressed) return;
     pressed = false; cancelAnimationFrame(raf);
     const confident = (Date.now() - pressTs) < HOLD_MS;
     handledByPointer = true;
-    selectOption(i, confident);
+    answer(confident);
   };
   btn.addEventListener('pointerdown', start);
   btn.addEventListener('pointerup', finish);

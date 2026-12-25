@@ -200,6 +200,23 @@ await prova('Ripasso: ogni gesto gira la carta una volta', async () => {
   assert.equal(await pad.run(() => S.stats.fcFlips), 2);
   await pad.page.click('#btnFcExit');
 });
+await prova('gesti: scorrimento, doppio tocco e nessuna risposta per sbaglio', async () => {
+  await pad.run(() => { startExamSimulation(); });
+  const swipe = (sel, dx) => pad.run(([q, d]) => {
+    const n = document.querySelector(q), r = n.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const fire = (type, X) => { const t = new Touch({ identifier: 1, target: n, clientX: X, clientY: y }); const end = type === 'touchend';
+      n.dispatchEvent(new PointerEvent(end ? 'pointerup' : 'pointerdown', { bubbles: true, pointerType: 'touch', clientX: X, clientY: y }));
+      n.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: end ? [] : [t], changedTouches: [t] })); };
+    fire('touchstart', x); fire('touchend', x + d);
+  }, [sel, dx]);
+  const idx = () => pad.run(() => S.quiz.idx);
+  await swipe('.option-btn', -150); assert.equal(await idx(), 1); assert.equal(await pad.run(() => S.quiz.answers[0].chosen), null, 'lo scorrimento ha risposto');
+  await swipe('#questionText', 150); assert.equal(await idx(), 0);
+  await swipe('#questionText', 0); await swipe('#questionText', 0); assert.equal(await pad.run(() => S.quiz.answers[0].flagged), true);
+  await pad.run(() => goToQ(29)); await swipe('#questionText', -150); assert.deepEqual(await pad.run(() => [S.quiz.idx, S.quiz.active]), [29, true]);
+  await pad.page.locator('.option-btn').first().tap(); await pad.page.waitForTimeout(200); assert.equal(await pad.run(() => S.answered), true);
+  await pad.run(() => { suspendQuiz(); dropSuspendedQuiz(); });
+});
 await prova('dieci temi: testi e tessere leggibili', async () => {
   const bad = await pc.run(() => {
     const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });

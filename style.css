@@ -685,6 +685,9 @@ body:has(#panel-quiz.active) .content-host{grid-row:1/4;overflow:hidden;padding:
 @keyframes qInB{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
 .question-meta{font-size:var(--fs-sm);font-weight:550;color:var(--txt-2);margin-bottom:10px}
 .question-text{font-family:var(--font-display);font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:650;line-height:1.32;letter-spacing:-.018em;color:var(--txt-0);text-wrap:pretty;overflow-wrap:anywhere;margin-bottom:26px}
+.quiz-body{touch-action:pan-y pinch-zoom} /* in orizzontale decide l'app; il doppio tocco segna la domanda, non ingrandisce */
+.taptic{position:absolute;inset:0;z-index:3;cursor:pointer}
+.taptic-switch{position:fixed;left:0;bottom:0;margin:0;opacity:0;pointer-events:none}
 html[data-font="palette"][data-palette="ink"] .question-text{font-weight:400;font-size:clamp(1.5rem,2.7vw,2.1rem)}
 .q-text-container{overflow:hidden;font-size:1.2rem;font-weight:550;line-height:1.5;transition:max-height .45s var(--ease)}
 .q-text-container.is-collapsed{max-height:190px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
@@ -1340,7 +1343,7 @@ html[data-theme="dark"] .cal-type:has(input:checked) span{background:color-mix(i
 @media (pointer:coarse){
   body{height:100vh;height:100dvh;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
   .content-host,.quiz-body{scrollbar-gutter:auto}
-  .btn,.chip,.link-btn,.seg-btn,.cs-option{min-height:44px}
+  .btn,.chip,.link-btn,.seg-btn,.fc-order-chip,.cs-option{min-height:44px}
   .icon-btn,.topbar-icon-btn,.timer-ctl,.timer-btn-sm,.cal-arrow,.card-del-btn,.flag-remove-btn,.error-toggle,.subj-section-toggle,.cal-submit{width:44px;height:44px}
   .exam-cd,.palette-opt{min-height:44px}
   .cal-type span{height:38px;line-height:38px}

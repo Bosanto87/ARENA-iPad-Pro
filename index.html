@@ -29,8 +29,8 @@
   <meta name="theme-color" content="#f4f3ef" />
   <link rel="apple-touch-icon" sizes="180x180" href="icone/arena-180.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="icone/arena-192.png" />
-  <link rel="stylesheet" href="icone.css?v=8" />
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="icone.css?v=9" />
+  <link rel="stylesheet" href="style.css?v=9" />
 </head>
 <body>
   <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -413,6 +413,16 @@
                 </span>
                 <span class="toggle-wrap">
                   <input type="checkbox" id="optTimer" checked class="toggle-input" />
+                  <span class="toggle-track"><span class="toggle-knob"></span></span>
+                </span>
+              </label>
+              <label id="optVibrationRow" hidden class="toggle-item">
+                <span class="toggle-item-label">
+                  <svg class="ic ic-vibrate" width="14" height="14" aria-hidden="true"></svg>
+                  <span><strong>Vibrazione</strong><small>Un colpetto a ogni risposta</small></span>
+                </span>
+                <span class="toggle-wrap">
+                  <input type="checkbox" id="optVibration" checked class="toggle-input" />
                   <span class="toggle-track"><span class="toggle-knob"></span></span>
                 </span>
               </label>
@@ -1330,24 +1340,25 @@
 
   <!-- Logica divisa per area; ordine di caricamento obbligatorio (scope globale condiviso). -->
   <!-- ?v= cambia a ogni pubblicazione (stesso numero in sw.js): evita che il browser mescoli file vecchi e nuovi -->
-  <script src="js/01-base.js?v=8"></script>
-  <script src="js/02-interfaccia.js?v=8"></script>
-  <script src="js/03-dati.js?v=8"></script>
-  <script src="js/04-dashboard.js?v=8"></script>
-  <script src="js/05-avvio-quiz.js?v=8"></script>
-  <script src="js/06-domanda.js?v=8"></script>
-  <script src="js/07-motore-quiz.js?v=8"></script>
-  <script src="js/08-risultati.js?v=8"></script>
-  <script src="js/09-pannelli.js?v=8"></script>
-  <script src="js/10-flashcard-avvio.js?v=8"></script>
-  <script src="js/11-colonne-calendario.js?v=8"></script>
-  <script src="js/12-sincronizzazione.js?v=8"></script>
-  <script src="js/13-mazzi.js?v=8"></script>
-  <script src="js/14-extra.js?v=8"></script>
-  <script src="js/16-capitoli.js?v=8"></script>
-  <script src="js/17-sessione.js?v=8"></script>
-  <script src="js/18-font.js?v=8"></script>
-  <script src="js/19-registro.js?v=8"></script>
-  <script src="js/15-ipados.js?v=8"></script>
+  <script src="js/01-base.js?v=9"></script>
+  <script src="js/02-interfaccia.js?v=9"></script>
+  <script src="js/03-dati.js?v=9"></script>
+  <script src="js/04-dashboard.js?v=9"></script>
+  <script src="js/05-avvio-quiz.js?v=9"></script>
+  <script src="js/06-domanda.js?v=9"></script>
+  <script src="js/07-motore-quiz.js?v=9"></script>
+  <script src="js/08-risultati.js?v=9"></script>
+  <script src="js/09-pannelli.js?v=9"></script>
+  <script src="js/10-flashcard-avvio.js?v=9"></script>
+  <script src="js/11-colonne-calendario.js?v=9"></script>
+  <script src="js/12-sincronizzazione.js?v=9"></script>
+  <script src="js/13-mazzi.js?v=9"></script>
+  <script src="js/14-extra.js?v=9"></script>
+  <script src="js/16-capitoli.js?v=9"></script>
+  <script src="js/17-sessione.js?v=9"></script>
+  <script src="js/18-font.js?v=9"></script>
+  <script src="js/19-registro.js?v=9"></script>
+  <script src="js/20-gesti.js?v=9"></script>
+  <script src="js/15-ipados.js?v=9"></script>
 </body>
 </html>
