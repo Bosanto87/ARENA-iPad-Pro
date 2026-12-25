@@ -229,14 +229,15 @@ function qSourceLabel(id) {
 }
 /* subject opzionale: se passato colora il badge col colore materia */
 function qSourceBadge(id, subject) {
-  const lbl = qSourceLabel(id);
+  const chap = chapterOf(id, subject); // il capitolo dice più del nome del file
+  const lbl = chap ? chap.label : qSourceLabel(id);
   if (!lbl) return '';
   const col    = (subject && SUBJ_COLOR[subject]) || null;
   const colAttr = col
     ? ` style="--qsb-col:${col};--qsb-rgb:${_hexRgb(col)}"`
     : '';
   const icon = '<svg class="lg lg-box" width="12" height="12" aria-hidden="true"></svg>';
-  return `<span class="q-source-badge"${colAttr}><span class="qsb-icon">${icon}</span>${esc(lbl)}</span>`;
+  return `<span class="q-source-badge"${colAttr}${chap ? ` title="${esc(chapterName(chap))}"` : ''}><span class="qsb-icon">${icon}</span>${esc(lbl)}</span>`;
 }
 
 
@@ -244,10 +245,10 @@ function qSourceBadge(id, subject) {
 function navigateTo(panel) {
   if (S.quiz.active && panel!=='quiz') {
     showConfirm({
-      heading: 'Uscire dal quiz?',
-      body: 'Il progresso della sessione corrente andrà perso.',
-      okLabel: 'Esci', okIcon: 'ph-sign-out', danger: true,
-      onOk: () => { S.quiz.active=false; timerStop(); _doNavigate(panel); }
+      heading: 'Sospendere il quiz?',
+      body: 'Lo ritrovi nella Home e riparti da questa domanda.',
+      okLabel: 'Sospendi', okIcon: 'ph-sign-out', danger: false,
+      onOk: () => { suspendQuiz(); _doNavigate(panel); }
     });
     return;
   }

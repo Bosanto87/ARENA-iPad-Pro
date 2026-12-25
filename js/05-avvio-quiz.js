@@ -58,7 +58,8 @@ function buildSetupSubjectChecklist() {
         <span class="subj-check-name" style="font-size:.8rem">${esc(s)}</span>
       </label>`;
     }).join('');
-    fc.addEventListener('change',checkFcReady);
+    fc.addEventListener('change',()=>{ renderChapterBox('fc'); checkFcReady(); });
+    renderChapterBox('fc');
     checkFcReady();
   }
 }
@@ -87,22 +88,27 @@ function getSelectedSubjects() {
 function getStatusFilter() {
   return document.querySelector('[name="qStatus"]:checked')?.value||'all';
 }
-function buildPool(subjects, status) {
-  let pool=S.db.filter(q=>subjects.includes(q.materia));
+/* scope ('setup' | 'fc') applica anche i capitoli scelti in quella schermata */
+function buildPool(subjects, status, scope) {
+  let pool=S.db.filter(q=>subjects.includes(q.materia)&&(!scope||passChapters(q,scope)));
   if (status==='never') {
     pool=pool.filter(q=>!S.seen.has(String(q.id_domanda)));
   } else if (status==='wrong') {
     pool=pool.filter(q=>S.wrong[String(q.id_domanda)]);
   } else if (status==='correct') {
-    pool=pool.filter(q=>{ const id=String(q.id_domanda); return S.seen.has(id)&&!S.wrong[id]; });
+    pool=pool.filter(q=>{ const id=String(q.id_domanda); return S.seen.has(id)&&!S.wrong[id]&&!S.omitted.has(id); });
   } else if (status==='flagged') {
     pool=pool.filter(q=>S.flagged.has(String(q.id_domanda)));
   } else if (status==='omitted') {
     pool=pool.filter(q=>S.omitted.has(String(q.id_domanda)));
+  } else if (status==='spaced') {
+    const due=new Set(getSpacedDueIds());
+    pool=pool.filter(q=>due.has(String(q.id_domanda)));
   }
   return pool;
 }
 function refreshSetupCounts() {
+  renderChapterBox('setup'); // dipende dalle materie spuntate e dal tipo di domande
   const sels   = getSelectedSubjects();
   const status = getStatusFilter();
 
@@ -118,14 +124,15 @@ function refreshSetupCounts() {
   S.db.forEach(q => {
     const id  = String(q.id_domanda);
     const mat = q.materia;
-    const inSel = sels.includes(mat);
+    const inChap = passChapters(q, 'setup');
+    const inSel = sels.includes(mat) && inChap;
 
     // Status flags
     const isNever   = !seenSet.has(id);
     const isWrong   = wrongSet.has(id);
-    const isCorrect = seenSet.has(id) && !isWrong;
-    const isFlagged = S.flagged.has(id);
     const isOmitted = S.omitted.has(id);
+    const isCorrect = seenSet.has(id) && !isWrong && !isOmitted;
+    const isFlagged = S.flagged.has(id);
 
     // Contatori status (su tutto il DB, per i badge radio)
     if (inSel) {
@@ -138,7 +145,7 @@ function refreshSetupCounts() {
     }
 
     // Contatore per materia con status corrente
-    if (SUBJECTS.includes(mat)) {
+    if (inChap && SUBJECTS.includes(mat)) {
       const passStatus = status === 'all'     ? true
                        : status === 'never'   ? isNever
                        : status === 'wrong'   ? isWrong
@@ -281,7 +288,7 @@ function startCustomQuiz() {
   if (!sels.length){ toast('Seleziona almeno una materia','warning'); return; }
   const status=getStatusFilter();
   const qty=parseInt(el('qtySlider').value);
-  const pool=buildPool(sels,status);
+  const pool=buildPool(sels,status,'setup');
   if (!pool.length){ toast('Nessuna domanda disponibile','warning'); return; }
   launchQuiz(weightedSample(pool,qty),
     el('optShuffle').checked, el('optShuffleOpts').checked,
@@ -325,7 +332,7 @@ function startAdaptiveQuiz() {
   activeSubs.forEach(s => {
     const st  = S.stats[s];
     const pct = (st && st.total >= 5) ? st.correct / st.total : 0.5;
-    const pool = S.db.filter(q => q.materia === s);
+    const pool = buildPool([s], 'all', 'setup');
     if (!pool.length) return;
     const w = (1 - pct) + 0.1; // +0.1 per non azzerare mai
     entries.push({ s, w, pool });
@@ -436,14 +443,19 @@ function startOptimalSession() {
   launchQuiz(capped, true, true, false, false);
 }
 
+const SPACED_SESSION_MAX = 30;
 function startSpacedReview() {
   const dueIds = getSpacedDueIds();
-  const pool = S.db.filter(q => dueIds.includes(String(q.id_domanda)));
-  if (!pool.length) {
-    toast('Nessuna domanda in scadenza oggi! 🎉', 'success', 3000);
+  const all = S.db.filter(q => dueIds.includes(String(q.id_domanda)));
+  if (!all.length) {
+    toast('Nessuna domanda da ripassare oggi', 'success', 3000);
     return;
   }
-  toast(`📊 Ripetizione spaziata — ${pool.length} domande in scadenza`, 'info', 3000);
+  // Al massimo una sessione normale per volta, a partire dalle più in ritardo
+  const pool = all
+    .sort((a, b) => S.spaced[String(a.id_domanda)].nextReview - S.spaced[String(b.id_domanda)].nextReview)
+    .slice(0, SPACED_SESSION_MAX);
+  toast(`Ripetizione spaziata: ${pool.length} domande${all.length > pool.length ? ` su ${all.length} da ripassare` : ''}`, 'info', 3000);
   launchQuiz(pool, true, true, false, false);
 }
 function launchQuiz(rawQ, doShQ, doShO, useTimer, official) {
@@ -461,12 +473,8 @@ function launchQuiz(rawQ, doShQ, doShO, useTimer, official) {
   S.quiz.questions=prepareQuestions(rawQ,doShQ,doShO);
   S.quiz.idx=0; S.quiz.startTs=Date.now();
   
-  // Registra immediatamente le domande estratte come VISTE
-  const nowTs = Date.now();
-  rawQ.forEach(q => { const id = String(q.id_domanda); S.seen.add(id); S.seenAt[id] = nowTs; });
-  lsSet(LS.seen, [...S.seen]);
-  lsSet(LS.seenAt, S.seenAt);
-
+  // Una domanda diventa «vista» solo quando si risponde o si omette (markSeen):
+  // segnarle tutte all'avvio faceva sparire da «Mai viste» quelle mai lette.
   S.quiz.answers=S.quiz.questions.map(q=>({id:q._id,chosen:null,correct:false,omitted:false,flagged:S.flagged.has(q._id),subject:q.materia||''}));
   S.answered=false; S.timer.enabled=useTimer;
   S.quiz.pauseMs = 0; // accumulatore ms in pausa (per speed tracking accurato)

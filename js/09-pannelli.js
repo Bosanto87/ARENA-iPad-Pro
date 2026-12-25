@@ -57,7 +57,9 @@ function filterErrors(page = 0) {
   const subj   = el('errSubjFilter')?.value||'all';
   const search = (el('errSearch')?.value||'').toLowerCase();
   let entries  = Object.entries(S.wrong);
+  const chap   = syncChapterSelect('errChapFilter', subj, () => filterErrors(0));
   if (subj !== 'all') entries = entries.filter(([,w]) => w.subject === subj);
+  if (chap !== 'all') entries = entries.filter(([id,w]) => inChapter(id, w.subject, chap));
   if (search) entries = entries.filter(([,w]) => (w.text||'').toLowerCase().includes(search));
   const host = el('errorsList');
   if (!entries.length) { host.innerHTML = emptyState('check-circle', 'Nessun errore trovato 🎉'); return; }
@@ -185,7 +187,7 @@ function renderOmitted() {
       });
     });
     el('btnStartOmittedQuiz').addEventListener('click', () => {
-      const pool = S.db.filter(q => S.omitted.has(String(q.id_domanda)));
+      const pool = filterOmitted.shown || [];
       if (!pool.length) { toast('Nessuna domanda omessa','warning'); return; }
       launchQuiz(pool, true, true, el('optTimer')?.checked ?? true, false);
       toast(`Quiz con ${pool.length} domande omesse`,'success',3000);
@@ -201,12 +203,15 @@ function filterOmitted() {
   const search = (el('omittedSearch')?.value || '').toLowerCase();
   const host   = el('omittedList');
 
+  const chap   = syncChapterSelect('omittedChapFilter', subj, filterOmitted);
   let items = S.db.filter(q => S.omitted.has(String(q.id_domanda)));
   if (subj !== 'all') items = items.filter(q => q.materia === subj);
+  if (chap !== 'all') items = items.filter(q => inChapter(q.id_domanda, q.materia, chap));
   if (search) items = items.filter(q =>
     (q.testo_domanda||q.domanda||'').toLowerCase().includes(search)
   );
 
+  filterOmitted.shown = items; // il quiz parte dalle domande in elenco
   const btn = el('btnStartOmittedQuiz');
   if (btn) btn.disabled = items.length === 0;
 
@@ -307,12 +312,15 @@ function filterFlagged() {
   const search = (el('flaggedSearch')?.value || '').toLowerCase();
   const host   = el('flaggedList');
 
+  const chap   = syncChapterSelect('flaggedChapFilter', subj, filterFlagged);
   let items = S.db.filter(q => S.flagged.has(String(q.id_domanda)));
   if (subj !== 'all') items = items.filter(q => q.materia === subj);
+  if (chap !== 'all') items = items.filter(q => inChapter(q.id_domanda, q.materia, chap));
   if (search) items = items.filter(q =>
     (q.testo_domanda||q.domanda||'').toLowerCase().includes(search)
   );
 
+  filterFlagged.shown = items; // il quiz parte dalle domande in elenco
   const btn = el('btnStartFlaggedQuiz');
   if (btn) btn.disabled = items.length === 0;
 
@@ -459,7 +467,7 @@ function renderMisconceptionCard() {
 }
 
 function startFlaggedQuiz() {
-  const pool = S.db.filter(q => S.flagged.has(String(q.id_domanda)));
+  const pool = filterFlagged.shown || [];
   if (!pool.length) { toast('Nessuna domanda contrassegnata', 'warning'); return; }
   navigateTo('setup');
   // Preseleziona filtro "Contrassegnate" nel setup
@@ -582,11 +590,12 @@ function applyProfile(p) {
 function resetStats() {
   showConfirm({
     heading: 'Azzerare le statistiche?',
-    body: 'Sessioni, errori, streak, badge e flag verranno eliminati.\nIl database domande verrà conservato.',
+    body: 'Sessioni, errori, serie, traguardi, note e domande segnate verranno eliminati.\nIl database domande verrà conservato.',
     okLabel: 'Azzera', okIcon: 'ph-arrows-counter-clockwise', danger: true,
     onOk: () => {
       S.stats=blankStats(); S.sessions=[]; S.wrong={}; S.streak={cur:0,best:0}; S.badges=new Set();
       S.flagged=new Set(); S.seen=new Set(); S.notes={}; S.spaced={}; S.speed={}; S.reviewLog=[]; S.errorCooc={}; S.dailyShown={date:'',texts:[]}; S.seenAt={}; S.calibrationLog=[];
+      dropSuspendedQuiz();
       saveState(); updateHUD(); updateFlagCount(); updateErrorCount(); renderStats(); refreshDashboard();
       toast('Statistiche azzerate','info');
     }
@@ -594,22 +603,26 @@ function resetStats() {
 }
 function resetAll() {
   showConfirm({
-    heading: '⚠️ Reset completo',
-    body: 'Verranno eliminati:\n• Database domande\n• Tutte le statistiche\n• Sessioni, errori, streak, badge\n• Domande contrassegnate\n\nLe copie di sicurezza restano: puoi tornare indietro da Statistiche → Ripristina.',
-    okLabel: 'Reset completo', okIcon: 'ph-trash', danger: true,
+    heading: 'Cancellare tutto?',
+    body: 'Verranno eliminati:\n• Database domande\n• Tutte le statistiche\n• Sessioni, errori, serie, traguardi, note\n• Domande contrassegnate\n\nLe copie di sicurezza restano: puoi tornare indietro da Statistiche → Ripristina.',
+    okLabel: 'Cancella tutto', okIcon: 'ph-trash', danger: true,
     onOk: async () => {
       S.db=[]; S.stats=blankStats(); S.sessions=[]; S.wrong={}; S.streak={cur:0,best:0};
       S.badges=new Set(); S.flagged=new Set(); S.seen=new Set(); S.notes={}; S.spaced={}; S.speed={}; S.reviewLog=[]; S.errorCooc={}; S.dailyShown={date:'',texts:[]}; S.seenAt={}; S.calibrationLog=[];
       // Le copie di sicurezza (14-extra.js) sopravvivono al reset: servono proprio
       // a tornare indietro se il reset è stato un errore.
       const keepBackups = await IDB.get('sim_backups'), keepDir = await IDB.get('sim_backup_dir');
+      const keepFonts = await IDB.get(USER_FONTS_KEY);
+      dropSuspendedQuiz();
       await IDB.clear(); // Elimina tutto da IndexedDB pulendo il magazzino interno
       if (keepBackups) await IDB.set('sim_backups', keepBackups);
       if (keepDir) await IDB.set('sim_backup_dir', keepDir);
+      if (keepFonts) await IDB.set(USER_FONTS_KEY, keepFonts);
+      if (Object.keys(_chapters).length) initChapters();
       S.subjMeta={}; syncDynamicSubjects();
       updateUploadUI(); updateHUD(); updateFlagCount(); updateErrorCount(); refreshDashboard();
       buildSetupSubjectChecklist(); refreshSetupCounts();
-      toast('Reset completo eseguito','info',4000);
+      toast('Dati cancellati','info',4000);
     }
   });
 }

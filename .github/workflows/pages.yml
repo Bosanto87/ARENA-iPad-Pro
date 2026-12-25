@@ -11,6 +11,8 @@ on:
       - "sw.js"
       - "index.html"
       - "style.css"
+      - "capitoli.json"
+      - "fonts/**"
   workflow_dispatch:
 
 permissions:
@@ -48,7 +50,10 @@ jobs:
           if [ -d "js" ]; then
             cp -R js/. "$ROOT/js/"
           fi
-          for f in sw.js index.html style.css; do
+          if [ -d "fonts" ]; then
+            cp -R fonts/. "$ROOT/fonts/"
+          fi
+          for f in sw.js index.html style.css capitoli.json; do
             if [ -f "$f" ]; then cp "$f" "$ROOT/$f"; fi
           done
           test -f "$ROOT/index.html"
@@ -56,6 +61,7 @@ jobs:
           test -f "$ROOT/database_domande/BIOLOGIA_APPLICATA_GENETICA.json"
           python3 - <<'PY'
           import json
+          import re
           from pathlib import Path
           folder = Path("/tmp/arena-source/ARENA_IPAD_PRO_13_M5_v15/database_domande")
           index = json.loads((folder / "indice.json").read_text(encoding="utf-8"))
@@ -70,9 +76,26 @@ jobs:
                   assert q["opzioni"].count(q["risposta_esatta"]) == 1, f"Chiave di risposta non valida: {where}."
                   seen.add(q["id_domanda"])
               print(f"{name}: {len(questions)} domande.")
+          page = (folder.parent / "index.html").read_text(encoding="utf-8")
+          worker = (folder.parent / "sw.js").read_text(encoding="utf-8")
+          versions = set(re.findall(r"\?v=(\d+)", page)) | set(re.findall(r"const V = '(\d+)'", worker))
+          assert len(versions) == 1, f"Versioni diverse tra index.html e sw.js: {sorted(versions)}."
           print(f"Database pronto: {len(seen)} domande.")
+          # Ogni domanda indicata in capitoli.json deve esistere e stare in un solo capitolo
+          chapters = json.loads((folder.parent / "capitoli.json").read_text(encoding="utf-8"))
+          known = {str(i) for i in seen}
+          for subject, items in chapters.items():
+              used = set()
+              for item in items:
+                  for part in item["domande"].split(","):
+                      first, _, last = part.strip().partition("-")
+                      for n in range(int(first), int(last or first) + 1):
+                          assert str(n) in known, f"{subject}: la domanda {n} dei capitoli non esiste."
+                          assert n not in used, f"{subject}: la domanda {n} sta in due capitoli."
+                          used.add(n)
+              print(f"{subject}: {len(items)} gruppi, {len(used)} domande.")
           PY
-          cp "$ROOT/index.html" "$ROOT/style.css" "$ROOT/manifest.webmanifest" "$ROOT/sw.js" _site/
+          cp "$ROOT/index.html" "$ROOT/style.css" "$ROOT/manifest.webmanifest" "$ROOT/sw.js" "$ROOT/capitoli.json" _site/
           cp -R "$ROOT/js" "$ROOT/fonts" "$ROOT/icone" "$ROOT/database_domande" _site/
           # Le note di lavorazione restano nel repository: l'app non le usa.
           rm -f _site/database_domande/LEGGIMI*

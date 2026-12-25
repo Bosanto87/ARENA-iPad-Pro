@@ -119,7 +119,7 @@ function updateUploadUI() {
     const matCount=Object.keys(byS).length;
     
     // Calcoliamo la percentuale di domande viste rispetto al database attuale
-    const seenCount = S.seen.size;
+    const seenCount = S.db.reduce((n, q) => n + (S.seen.has(String(q.id_domanda)) ? 1 : 0), 0);
     const completionPct = total > 0 ? Math.round((seenCount / total) * 100) : 0;
 
     // Aggiorna i valori nella colonna sinistra
@@ -162,6 +162,8 @@ function updateUploadUI() {
     }).join('');
 
     const right=el('dbMosaicRight');
+    // Con una sola materia il mosaico ripeterebbe il totale: la card si stringe
+    right?.closest('.dash-grid')?.classList.toggle('is-single', entries.length===1);
     if(right) right.innerHTML=
       `<div class="db-mosaic-row">${makeCells(row1)}</div>`+
       (row2.length?`<div class="db-mosaic-row">${makeCells(row2)}</div>`:'');
