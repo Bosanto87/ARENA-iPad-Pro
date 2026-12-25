@@ -30,7 +30,7 @@ cd prove && npm ci && npm test
 - **Android:** aprire il sito in Chrome, poi **menu → Aggiungi a schermata Home**.
 - **PC:** usare il sito, oppure `Avvia ARENA.bat` nella cartella del progetto (serve Python).
 
-Ogni dispositivo tiene i propri progressi. Per unirli: **Statistiche**, unione dei progressi.
+Ogni dispositivo tiene i propri progressi. Per unirli: **Statistiche → Unisci PC e iPad**.
 
 ## Gesti sul touch
 
