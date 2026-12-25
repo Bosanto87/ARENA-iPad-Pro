@@ -7,7 +7,8 @@
    http (python -m http.server, server locale, hosting) proviamo, in ordine:
    1) l'elenco HTML che i server statici generano per le cartelle;
    2) database_domande/indice.json → ["file1.json", "file2.json"] (per server senza elenco).
-   Aperta come file:// la fetch fallisce: si resta al caricamento manuale. */
+   È l'unico modo per aggiungere domande: niente file scelti a mano, che creerebbero doppioni.
+   Aperta come file:// la fetch fallisce: serve il sito o «Avvia ARENA.bat». */
 const AUTOLOAD_DIR = 'database_domande/';
 const AUTOLOAD_KEY = 'sim_autoload';
 
@@ -55,12 +56,11 @@ async function autoLoadQuestionFiles() {
       if (!r.ok) continue;
       const text = await r.text();
       const fp = _fingerprint(text);
-      // L'impronta uguale non basta: dopo «Svuota database» o l'importazione di un
+      // L'impronta uguale non basta: dopo «Cancella tutto» o l'importazione di un
       // profilo le domande del file possono mancare e vanno ricaricate.
       const prefix = name.replace(/\.json$/i, '') + '__';
       if (known[name] === fp && S.db.some(q => String(q.id_domanda).startsWith(prefix))) continue;
       const json = JSON.parse(text);
-      // Stessa normalizzazione di handleFiles (03-dati.js)
       const arr = Array.isArray(json) ? json : json.domande || json.questions || Object.values(json).find(v => Array.isArray(v)) || [];
       if (arr.length) results.push({ name, stem: name.replace(/\.json$/i, ''), data: arr });
       known[name] = fp;
@@ -68,6 +68,11 @@ async function autoLoadQuestionFiles() {
   }
   lsSet(AUTOLOAD_KEY, known);
   if (results.length) mergeDb(results);
+}
+
+async function reloadQuestions() {
+  await autoLoadQuestionFiles();
+  if (!S.db.length) toast('Le domande non arrivano: controlla la connessione', 'warning', 4000);
 }
 
 function registerServiceWorker() {

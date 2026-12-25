@@ -406,10 +406,10 @@ function showDeepDive(q) {
   const correctTxt = resolveCorrectFormatted(q);
   const verdict = el('ddVerdict');
   const [cls, icon, title] = ans.correct
-    ? ['is-ok', 'check-circle-fill', 'Risposta corretta']
+    ? ['is-ok', 'check-circle-fill', 'Risposta giusta']
     : ans.omitted
       ? ['is-skip', ans.timedOut ? 'clock' : 'minus-circle-fill', ans.timedOut ? 'Tempo scaduto' : 'Domanda omessa']
-      : ['is-ko', 'x-circle-fill', 'Risposta errata'];
+      : ['is-ko', 'x-circle-fill', 'Risposta sbagliata'];
   verdict.className = `dd-verdict ${cls}`;
   verdict.innerHTML = `<span class="dd-verdict-icon">${_si(icon, 24)}</span><span class="dd-verdict-txt"><strong>${title}</strong>${RECOVERY_TEXT[ans.recovery] ? `<span>${RECOVERY_TEXT[ans.recovery]}</span>` : ''}</span>${ans.correct ? '' : `<span class="sr-only">Risposta esatta: ${esc(correctTxt)}</span>`}`;
   // Contenuti: ogni riquadro compare solo se la domanda ha quel campo

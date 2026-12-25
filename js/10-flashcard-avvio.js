@@ -108,7 +108,7 @@ function _fcAdvance() {
     renderFlashcard();
   } else {
     // Fine mazzo — torna al setup
-    toast('Mazzo completato!', 'success', 2800);
+    toast('Mazzo completato', 'success', 2800);
     el('fcArena').classList.add('hidden');
     el('fcSetup').classList.remove('hidden');
   }
@@ -206,7 +206,7 @@ function initStaticDelegation() {
   // Results panel — read S.quiz.answers at click time, no closure needed
   _a('btnRetryWrong', 'click', () => {
     const ids = S.quiz.answers.filter(a => a.chosen && !a.correct && !a.omitted).map(a => a.id);
-    if (!ids.length) { toast('Nessun errore in questa sessione!', 'success'); return; }
+    if (!ids.length) { toast('Nessun errore in questa sessione', 'success'); return; }
     retryWrongFromSession(ids);
   });
   _a('btnGoSetup',      'click', () => navigateTo('setup'));

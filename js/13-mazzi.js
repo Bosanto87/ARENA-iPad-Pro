@@ -82,7 +82,7 @@ function createDeck() {
   _decks.push({ id: 'm' + Date.now().toString(36), nome, parole, materie, ids, creato: Date.now() });
   _saveDecks(); renderDecks();
   el('deckName').value = ''; el('deckWords').value = '';
-  toast(`Mazzo «${nome}» creato con ${ids.length} domande`, 'success');
+  toast(`Mazzo «${nome}» creato con ${_plural(ids.length, 'domanda', 'domande')}`, 'success');
 }
 
 function _deckAction(act, deck) {
@@ -101,7 +101,7 @@ function _deckAction(act, deck) {
   } else if (act === 'refresh') {
     deck.ids = deckMatchIds(deck.parole, deck.materie);
     _saveDecks(); renderDecks();
-    toast(`Mazzo aggiornato: ${deck.ids.length} domande`, 'info');
+    toast(`Mazzo aggiornato: ${_plural(deck.ids.length, 'domanda', 'domande')}`, 'info');
   } else if (act === 'export') {
     const safe = deck.nome.replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'mazzo';
     downloadJSON({ tipo: 'arena-mazzo', versione: 1, ...deck }, `mazzo_${safe}.json`);

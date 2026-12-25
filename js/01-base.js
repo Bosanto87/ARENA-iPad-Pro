@@ -108,18 +108,18 @@ const BADGES =[
   {id:'sessions50', icon:'bank', name:'Veterano', desc:'Completa 50 sessioni', group:'Costanza'},
   {id:'weekFire', icon:'fire', name:'Settimana di fuoco', desc:'7 giorni di quiz di fila', group:'Costanza'},
   {id:'sundayNerd', icon:'eyeglasses', name:'Secchione domenicale', desc:'3 sessioni in una domenica', group:'Costanza'},
-  {id:'q100', icon:'book-open', name:'Studioso', desc:'100 domande risposte', group:'Volume'},
-  {id:'q500', icon:'person-simple-run', name:'Maratoneta', desc:'500 domande risposte', group:'Volume'},
-  {id:'q1000', icon:'graduation-cap', name:'Laureando', desc:'1000 domande risposte', group:'Volume'},
-  {id:'q2500', icon:'microscope', name:'Ricercatore', desc:'2500 domande risposte', group:'Volume'},
-  {id:'q5000', icon:'scroll', name:'Accademico', desc:'5000 domande risposte', group:'Volume'},
-  {id:'q10000', icon:'rocket-launch', name:'Astronauta', desc:'10.000 domande risposte', group:'Volume'},
+  {id:'q100', icon:'book-open', name:'Studioso', desc:'100 domande svolte', group:'Volume'},
+  {id:'q500', icon:'person-simple-run', name:'Maratoneta', desc:'500 domande svolte', group:'Volume'},
+  {id:'q1000', icon:'graduation-cap', name:'Laureando', desc:'1000 domande svolte', group:'Volume'},
+  {id:'q2500', icon:'microscope', name:'Ricercatore', desc:'2500 domande svolte', group:'Volume'},
+  {id:'q5000', icon:'scroll', name:'Accademico', desc:'5000 domande svolte', group:'Volume'},
+  {id:'q10000', icon:'rocket-launch', name:'Astronauta', desc:'10.000 domande svolte', group:'Volume'},
   {id:'marathon100', icon:'medal', name:'Centesimo', desc:'Una sessione da 100 domande', group:'Volume'},
   {id:'seen500', icon:'eye', name:'Esploratore', desc:'500 domande diverse viste', group:'Volume'},
   {id:'seen2000', icon:'binoculars', name:'Enciclopedico', desc:'2000 domande diverse viste', group:'Volume'},
-  {id:'halfway', icon:'circle-half', name:'A metà dell’opera', desc:'Vista metà del database', group:'Volume'},
-  {id:'completionist', icon:'trophy', name:'Completista', desc:'Visto tutto il database', group:'Volume'},
-  {id:'dayMarathon', icon:'lightning', name:'Maratona giornaliera', desc:'100 domande in un giorno', group:'Volume'},
+  {id:'halfway', icon:'circle-half', name:'A metà dell’opera', desc:'Vista metà delle domande', group:'Volume'},
+  {id:'completionist', icon:'trophy', name:'Completista', desc:'Viste tutte le domande', group:'Volume'},
+  {id:'dayMarathon', icon:'lightning', name:'Maratona giornaliera', desc:'100 domande svolte in un giorno', group:'Volume'},
   {id:'streak5', icon:'number-circle-five', name:'5 di fila', desc:'5 risposte giuste di fila', group:'Serie'},
   {id:'streak10', icon:'fire-simple', name:'Fuoco sacro', desc:'10 risposte giuste di fila', group:'Serie'},
   {id:'streak20', icon:'mountains', name:'Vulcano', desc:'20 risposte giuste di fila', group:'Serie'},
@@ -132,7 +132,7 @@ const BADGES =[
   {id:'noOmit', icon:'target', name:'Deciso', desc:'Nessuna omessa in un quiz da 20', group:'Precisione'},
   {id:'noOmit3', icon:'crosshair', name:'Determinato', desc:'3 quiz da 20 senza omesse', group:'Precisione'},
   {id:'redemption', icon:'bandaids', name:'Redenzione', desc:'Tutte giuste in un quiz sugli errori', group:'Precisione'},
-  {id:'resilient', icon:'plant', name:'Resiliente', desc:'Da meno di 30\u202F% ad almeno 70\u202F% nel quiz dopo', group:'Precisione'},
+  {id:'resilient', icon:'plant', name:'Resiliente', desc:'Da meno di 30\u202F% ad almeno 70\u202F% nel quiz successivo', group:'Precisione'},
   {id:'cleaner', icon:'broom', name:'Spazzino', desc:'Svuota la lista dopo 20 errori recuperati', group:'Precisione'},
   {id:'sniper', icon:'crosshair-simple', name:'Cecchino', desc:'Nessun errore ma qualche omessa, su almeno 20', group:'Precisione'},
   {id:'amnesia', icon:'brain', name:'Amnesia', desc:'5 domande sbagliate cinque volte', group:'Precisione'},
@@ -272,7 +272,7 @@ async function loadState() {
   const pruned = pruneNonCurriculum();
   if (pruned) {
     saveState();
-    setTimeout(() => toast(`Rimosse ${pruned.count} domande fuori dal piano di studi (${pruned.names.slice(0, 3).join(', ')}${pruned.names.length > 3 ? '…' : ''})`, 'info', 6000), 900);
+    setTimeout(() => toast(`Domande fuori dal piano di studi rimosse: ${pruned.count} (${pruned.names.slice(0, 3).join(', ')}${pruned.names.length > 3 ? '…' : ''})`, 'info', 6000), 900);
   }
   syncDynamicSubjects();
 

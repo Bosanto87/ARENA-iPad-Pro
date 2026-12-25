@@ -69,15 +69,15 @@ async function runBackup({ force = false, interactive = false } = {}) {
   try { onDisk = await _writeBackupToDir(data, interactive); }
   catch (e) { console.warn('[backup] scrittura su cartella non riuscita:', e); }
   if (interactive) {
-    if (onDisk) toast('Backup salvato nella cartella scelta', 'success');
-    else if (await IDB.get(BACKUP_DIR_KEY)) toast('Backup interno salvato; cartella non accessibile', 'warning', 5000);
+    if (onDisk) toast('Copia salvata nella cartella scelta', 'success');
+    else if (await IDB.get(BACKUP_DIR_KEY)) toast('Copia salvata solo in ARENA: la cartella non è accessibile', 'warning', 5000);
     else downloadJSON(data, `arena_backup_${today}.json`);
   }
 }
 
 async function chooseBackupDir() {
   if (!('showDirectoryPicker' in window)) {
-    toast('Questo browser non può scrivere in una cartella: usa Chrome o Edge, oppure «Backup ora» per scaricare il file', 'warning', 7000);
+    toast('Questo browser non può scrivere in una cartella: usa Chrome o Edge, oppure «Salva una copia» per scaricare il file', 'warning', 7000);
     return;
   }
   try {
@@ -124,7 +124,7 @@ async function openRestoreDialog() {
         <li><span>${new Date(b.ts).toLocaleString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}
           <small>${(b.data.db || []).length} domande · ${(b.data.sessions || []).length} sessioni</small></span>
           <button type="button" class="btn btn-sm" data-restore-ts="${b.ts}">Ripristina</button></li>`).join('')}</ul>`
-        : '<p class="restore-hint">Nessuna copia ancora: la prima si crea all’apertura successiva.</p>'}
+        : '<p class="restore-hint">Ancora nessuna copia: la prima si crea alla prossima apertura.</p>'}
     </div>`;
   openDialog('restoreModal');
 }
@@ -194,7 +194,7 @@ function renderTopicStats() {
   // Le materie con capitoli.json si leggono per capitolo; le altre per argomento
   const chapters = chapterStatsHTML();
   el('topicTitle').textContent = chapters ? 'Capitoli da rivedere' : 'Argomenti da rivedere';
-  el('topicHint').textContent = chapters ? 'I più deboli in alto. «Ripassa» avvia le domande del capitolo.' : 'Dal campo «argomento» delle domande: i più deboli in alto.';
+  el('topicHint').textContent = chapters ? 'I più deboli in alto. «Ripassa» avvia le domande del capitolo.' : 'I più deboli in alto. «Ripassa» avvia le domande dell’argomento.';
   const list = [...topicRows().entries()]
     .map(([t, v]) => ({ t, ...v, pct: Math.round(v.ok / v.n * 100) }))
     .filter(r => r.pct < 100 && !hasChapters(r.subj))
@@ -235,7 +235,7 @@ function renderExamRules() {
   const keep = sel.value;
   sel.innerHTML = present.length
     ? present.map(s => `<option value="${esc(s)}">${esc(SUBJ_SHORT[s] || s)}</option>`).join('')
-    : '<option value="">Carica prima delle domande</option>';
+    : '<option value="">Nessuna domanda</option>';
   if (present.includes(keep)) sel.value = keep;
   const r = _examRules[sel.value];
   el('ruleCount').value = r ? r.n : EXAM_SIZE;
@@ -262,7 +262,7 @@ startExamSimulation = function () {
   const pool = S.db.filter(q => q.materia === subj[0]);
   if (!pool.length) { toast('Nessuna domanda per questa materia', 'error'); return; }
   const sample = sampleAcrossChapters(pool, rule.n);
-  if (sample.length < rule.n) toast(`Solo ${sample.length} domande disponibili su ${rule.n}`, 'warning', 5000);
+  if (sample.length < rule.n) toast(`Domande disponibili: ${sample.length} su ${rule.n}`, 'warning', 5000);
   launchQuiz(sample, true, true, rule.timer, true);
 };
 

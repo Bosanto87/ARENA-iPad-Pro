@@ -177,7 +177,7 @@ function renderOmitted() {
       if (!S.omitted.size) return;
       showConfirm({
         heading: 'Svuotare le domande omesse?',
-        body: `Verranno rimosse tutte le ${S.omitted.size} domande omesse.`,
+        body: `L’elenco si svuota: ${_plural(S.omitted.size, 'domanda omessa', 'domande omesse')}.`,
         okLabel: 'Svuota', okIcon: 'trash', danger: true,
         onOk: () => {
           S.omitted = new Set();
@@ -574,8 +574,8 @@ function importProfile(file) {
   fr.onload = e => {
     try {
       applyProfile(JSON.parse(e.target.result));
-      toast('Profilo importato!', 'success');
-    } catch { toast('Errore: file non valido', 'error'); }
+      toast('Progressi importati', 'success');
+    } catch { toast('File non valido: scegline uno esportato da ARENA', 'error'); }
   };
   fr.readAsText(file);
 }
@@ -602,13 +602,14 @@ function applyProfile(p) {
       if (isArr(p.omitted))  { S.omitted  = new Set(p.omitted.map(String));       lsSet(LS.omitted,  [...S.omitted]);     }
       if (isArr(p.db) && p.db.length) { S.db = p.db; lsSet(LS.db, S.db); syncDynamicSubjects(); }
       if (isObj(p.extra) && typeof applyExtraProfile === 'function') applyExtraProfile(p.extra);
-      adoptRegistro(p); // dopo extra: la base usa anche i conteggi per argomento refreshDashboard(); updateUploadUI(); updateErrorCount(); updateFlagCount(); updateOmitCount();
+      adoptRegistro(p); // dopo extra: la base usa anche i conteggi per argomento
+      refreshDashboard(); updateUploadUI(); updateErrorCount(); updateFlagCount(); updateOmitCount();
 }
 
 function resetStats() {
   showConfirm({
     heading: 'Azzerare le statistiche?',
-    body: 'Vanno via sessioni, errori, serie, traguardi, note e domande segnate.\nLe domande restano.',
+    body: 'Si cancellano sessioni, errori, serie, traguardi, note e domande segnate.\nLe domande restano.',
     okLabel: 'Azzera', okIcon: 'arrows-counter-clockwise', danger: true,
     onOk: () => {
       S.stats=blankStats(); S.sessions=[]; S.wrong={}; S.streak={cur:0,best:0}; S.badges=new Set();
@@ -622,7 +623,7 @@ function resetStats() {
 function resetAll() {
   showConfirm({
     heading: 'Cancellare tutto?',
-    body: 'Vanno via domande, statistiche, sessioni, errori, segni, note e traguardi di questo dispositivo.\nLe copie di sicurezza restano: puoi tornare indietro con «Ripristina».',
+    body: 'Si cancellano statistiche, sessioni, errori, segni, note e traguardi di questo dispositivo. Le domande si ricaricano da sole.\nLe copie di sicurezza restano: puoi tornare indietro con «Ripristina».',
     okLabel: 'Cancella tutto', okIcon: 'trash', danger: true,
     onOk: async () => {
       S.db=[]; S.stats=blankStats(); S.sessions=[]; S.wrong={}; S.streak={cur:0,best:0};
@@ -642,6 +643,7 @@ function resetAll() {
       updateUploadUI(); updateFlagCount(); updateErrorCount(); refreshDashboard();
       buildSetupSubjectChecklist(); refreshSetupCounts();
       toast('Dati cancellati','info',4000);
+      autoLoadQuestionFiles(); // le domande tornano subito dal server
     }
   });
 }

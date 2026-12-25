@@ -29,8 +29,8 @@
   <meta name="theme-color" content="#f4f3ef" />
   <link rel="apple-touch-icon" sizes="180x180" href="icone/arena-180.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="icone/arena-192.png" />
-  <link rel="stylesheet" href="icone.css?v=11" />
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="icone.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
   <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -153,7 +153,7 @@
         <svg class="theme-icon-moon ic ic-moon" width="18" height="18" aria-hidden="true"></svg>
       </button>
       <button type="button" class="topbar-icon-btn" id="btnGlobalSearch"
-              title="Cerca nel database (Ctrl+K)" aria-label="Ricerca globale">
+              title="Cerca tra le domande (Ctrl+K)" aria-label="Ricerca globale">
         <svg class="ic ic-magnifying-glass" width="16" height="16" aria-hidden="true"></svg>
       </button>
       <button type="button" class="topbar-icon-btn" id="btnShortcuts"
@@ -174,7 +174,7 @@
     <!-- ─────────────────────────────────────
          PANEL: DASHBOARD
     ───────────────────────────────────── -->
-    <section id="panel-dashboard" class="panel active" aria-label="Dashboard">
+    <section id="panel-dashboard" class="panel active" aria-label="Home">
       <!-- Quiz in sospeso (js/17-sessione.js) -->
       <section class="card resume-card" id="resumeCard" aria-label="Quiz in sospeso" hidden></section>
 
@@ -191,14 +191,11 @@
         <div class="hero-week" id="homeWeek"></div>
       </section>
 
-      <!-- Caricamento dei JSON: visibile solo a database vuoto -->
-      <div id="uploadEmpty" class="card upload-card hidden">
-        <div class="upload-drop-zone" id="uploadDropZone">
-          <span class="tile tile-lg tone-blue" aria-hidden="true"><svg class="ic ic-upload-simple" width="28" height="28" aria-hidden="true"></svg></span>
-          <h3>Carica il database</h3>
-          <p>Trascina qui i file <code>.json</code>, anche più di uno, oppure sceglili dal dispositivo.</p>
-          <button type="button" class="btn btn-primary" id="btnOpenFile">Scegli i file</button>
-        </div>
+      <!-- Le domande arrivano da database_domande/: visibile solo quando mancano -->
+      <div id="uploadEmpty" class="card load-empty hidden">
+        <h3>Le domande non ci sono ancora</h3>
+        <p id="loadEmptyText">Controlla la connessione e riprova.</p>
+        <button type="button" class="btn btn-primary" id="btnReloadQuestions"><svg class="ic ic-arrows-clockwise" width="16" height="16" aria-hidden="true"></svg> Riprova</button>
       </div>
 
       <div class="home-grid">
@@ -217,15 +214,13 @@
             <div id="sessionsList"></div>
           </section>
         </div>
-        <section class="card home-subjects" id="subjectsCard" aria-label="Materie e database">
+        <section class="card home-subjects" id="subjectsCard" aria-label="Materie e domande">
           <div class="card-row">
             <h3 class="card-title">Materie</h3>
-            <button type="button" class="btn btn-sm" id="btnAddMore"><svg class="ic ic-plus" width="14" height="14" aria-hidden="true"></svg> Aggiungi file</button>
           </div>
           <div id="subjectList"></div>
         </section>
       </div>
-      <input type="file" id="fileInput" accept=".json" multiple hidden aria-label="Seleziona file JSON" />
 
       <!-- Credits -->
       <footer class="app-credits">
@@ -257,13 +252,13 @@
           <div class="card-head">
             <h3>Materia</h3>
           </div>
-          <p class="card-hint">Allenati su una singola materia o combinazioni personalizzate.</p>
+          <p class="card-hint">Scegli una o più materie.</p>
           <div class="quick-subject-pills" id="quickSubjPills">
             <button type="button" class="qspill active" data-subj="all">
               <svg class="ic ic-infinity" width="15" height="15" aria-hidden="true"></svg> Tutte
             </button>
           </div>
-          <div class="subj-divider"><span>oppure seleziona manualmente</span></div>
+          <div class="subj-divider"><span>oppure scegli dall’elenco</span></div>
           <div class="subj-checklist" id="subjChecklist"></div>
           <div class="sel-actions">
             <button type="button" class="btn btn-xs" id="btnSelAll">
@@ -348,7 +343,7 @@
           </div>
           <div class="setup-cta-card card">
             <p class="avail-info" id="availInfo">
-              Seleziona materie per vedere la disponibilità
+              Scegli una materia per vedere quante domande ci sono
             </p>
             <!-- Obiettivo sessione -->
             <div class="goal-row">
@@ -389,7 +384,7 @@
               <label class="toggle-item">
                 <span class="toggle-item-label">
                   <svg class="ic ic-shuffle" width="14" height="14" aria-hidden="true"></svg>
-                  <span><strong>Mescola domande</strong><small>Ordine casuale ogni sessione</small></span>
+                  <span><strong>Mescola domande</strong><small>Ordine diverso a ogni sessione</small></span>
                 </span>
                 <span class="toggle-wrap">
                   <input type="checkbox" id="optShuffle" checked class="toggle-input" />
@@ -441,7 +436,7 @@
               <label class="toggle-item">
                 <span class="toggle-item-label">
                   <svg class="ic ic-clock" width="14" height="14" aria-hidden="true"></svg>
-                  <span><strong>Priorità alle più datate</strong><small>Tra le già viste, preferisci quelle che non rivedi da più tempo</small></span>
+                  <span><strong>Prima quelle meno recenti</strong><small>Tra le domande già viste, quelle che non rivedi da più tempo</small></span>
                 </span>
                 <span class="toggle-wrap">
                   <input type="checkbox" id="optPrioritizeStale" checked class="toggle-input" />
@@ -449,11 +444,11 @@
                 </span>
               </label>
 
-              <div class="toggle-section-label">Metacognizione</div>
+              <div class="toggle-section-label">Autovalutazione</div>
               <label class="toggle-item toggle-item-meta">
                 <span class="toggle-item-label">
                   <svg class="ic ic-clock" width="14" height="14" aria-hidden="true"></svg>
-                  <span><strong>Chiedi il livello di sicurezza</strong><small>Rispondi veloce se sei sicuro, tieni premuto un attimo se stai tirando a indovinare</small></span>
+                  <span><strong>Chiedi il livello di sicurezza</strong><small>Tocca la risposta se sei sicuro, tienila premuta se tiri a indovinare</small></span>
                 </span>
                 <span class="toggle-wrap">
                   <input type="checkbox" id="optAskConfidence" class="toggle-input" />
@@ -623,7 +618,7 @@
       </div>
 
       <!-- Barra comandi ancorata in basso -->
-      <nav class="quiz-nav" aria-label="Comandi quiz">
+      <nav class="quiz-nav" aria-label="Comandi del quiz">
         <div class="quiz-nav-tray">
         <button type="button" class="btn btn-back" id="btnPrevQ" disabled aria-label="Domanda precedente">
           <svg class="ic ic-caret-left" width="18" height="18" aria-hidden="true"></svg><span class="btn-label">Indietro</span>
@@ -653,7 +648,7 @@
     <!-- ─────────────────────────────────────
          PANEL: RESULTS
     ───────────────────────────────────── -->
-    <section id="panel-results" class="panel" aria-label="Risultati Quiz">
+    <section id="panel-results" class="panel" aria-label="Risultati del quiz">
       <div class="page-header">
         <div>
           <h2 class="page-title">Risultati</h2>
@@ -772,7 +767,7 @@
         <div class="card-head">
           <h3>Sicurezza e risultato</h3>
         </div>
-        <p class="card-hint">Quanto indovini quando dici di essere sicuro. Si attiva con «Chiedi il livello di sicurezza» nelle opzioni del quiz.</p>
+        <p class="card-hint">Quante risposte sono giuste quando dici di essere sicuro. Si attiva con «Chiedi il livello di sicurezza» nelle opzioni del quiz.</p>
         <div id="calibrationStats"></div>
       </div>
         <!-- Statistiche per argomento (js/14-extra.js) -->
@@ -780,7 +775,7 @@
           <div class="card-head">
             <h3 id="topicTitle">Argomenti da rivedere</h3>
           </div>
-          <p class="card-hint" id="topicHint">Dal campo «argomento» delle domande: i più deboli in alto.</p>
+          <p class="card-hint" id="topicHint">I più deboli in alto. «Ripassa» avvia le domande dell’argomento.</p>
           <div id="topicStats"></div>
         </section>
         <!-- Azioni che cancellano: lontane da esportazione e backup, per non toccarle per sbaglio -->
@@ -791,10 +786,10 @@
           <p class="card-hint">ARENA salva una copia al giorno. «Importa» sostituisce i dati: per sommare i progressi di più dispositivi usa «Unisci progressi».</p>
           <div class="danger-actions">
             <button type="button" class="btn btn-sm" id="btnBackupNow" title="Salva subito una copia completa (dati e domande)">
-            <svg class="ic ic-cloud-check" width="14" height="14" aria-hidden="true"></svg> Backup ora
+            <svg class="ic ic-cloud-check" width="14" height="14" aria-hidden="true"></svg> Salva una copia
           </button>
             <button type="button" class="btn btn-sm" id="btnBackupDir" title="Scegli una cartella dove ARENA salverà ogni giorno una copia (Chrome/Edge)">
-            <svg class="ic ic-folder-open" width="14" height="14" aria-hidden="true"></svg> Cartella backup
+            <svg class="ic ic-folder-open" width="14" height="14" aria-hidden="true"></svg> Cartella delle copie
           </button>
             <button type="button" class="btn btn-sm" id="btnRestore">
             <svg class="ic ic-clock-counter-clockwise" width="14" height="14" aria-hidden="true"></svg> Ripristina
@@ -808,13 +803,10 @@
           <div class="card-head">
             <h3 id="dangerTitle">Cancellazione dei dati</h3>
           </div>
-          <p class="card-hint">Prima fai una copia con «Backup ora»: potrai tornare indietro con «Ripristina».</p>
+          <p class="card-hint">Prima fai una copia con «Salva una copia»: potrai tornare indietro con «Ripristina».</p>
           <div class="danger-actions">
             <button type="button" class="btn btn-sm btn-danger" id="btnResetStats">
               <svg class="ic ic-arrow-counter-clockwise" width="14" height="14" aria-hidden="true"></svg> Azzera statistiche
-            </button>
-            <button type="button" class="btn btn-sm btn-danger" id="btnClearDb">
-              <svg class="ic ic-archive" width="15" height="15" aria-hidden="true"></svg> Togli le domande
             </button>
             <button type="button" class="btn btn-sm btn-danger" id="btnResetAll">
               <svg class="ic ic-trash" width="15" height="15" aria-hidden="true"></svg> Cancella tutto
@@ -832,7 +824,7 @@
       <div class="page-header">
         <div>
           <h2 class="page-title">Obiettivi</h2>
-          <p class="page-sub">Cosa fare oggi, come sta andando la settimana e quali traguardi sono a portata di mano</p>
+          <p class="page-sub">Le domande di oggi, i giorni di studio della settimana e i traguardi più vicini</p>
         </div>
       </div>
       <div class="goals-top" id="goalsTop"></div>
@@ -1120,7 +1112,7 @@
               <div class="fc-order-chips">
                 <button type="button" class="fc-order-chip active" data-order="random">Casuale</button>
                 <button type="button" class="fc-order-chip" data-order="subject">Materia</button>
-                <button type="button" class="fc-order-chip" data-order="wrong">Più sbagliati</button>
+                <button type="button" class="fc-order-chip" data-order="wrong">Più sbagliate</button>
               </div>
             </div>
 
@@ -1321,25 +1313,25 @@
 
   <!-- Logica divisa per area; ordine di caricamento obbligatorio (scope globale condiviso). -->
   <!-- ?v= cambia a ogni pubblicazione (stesso numero in sw.js): evita che il browser mescoli file vecchi e nuovi -->
-  <script src="js/01-base.js?v=11"></script>
-  <script src="js/02-interfaccia.js?v=11"></script>
-  <script src="js/03-dati.js?v=11"></script>
-  <script src="js/04-dashboard.js?v=11"></script>
-  <script src="js/05-avvio-quiz.js?v=11"></script>
-  <script src="js/06-domanda.js?v=11"></script>
-  <script src="js/07-motore-quiz.js?v=11"></script>
-  <script src="js/08-risultati.js?v=11"></script>
-  <script src="js/09-pannelli.js?v=11"></script>
-  <script src="js/10-flashcard-avvio.js?v=11"></script>
-  <script src="js/11-colonne-calendario.js?v=11"></script>
-  <script src="js/12-sincronizzazione.js?v=11"></script>
-  <script src="js/13-mazzi.js?v=11"></script>
-  <script src="js/14-extra.js?v=11"></script>
-  <script src="js/16-capitoli.js?v=11"></script>
-  <script src="js/17-sessione.js?v=11"></script>
-  <script src="js/18-font.js?v=11"></script>
-  <script src="js/19-registro.js?v=11"></script>
-  <script src="js/20-gesti.js?v=11"></script>
-  <script src="js/15-ipados.js?v=11"></script>
+  <script src="js/01-base.js?v=12"></script>
+  <script src="js/02-interfaccia.js?v=12"></script>
+  <script src="js/03-dati.js?v=12"></script>
+  <script src="js/04-dashboard.js?v=12"></script>
+  <script src="js/05-avvio-quiz.js?v=12"></script>
+  <script src="js/06-domanda.js?v=12"></script>
+  <script src="js/07-motore-quiz.js?v=12"></script>
+  <script src="js/08-risultati.js?v=12"></script>
+  <script src="js/09-pannelli.js?v=12"></script>
+  <script src="js/10-flashcard-avvio.js?v=12"></script>
+  <script src="js/11-colonne-calendario.js?v=12"></script>
+  <script src="js/12-sincronizzazione.js?v=12"></script>
+  <script src="js/13-mazzi.js?v=12"></script>
+  <script src="js/14-extra.js?v=12"></script>
+  <script src="js/16-capitoli.js?v=12"></script>
+  <script src="js/17-sessione.js?v=12"></script>
+  <script src="js/18-font.js?v=12"></script>
+  <script src="js/19-registro.js?v=12"></script>
+  <script src="js/20-gesti.js?v=12"></script>
+  <script src="js/15-ipados.js?v=12"></script>
 </body>
 </html>

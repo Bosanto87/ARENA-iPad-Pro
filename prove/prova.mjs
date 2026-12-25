@@ -255,6 +255,17 @@ await prova('toccare fuori dalla mappa la chiude senza rispondere', async () => 
   await last.tap(); await pad.page.waitForTimeout(200); assert.equal(await pad.run(() => S.answered), true);
   await pad.run(() => { suspendQuiz(); dropSuspendedQuiz(); });
 });
+await prova('domande: arrivano solo dal server e tornano dopo «Cancella tutto»', async () => {
+  const d = await device();
+  assert.equal(await d.run(() => document.querySelectorAll('#fileInput, #btnAddMore, #btnClearDb').length), 0);
+  await d.run(() => { resetAll(); el('btnConfirmOk').click(); });
+  await d.page.waitForFunction(() => S.db.length === 600, null, { timeout: 8000 });
+  assert.equal(await d.run(() => S.stats['BIOLOGIA APPLICATA E GENETICA']?.total || 0), 0);
+  await d.run(() => { S.db = []; updateUploadUI(); refreshDashboard(); });
+  await d.page.locator('#btnReloadQuestions').click();
+  await d.page.waitForFunction(() => S.db.length === 600, null, { timeout: 8000 });
+  await d.ctx.close();
+});
 await prova('dieci temi: testi e tessere leggibili', async () => {
   const bad = await pc.run(() => {
     const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });

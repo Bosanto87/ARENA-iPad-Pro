@@ -253,7 +253,7 @@ async function initCalendar() {
     if (!v) { toast('Scegli una data', 'warning'); return; }
     _examDate = v; lsSet(EXAM_DATE_KEY, v);
     _openExamDatePop(false); refreshDashboard(); renderExamCountdown();
-    toast(`Esame fissato: mancano ${examDaysLeft()} giorni`, 'success');
+    toast(`Data dell’esame salvata: ${examDateText()}`, 'success');
   });
   el('examDatePop')?.addEventListener('click', e => {
     const day = e.target.closest('[data-dp-date]'), move = e.target.closest('[data-dp-move]'), add = e.target.closest('[data-dp-add]');
@@ -318,7 +318,7 @@ async function init() {
 
   try {
     await IDB.init(); // Apre connessione a IndexedDB (ed esegue migrazione se avevi vecchi dati)
-    await loadState(); // Carica il database asincronamente senza bloccare la UI
+    await loadState(); // Carica le domande asincronamente senza bloccare la UI
   } catch (e) {
     console.error('[init] loadState failed:', e);
     showInitError();
@@ -380,7 +380,7 @@ async function init() {
   el('btnStartQuiz').addEventListener('click',startCustomQuiz);
 
   // File
-  setupFileLoading();
+  el('btnReloadQuestions').addEventListener('click', reloadQuestions);
 
   // Quiz controls
   el('btnPrevQ').addEventListener('click',prevQuestion);
@@ -561,5 +561,5 @@ function examRecallLine() {
   const when = r.left === 0 ? 'Oggi' : r.left === 1 ? 'Domani' : `Tra ${r.left} giorni`;
   const weak = r.subjects.length > 1 ? ` Più a rischio: ${SUBJ_SHORT[r.subjects[0].name] || r.subjects[0].name}.` : '';
   return { icon: 'brain', tone: r.pct >= 70 ? 'green' : r.pct >= 45 ? 'orange' : 'red',
-    text: `${when}, senza altri ripassi, ricorderesti circa il ${r.pct}\u202F% delle ${r.n} domande fatte.${weak}` };
+    text: `${when}, senza altri ripassi, ricorderesti circa il ${r.pct}\u202F% delle ${r.n} domande ripassate.${weak}` };
 }

@@ -82,7 +82,7 @@ async function loadUserFonts(files) {
   await IDB.set(USER_FONTS_KEY, list);
   await _applyUserFonts(list);
   setTextFont('dispense');
-  toast(`${added} font caricati${skipped ? `, ${skipped} saltati` : ''}`, 'success', 3600);
+  toast(`Font caricati: ${added}${skipped ? `, saltati: ${skipped}` : ''}`, 'success', 3600);
 }
 async function initFonts() {
   let pref = 'dispense';

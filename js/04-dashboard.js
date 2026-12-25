@@ -31,12 +31,12 @@ function renderHomeHero() {
   const { left, unseen, perDay } = examPace();
   const total = S.db.length, seen = total - unseen;
   const today = new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
-  const title = !total ? 'Carica le tue domande'
+  const title = !total ? 'Benvenuto in ARENA'
     : left === null ? (seen ? _plural(seen, 'domanda vista', 'domande viste') : _plural(total, 'domanda pronta', 'domande pronte'))
     : left > 1 ? `${left} giorni all’esame` : left === 1 ? 'Domani c’è l’esame' : left === 0 ? 'Oggi c’è l’esame' : 'Esame passato';
-  const sub = !total ? 'Aggiungi il file JSON di una materia per iniziare.'
+  const sub = !total ? 'Le domande si caricano da sole.'
     : left === null ? `${seen ? `Su ${fmtN(total)} in tutto. ` : ''}Con la data dell’esame calcolo quante farne al giorno.`
-    : left < 0 ? 'Scegli la data del prossimo appello per avere il nuovo ritmo.'
+    : left < 0 ? 'Scegli la data del prossimo appello per sapere quante domande fare al giorno.'
     : !unseen ? 'Hai già visto tutte le domande: adesso contano i ripassi.'
     : left === 0 ? 'Ripassa gli errori e le domande segnate.'
     : `Hai visto ${seen.toLocaleString('it-IT')} domande su ${total.toLocaleString('it-IT')}. ${perDay === 1 ? 'Con una nuova' : `Con ${perDay} nuove`} al giorno le vedi tutte in tempo.`;
@@ -53,7 +53,7 @@ function renderHomeHero() {
   const done = days[dow].n;
   week.hidden = !total;
   week.innerHTML = `
-    <p class="week-now"><span class="week-n">${done}</span><span class="week-lbl">${done >= target ? 'domande oggi, obiettivo raggiunto' : `domande oggi su ${target}`}</span></p>
+    <p class="week-now"><span class="week-n">${done}</span><span class="week-lbl">${done >= target ? 'domande svolte oggi, obiettivo raggiunto' : `domande svolte oggi su ${target}`}</span></p>
     <ol class="week-days">${days.map((d, i) => `
       <li class="week-day${i === dow ? ' is-today' : ''}${d.n >= target ? ' is-full' : ''}" title="${new Date(d.ts).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric' })}: ${_plural(d.n, 'domanda', 'domande')}">
         <span class="week-bar"><span style="height:${d.n ? Math.max(12, Math.min(100, d.n / target * 100)) : 0}%"></span></span>
@@ -314,7 +314,7 @@ function renderSessions() {
   more.hidden=S.sessions.length<=SESSIONS_SHOWN;
   more.textContent=_sessAll?'Mostra meno':'Mostra tutte';
   more.setAttribute('aria-expanded',String(_sessAll));
-  if (!S.sessions.length){ host.innerHTML=emptyState('calendar-blank', 'Nessuna sessione ancora'); return; }
+  if (!S.sessions.length){ host.innerHTML=emptyState('calendar-blank', 'Ancora nessuna sessione'); return; }
   host.innerHTML=[...S.sessions].reverse().slice(0,_sessAll?50:SESSIONS_SHOWN).map(sess=>{
     const pct=sess.total>0?Math.round(sess.correct/sess.total*100):0;
     const cls=pct>=70?'s-good':pct>=50?'s-ok':'s-bad';
@@ -457,18 +457,18 @@ function renderGoals() {
   const { left, unseen, perDay } = examPace();
   const total = S.db.length, seenPct = total ? Math.round((total - unseen) / total * 100) : 0;
   const examBody = left === null
-    ? `<p class="g-text">Imposta la data dell’esame per calcolare il ritmo giusto di domande al giorno.</p>
+    ? `<p class="g-text">Imposta la data dell’esame per sapere quante domande fare al giorno.</p>
        <button type="button" class="btn btn-primary g-cta" data-goal-action="exam-date">${_si('calendar-blank', 16)} Imposta data dell’esame</button>`
     : `<div class="g-big"><span class="g-big-num">${left > 0 ? left : left === 0 ? 'Oggi' : '—'}</span><span class="g-big-lbl">${left > 0 ? (left === 1 ? 'giorno all’esame' : 'giorni all’esame') : left === 0 ? 'esame oggi' : 'esame passato'}</span></div>
        <div class="g-bar"><span style="width:${seenPct}%"></span></div>
-       <p class="g-text">${seenPct}\u202F% del database già visto${perDay ? ` · servono <strong>${perDay}</strong> domande nuove al giorno` : ''}.</p>`;
+       <p class="g-text">${seenPct}\u202F% delle domande già viste${perDay ? ` · servono <strong>${perDay}</strong> domande nuove al giorno` : ''}.</p>`;
 
   top.innerHTML = `
     <article class="card g-card">
       <header class="g-head"><span class="g-head-icon">${_si('target', 15)}</span><h3>Oggi</h3><span class="g-tag">${todayLeft ? `ne mancano ${todayLeft}` : 'completato'}</span></header>
       <div class="g-ring-row">
         <div class="g-ring-wrap">${_ringSVG(doneToday / target)}<span class="g-ring-num">${Math.min(100, Math.round(doneToday / target * 100))}\u202F%</span></div>
-        <div><span class="g-big-num g-sm">${doneToday}<small>/${target}</small></span><span class="g-big-lbl">domande oggi</span>
+        <div><span class="g-big-num g-sm">${doneToday}<small>/${target}</small></span><span class="g-big-lbl">domande svolte oggi</span>
         <p class="g-text">${perDay ? 'Obiettivo calcolato sulla data d’esame.' : 'Obiettivo standard: 30 domande al giorno.'}</p></div>
       </div>
       ${todayLeft ? `<button type="button" class="btn btn-tint g-cta" data-goal-action="quiz">${_si('play-circle', 16)}<span>Fai un quiz</span>${_si('caret-right', 14)}</button>` : ''}
@@ -476,7 +476,7 @@ function renderGoals() {
     <article class="card g-card">
       <header class="g-head"><span class="g-head-icon">${_si('calendar-check', 15)}</span><h3>Questa settimana</h3><span class="g-tag">${activeDays}/${WEEK_DAYS_TARGET} giorni</span></header>
       <div class="g-week" role="list">${week.map((d, i) => `
-        <span class="g-day${d.n ? ' is-on' : ''}${d.isToday ? ' is-today' : ''}${d.future ? ' is-future' : ''}" role="listitem" title="${new Date(d.from).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric' })}: ${d.n} domande">
+        <span class="g-day${d.n ? ' is-on' : ''}${d.isToday ? ' is-today' : ''}${d.future ? ' is-future' : ''}" role="listitem" title="${new Date(d.from).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric' })}: ${_plural(d.n, 'domanda', 'domande')}">
           <span class="g-day-dot">${d.n ? _si('check', 12) : ''}</span><span class="g-day-lbl">${DOW[i]}</span></span>`).join('')}
       </div>
       <div class="g-bar"><span style="width:${Math.min(100, weekDone / weekTarget * 100).toFixed(1)}%"></span></div>
@@ -494,9 +494,9 @@ function renderGoals() {
   el('goalsPath').innerHTML = `
     <div class="card-head"><h3>Il tuo percorso</h3></div>
     <div class="g-metrics">
-      ${metric(totQ.toLocaleString('it-IT'), 'domande risposte')}
+      ${metric(totQ.toLocaleString('it-IT'), 'domande svolte')}
       ${metric(totQ ? Math.round(totC / totQ * 100) + '\u202F%' : '—', 'precisione complessiva')}
-      ${metric(total ? seenPct + '\u202F%' : '—', 'database visto')}
+      ${metric(total ? seenPct + '\u202F%' : '—', 'domande già viste')}
       ${metric(consecutiveStudyDays(), 'giorni di studio di fila')}
       ${metric(S.streak.best, 'record di risposte giuste di fila')}
     </div>`;

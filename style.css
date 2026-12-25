@@ -532,12 +532,9 @@ html[data-theme="dark"] .week-day.is-full .week-bar span{background:var(--accent
 .resume-bar{height:6px;border-radius:99px;margin-top:6px;background:var(--surface-2);overflow:hidden}
 .resume-bar span{display:block;height:100%;border-radius:inherit;background:var(--accent)}
 .is-empty :is(.home-grid,.hero-cta){display:none}
-.upload-card{padding:8px}
-.upload-drop-zone{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:56px 24px;border-radius:var(--r-lg);border:2px dashed var(--border-2);cursor:pointer;transition:border-color var(--t),background-color var(--t)}
-.upload-drop-zone:hover,.upload-drop-zone.drag-over{border-color:var(--accent);background:var(--accent-dim)}
-.upload-drop-zone h3{font-size:var(--fs-lg)}
-.upload-drop-zone p{color:var(--txt-2);max-width:44ch}
-.upload-drop-zone code{font-size:.9em;padding:1px 6px;border-radius:6px;background:var(--fill)}
+.load-empty{display:flex;flex-direction:column;align-items:center;gap:12px;padding:48px 24px;text-align:center}
+.load-empty.hidden{display:none}
+.load-empty p{color:var(--txt-2);max-width:44ch}
 
 /* ── 10. QUIZ: IMPOSTAZIONE ────────────────────────────────── */
 #panel-setup{container-type:inline-size;container-name:setup}

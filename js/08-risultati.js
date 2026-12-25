@@ -58,7 +58,7 @@ function renderResults(sess) {
   if (retry) {
     goal.hidden = false;
     goal.className = 'res-goal is-info';
-    goal.innerHTML = `${_si('arrow-counter-clockwise', 14)}<span>Hai rifatto gli errori: <strong>${sess.correct} su ${sess.total}</strong> ora sono corrette.</span>`;
+    goal.innerHTML = `${_si('arrow-counter-clockwise', 14)}<span>Hai rifatto gli errori: <strong>${sess.correct} su ${sess.total}</strong> ora sono giuste.</span>`;
   } else if (S.sessionGoal !== null) {
     const reached = pct >= S.sessionGoal;
     goal.hidden = false;
@@ -299,7 +299,7 @@ function renderStats() {
     ? [`${memModel.stability.toFixed(1).replace('.', ',')} gg`, 'durata del ricordo']
     : [`${memLoggedCount}/${MIN_REVIEWS_FOR_MODEL}`, 'ripassi per stimare la memoria'];
   el('globalMetricsGrid').innerHTML=[
-    [totalQ.toLocaleString('it-IT'), 'domande fatte'],
+    [totalQ.toLocaleString('it-IT'), 'domande svolte'],
     [`${avgPct}\u202F%`, 'risposte giuste'],
     [S.sessions.length, S.sessions.length === 1 ? 'sessione' : 'sessioni'],
     [S.streak.cur, `giuste di fila, record ${S.streak.best}`],
@@ -390,8 +390,8 @@ function renderSubjectBreakdown() {
         <span class="sbr-stat">${spdTxt}<span class="sbr-stat-lbl">tempo</span></span>
         <span class="sbr-stat">${pct}\u202F%<span class="sbr-stat-lbl">esito</span></span>
         <span class="sbr-stat" style="color:var(--green)">${st.correct}<span class="sbr-stat-lbl">giuste</span></span>
-        <span class="sbr-stat" style="color:var(--red)">${st.wrong||0}<span class="sbr-stat-lbl">errate</span></span>
-        <span class="sbr-stat">${st.total}<span class="sbr-stat-lbl">fatte</span></span>
+        <span class="sbr-stat" style="color:var(--red)">${st.wrong||0}<span class="sbr-stat-lbl">sbagliate</span></span>
+        <span class="sbr-stat">${st.total}<span class="sbr-stat-lbl">svolte</span></span>
       </div>
     </div>`;
   }).join('');
@@ -403,7 +403,7 @@ function buildRadarSVG(dataMap, size=270) {
   // Il radar ha senso solo da 3 assi in su: con 1-2 materie si mostra un messaggio
   if (N < 3) {
     const box=document.createElement('div');
-    box.innerHTML=emptyState('chart-bar', N ? 'Il radar si attiva con almeno 3 materie nel database' : 'Nessuna materia caricata');
+    box.innerHTML=emptyState('chart-bar', N ? 'Il confronto si attiva con almeno tre materie caricate' : 'Nessuna materia caricata');
     return box;
   }
   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');

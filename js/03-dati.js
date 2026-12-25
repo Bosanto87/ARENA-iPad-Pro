@@ -2,45 +2,6 @@
    Script classico: condivide lo scope globale con gli altri file di js/ (caricati in ordine). */
 'use strict';
 
-/* ── FILE LOADING ────────────────────────────────────────────── */
-function setupFileLoading() {
-  const fi = el('fileInput');
-  el('btnOpenFile').addEventListener('click',()=>fi.click());
-  el('btnAddMore').addEventListener('click',()=>fi.click());
-  fi.addEventListener('change',e=>handleFiles([...e.target.files]));
-  el('btnClearDb').addEventListener('click',clearDb);
-  const zone = el('uploadDropZone');
-  if (zone) {
-    zone.addEventListener('dragover',e=>{e.preventDefault();zone.classList.add('drag-over');});
-    zone.addEventListener('dragleave',()=>zone.classList.remove('drag-over'));
-    zone.addEventListener('drop',e=>{
-      e.preventDefault(); zone.classList.remove('drag-over');
-      handleFiles([...e.dataTransfer.files].filter(f=>f.name.endsWith('.json')));
-    });
-  }
-}
-function handleFiles(files) {
-  if (!files.length) return;
-  let done=0; const results=[];
-  const onDone = () => { if (++done === files.length) mergeDb(results); };
-  files.forEach(file=>{
-    const fr=new FileReader();
-    fr.onload=e=>{
-      try {
-        const json=JSON.parse(e.target.result);
-        const arr=Array.isArray(json)?json:json.domande||json.questions||Object.values(json).find(v=>Array.isArray(v))||[];
-        if (arr.length) results.push({name:file.name, stem:file.name.replace(/\.json$/i,''), data:arr});
-        else toast(`${file.name}: formato non riconosciuto`,'warning');
-      } catch { toast(`${file.name}: JSON non valido`,'error'); }
-      onDone();
-    };
-    fr.onerror = () => {
-      toast(`${file.name}: impossibile leggere il file`, 'error');
-      onDone();
-    };
-    fr.readAsText(file,'utf-8');
-  });
-}
 function mergeDb(results) {
   // Build set of existing composite IDs (stem__rawId)
   const existIds = new Set(S.db.map(q=>String(q.id_domanda)));
@@ -92,21 +53,10 @@ function mergeDb(results) {
   updateUploadUI(); refreshDashboard();
   buildSetupSubjectChecklist(); refreshSetupCounts();
 }
-function clearDb() {
-  showConfirm({
-    heading: 'Togliere le domande?',
-    body: 'Tutte le domande caricate verranno rimosse da questo dispositivo.\nStatistiche e progressi restano.',
-    okLabel: 'Togli', okIcon: 'trash', danger: true,
-    onOk: () => {
-      S.db=[]; syncDynamicSubjects(); saveState(); updateUploadUI(); refreshDashboard();
-      buildSetupSubjectChecklist(); refreshSetupCounts();
-      toast('Domande rimosse','info');
-    }
-  });
-}
 function updateUploadUI() {
   const empty = !S.db.length;
   el('uploadEmpty').classList.toggle('hidden', !empty);
+  if (location.protocol === 'file:') el('loadEmptyText').textContent = 'Apri ARENA dal sito o con «Avvia ARENA.bat»: da qui le domande non si possono leggere.';
   el('subjectsCard').classList.toggle('hidden', empty);
 }
 

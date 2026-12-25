@@ -83,7 +83,7 @@ function renderResumeCard() {
   host.innerHTML = `
     <div class="resume-main">
       <strong class="resume-title">${_suspended.official ? "Simulazione d’esame in sospeso" : 'Quiz in sospeso'}</strong>
-      <span class="resume-sub">${done} risposte su ${tot} · ${esc(when)}</span>
+      <span class="resume-sub">${_plural(done, "risposta", "risposte")} su ${tot} · ${esc(when)}</span>
       <div class="resume-bar" aria-hidden="true"><span style="width:${Math.round(done / tot * 100)}%"></span></div>
     </div>
     <button type="button" class="btn" data-resume="drop">Chiudi</button>
@@ -116,7 +116,7 @@ function shortSessionSize() {
   return Math.min(24, Math.max(8, Math.round(SHORT_SESSION_S / (answer + 15))));
 }
 function startShortSession() {
-  if (!S.db.length) { toast('Carica prima un database di domande', 'error'); return; }
+  if (!S.db.length) { toast('Le domande non ci sono ancora: riprova dalla Home', 'error'); return; }
   const size = shortSessionSize();
   const byId = new Map(S.db.map(q => [String(q.id_domanda), q]));
   const picked = new Map();
@@ -142,7 +142,7 @@ function startShortSession() {
   if (picked.size < size && rest.length) take(weightedSample(rest, size - picked.size), size);
   const parts = [[nDue, 'da ripassare'], [nErr, 'già sbagliate'], [nNew, 'nuove']].filter(([n]) => n).map(([n, t]) => `${n} ${t}`);
   launchQuiz([...picked.values()], true, true, false, false);
-  if (S.quiz.active) toast(`10 minuti: ${picked.size} domande${parts.length ? ` (${parts.join(', ')})` : ''}`, 'info', 3600);
+  if (S.quiz.active) toast(`10 minuti: ${_plural(picked.size, 'domanda', 'domande')}${parts.length ? ` (${parts.join(', ')})` : ''}`, 'info', 3600);
 }
 
 /* ── AVVIO ───────────────────────────────────────────────────── */

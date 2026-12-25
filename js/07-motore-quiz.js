@@ -552,7 +552,7 @@ function renderCalibration() {
     return;
   }
   const overconfidentNote = c.overconfident > 0
-    ? `<li>Sicuro ma sbagliato: <strong>${c.overconfident}</strong> volte. Sono le domande da rivedere per prime.</li>`
+    ? `<li>Eri sicuro ma hai sbagliato: <strong>${_plural(c.overconfident, 'volta', 'volte')}</strong>. Sono le domande da rivedere per prime.</li>`
     : `<li>Finora nessun errore quando ti dicevi sicuro</li>`;
   host.innerHTML = `
     <div class="calibration-row">

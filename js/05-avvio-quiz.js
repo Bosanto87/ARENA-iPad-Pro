@@ -288,7 +288,7 @@ function prepareQuestions(raw, doShQ, doShO) {
 /* ── START QUIZ ──────────────────────────────────────────────── */
 function startCustomQuiz() {
   const sels=getSelectedSubjects();
-  if (!sels.length){ toast('Seleziona almeno una materia','warning'); return; }
+  if (!sels.length){ toast('Scegli almeno una materia','warning'); return; }
   const status=getStatusFilter();
   const qty=parseInt(el('qtySlider').value);
   const pool=buildPool(sels,status,'setup');
@@ -300,9 +300,9 @@ function startCustomQuiz() {
 /* Prova d'esame da EXAM_SIZE domande, divise in proporzione tra le materie e, in
    ogni materia, tra i capitoli. */
 function startExamSimulation() {
-  if (!S.db.length) { toast('Carica prima un database di domande','error'); return; }
+  if (!S.db.length) { toast('Le domande non ci sono ancora: riprova dalla Home','error'); return; }
   const target = Math.min(EXAM_SIZE, S.db.length);
-  if (target < EXAM_SIZE) toast(`Database ridotto: simulazione da ${target} domande`,'warning',5000);
+  if (target < EXAM_SIZE) toast(`Ci sono poche domande: simulazione da ${target}`,'warning',5000);
   const quotas = allocateProportional(target, getDbComposition());
   const sample = [];
   Object.entries(quotas).forEach(([s, n]) => {
@@ -313,7 +313,7 @@ function startExamSimulation() {
     const picked = new Set(sample.map(q => String(q.id_domanda)));
     sample.push(...weightedSample(S.db.filter(q => !picked.has(String(q.id_domanda))), target - sample.length));
   }
-  if (!sample.length){ toast('Database insufficiente','error'); return; }
+  if (!sample.length){ toast('Non ci sono abbastanza domande','error'); return; }
   launchQuiz(sample,true,true,true,true);
 }
 function retryWrongFromSession(wrongIds) {
@@ -350,7 +350,7 @@ function startAdaptiveQuiz() {
   const names = focus.slice(0, 3).map(u => u.chap ? u.chap.label : SUBJ_SHORT[u.subj] || u.subj).join(', ');
   S._adaptiveNext = true;
   launchQuiz(sample, true, true, el('optTimer')?.checked ?? true, false);
-  if (S.quiz.active) toast(`Adattivo: ${sample.length} domande, soprattutto da ${names}`, 'info', 3600);
+  if (S.quiz.active) toast(`Adattivo: ${_plural(sample.length, 'domanda', 'domande')}, soprattutto da ${names}`, 'info', 3600);
 }
 
 /* Sessione Ottimale: un click, zero configurazione. Unisce tre cose che
@@ -416,7 +416,7 @@ function startSpacedReview() {
   const pool = all
     .sort((a, b) => S.spaced[String(a.id_domanda)].nextReview - S.spaced[String(b.id_domanda)].nextReview)
     .slice(0, SPACED_SESSION_MAX);
-  toast(`Ripetizione spaziata: ${pool.length} domande${all.length > pool.length ? ` su ${all.length} da ripassare` : ''}`, 'info', 3000);
+  toast(`Ripetizione spaziata: ${_plural(pool.length, 'domanda', 'domande')}${all.length > pool.length ? ` su ${all.length} da ripassare` : ''}`, 'info', 3000);
   launchQuiz(pool, true, true, false, false, 'spaced');
 }
 /* kind: 'custom', 'wrong' o 'spaced'. Resta nella sessione salvata e serve ai traguardi. */
