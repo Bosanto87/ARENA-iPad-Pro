@@ -9,6 +9,8 @@ on:
       - "database_domande/**"
       - "js/**"
       - "sw.js"
+      - "index.html"
+      - "style.css"
   workflow_dispatch:
 
 permissions:
@@ -46,9 +48,9 @@ jobs:
           if [ -d "js" ]; then
             cp -R js/. "$ROOT/js/"
           fi
-          if [ -f "sw.js" ]; then
-            cp sw.js "$ROOT/sw.js"
-          fi
+          for f in sw.js index.html style.css; do
+            if [ -f "$f" ]; then cp "$f" "$ROOT/$f"; fi
+          done
           test -f "$ROOT/index.html"
           test -f "$ROOT/manifest.webmanifest"
           test -f "$ROOT/database_domande/BIOLOGIA_APPLICATA_GENETICA.json"
@@ -72,6 +74,8 @@ jobs:
           PY
           cp "$ROOT/index.html" "$ROOT/style.css" "$ROOT/manifest.webmanifest" "$ROOT/sw.js" _site/
           cp -R "$ROOT/js" "$ROOT/fonts" "$ROOT/icone" "$ROOT/database_domande" _site/
+          # Le note di lavorazione restano nel repository: l'app non le usa.
+          rm -f _site/database_domande/LEGGIMI*
           touch _site/.nojekyll
           echo "Sito pronto: $(find _site -type f | wc -l) file."
 

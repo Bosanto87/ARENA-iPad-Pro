@@ -367,7 +367,7 @@ function startAdaptiveQuiz() {
   });
   // Ricicla eventuale avanzo sulle materie con pool rimasto
   if (remaining > 0) {
-    entries.forEach(({ pool, s }) => {
+    entries.forEach(({ pool }) => {
       if (remaining <= 0) return;
       const alreadyPicked = new Set(sample.map(q => String(q.id_domanda)));
       const leftPool = pool.filter(q => !alreadyPicked.has(String(q.id_domanda)));

@@ -4,7 +4,7 @@
    installato può caricare il pool anche senza una successiva connessione. */
 'use strict';
 
-const CACHE = 'arena-v4-ipad';
+const CACHE = 'arena-v5-ipad';
 const SHELL = [
   './', './index.html', './style.css', './manifest.webmanifest',
   './icone/arena.svg', './icone/arena-180.png', './icone/arena-192.png', './icone/arena-512.png',

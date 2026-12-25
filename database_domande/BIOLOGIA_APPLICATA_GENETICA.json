@@ -743,7 +743,7 @@
     ],
     "risposta_esatta": "b) L'organismo non li sintetizza in quantità adeguata",
     "spiegazione_esatta": "Gli amminoacidi essenziali non vengono sintetizzati dall'organismo umano in quantità adeguata e devono quindi essere introdotti con la dieta.",
-    "spiegazione_integrativa": "Le piante e i batteri sono descritti come capaci di sintetizzare tutti gli amminoacidi a partire da precursori.",
+    "spiegazione_integrativa": "Le piante e i batteri sintetizzano tutti gli amminoacidi a partire da precursori.",
     "suggerimenti_trucchi": "Essenziale non significa più importante nella proteina: significa che deve essere assunto con la dieta perché l'organismo non riesce a sintetizzarlo in quantità adeguata.",
     "argomento_approfondimento": "Amminoacidi essenziali"
   },
@@ -801,19 +801,19 @@
   {
     "id_domanda": 48,
     "materia": "BIOLOGIA APPLICATA E GENETICA",
-    "testo_domanda": "La membrana plasmatica è organizzata secondo il modello a mosaico fluido in:",
+    "testo_domanda": "Nel modello a mosaico fluido, il termine «mosaico» indica che la membrana:",
     "opzioni": [
-      "a) Un monostrato di trigliceridi, spesso 70–100 nm",
-      "b) Un doppio strato fosfolipidico con proteine, spesso circa 7–10 nm",
-      "c) Uno strato proteico rigido, spesso 1–2 nm",
-      "d) Un doppio strato di cellulosa e proteine, spesso circa 30 nm",
-      "e) Un monostrato fosfolipidico privo di proteine, spesso 7–10 nm"
+      "a) è rigida e priva di movimento",
+      "b) è formata da componenti diversi",
+      "c) contiene un solo tipo di lipide",
+      "d) è uguale in tutte le cellule",
+      "e) è interrotta da spazi vuoti"
     ],
-    "risposta_esatta": "b) Un doppio strato fosfolipidico con proteine, spesso circa 7–10 nm",
-    "spiegazione_esatta": "La membrana è un doppio strato di fosfolipidi con proteine, spesso circa 7–10 nm, organizzato secondo il modello a mosaico fluido.",
-    "spiegazione_integrativa": "Il modello a mosaico fluido descrive una struttura dinamica: i lipidi e molte proteine possono muoversi lateralmente nel piano della membrana.",
-    "suggerimenti_trucchi": "Non confondere i 7–10 nm della membrana con i diametri dei filamenti del citoscheletro.",
-    "argomento_approfondimento": "Membrane biologiche: struttura"
+    "risposta_esatta": "b) è formata da componenti diversi",
+    "spiegazione_esatta": "«Mosaico» si riferisce alla varietà dei componenti: fosfolipidi, sfingolipidi, colesterolo, proteine e carboidrati.",
+    "spiegazione_integrativa": "«Fluido» indica invece che lipidi e proteine possono spostarsi lateralmente nel piano della membrana, spessa circa 7-10 nm.",
+    "suggerimenti_trucchi": "Mosaico: tessere diverse. Fluido: tessere che si muovono.",
+    "argomento_approfondimento": "Membrane biologiche: modello a mosaico fluido"
   },
   {
     "id_domanda": 49,
@@ -1151,7 +1151,7 @@
     ],
     "risposta_esatta": "a) Una base azotata legata a uno zucchero pentoso",
     "spiegazione_esatta": "Un nucleoside è formato da una base azotata legata a uno zucchero pentoso. Quando al nucleoside si aggiunge uno o più gruppi fosfato si ottiene un nucleotide.",
-    "spiegazione_integrativa": "Distinguono nucleoside e nucleoside monofosfato: quest’ultimo comprende base azotata, zucchero e un gruppo fosfato. La distinzione è importante anche per gli acidi nucleici.",
+    "spiegazione_integrativa": "Il nucleoside è diverso dal nucleoside monofosfato, o nucleotide: quest’ultimo comprende base azotata, zucchero e un gruppo fosfato. La distinzione è importante anche per gli acidi nucleici.",
     "suggerimenti_trucchi": "Nucleoside = base + zucchero; nucleotide = nucleoside + fosfato.",
     "argomento_approfondimento": "Nucleosidi e nucleotidi"
   },
@@ -1294,19 +1294,19 @@
   {
     "id_domanda": 77,
     "materia": "BIOLOGIA APPLICATA E GENETICA",
-    "testo_domanda": "Gli istoni interagiscono con il DNA grazie a:",
+    "testo_domanda": "Il legame tra istoni e DNA si definisce aspecifico perché:",
     "opzioni": [
-      "a) Residui basici di arginina e lisina, con carica positiva",
-      "b) La presenza di basi azotate complementari al DNA",
-      "c) La presenza prevalente di amminoacidi acidi con carica negativa",
-      "d) La presenza di numerosi gruppi fosfato negativi",
-      "e) La completa assenza di gruppi laterali carichi"
+      "a) avviene soltanto nei geni attivi",
+      "b) richiede sequenze ricche di guanina",
+      "c) non dipende dalla sequenza delle basi",
+      "d) si forma soltanto durante la mitosi",
+      "e) coinvolge un solo tipo di istone"
     ],
-    "risposta_esatta": "a) Residui basici di arginina e lisina, con carica positiva",
-    "spiegazione_esatta": "Gli istoni sono proteine basiche ricche di arginina e lisina, con carica positiva; interagiscono elettrostaticamente con le cariche negative dello scheletro fosfodiesterico del DNA.",
-    "spiegazione_integrativa": "Le interazioni sono descritte come dinamiche e sequenza-aspecifiche, cioè non dipendono da una specifica sequenza di basi.",
-    "suggerimenti_trucchi": "Istoni positivi e DNA negativo: l'attrazione elettrostatica sostiene l'impacchettamento.",
-    "argomento_approfondimento": "Istoni: proprietà e interazione con il DNA"
+    "risposta_esatta": "c) non dipende dalla sequenza delle basi",
+    "spiegazione_esatta": "Gli istoni si legano allo scheletro zucchero-fosfato, che è uguale lungo tutto il DNA. La sequenza delle basi non influisce sul legame.",
+    "spiegazione_integrativa": "L'interazione è ionica, tra le cariche positive di arginina e lisina e i fosfati negativi, ed è dinamica: le modifiche chimiche degli istoni possono rafforzarla o indebolirla.",
+    "suggerimenti_trucchi": "Lo scheletro del DNA è sempre lo stesso: gli istoni non hanno bisogno di «leggere» le basi.",
+    "argomento_approfondimento": "Istoni: interazione con il DNA"
   },
   {
     "id_domanda": 78,
@@ -1423,7 +1423,7 @@
     ],
     "risposta_esatta": "b) Due filamenti antiparalleli in doppia elica, con basi interne",
     "spiegazione_esatta": "Il modello proposto da Watson e Crick descrive due catene polinucleotidiche avvolte in doppia elica; lo scheletro zucchero-fosfato è esterno e le basi si appaiano all'interno.",
-    "spiegazione_integrativa": "Riportano un diametro di circa 2 nm, una distanza di 0,34 nm tra coppie di basi successive e circa 10 coppie di basi per giro dell'elica.",
+    "spiegazione_integrativa": "La doppia elica ha un diametro di circa 2 nm, una distanza di 0,34 nm tra coppie di basi successive e circa 10 coppie di basi per giro dell'elica.",
     "suggerimenti_trucchi": "Ricorda l'organizzazione: zucchero-fosfato all'esterno, basi appaiate all'interno, filamenti antiparalleli.",
     "argomento_approfondimento": "Struttura del DNA e modello di Watson-Crick"
   },
@@ -1542,7 +1542,7 @@
     ],
     "risposta_esatta": "e) In direzione 5'→3', aggiungendo nucleotidi all'estremità 3'-OH",
     "spiegazione_esatta": "Le DNA polimerasi aggiungono nucleotidi al gruppo 3'-OH libero della catena in crescita; per questo la sintesi procede in direzione 5'→3'.",
-    "spiegazione_integrativa": "Sottolineano che la DNA polimerasi necessita di una catena polinucleotidica preesistente e quindi di un primer.",
+    "spiegazione_integrativa": "La DNA polimerasi necessita di una catena polinucleotidica preesistente e quindi di un primer.",
     "suggerimenti_trucchi": "La nuova catena cresce sempre aggiungendo al 3'-OH: la direzione risultante è 5'→3'.",
     "argomento_approfondimento": "DNA polimerasi: direzione di sintesi"
   },
@@ -1627,7 +1627,7 @@
     ],
     "risposta_esatta": "c) È compatta, poco trascritta e associata a sequenze ripetute",
     "spiegazione_esatta": "L'eterocromatina costitutiva è caratterizzata da un'organizzazione compatta, da una limitata attività trascrizionale e dalla presenza di sequenze ripetute.",
-    "spiegazione_integrativa": "L'eterocromatina facoltativa può invece essere inattiva soltanto in alcune fasi o condizioni; il corpo di Barr è indicato come esempio.",
+    "spiegazione_integrativa": "L'eterocromatina facoltativa può invece essere inattiva soltanto in alcune fasi o condizioni; il corpo di Barr ne è un esempio.",
     "suggerimenti_trucchi": "Costitutiva = stabilmente condensata/poco trascritta; facoltativa = inattiva in modo regolato o in alcune fasi.",
     "argomento_approfondimento": "Eucromatina ed eterocromatina"
   },
@@ -1644,7 +1644,7 @@
     ],
     "risposta_esatta": "d) snRNA",
     "spiegazione_esatta": "Gli snRNA fanno parte, insieme a proteine, delle snRNP che si assemblano nello spliceosoma e partecipano alla rimozione degli introni.",
-    "spiegazione_integrativa": "Distinguono anche snoRNA, coinvolto nel processamento del pre-rRNA, e siRNA/miRNA, coinvolti nella regolazione dell'espressione genica.",
+    "spiegazione_integrativa": "Altri piccoli RNA sono lo snoRNA, coinvolto nel processamento del pre-rRNA, e siRNA/miRNA, coinvolti nella regolazione dell'espressione genica.",
     "suggerimenti_trucchi": "SnRNA = splicing nucleare; snoRNA = processamento nucleolare dell'rRNA.",
     "argomento_approfondimento": "RNA non codificanti: snRNA e snoRNA"
   },
@@ -1702,19 +1702,19 @@
   {
     "id_domanda": 101,
     "materia": "BIOLOGIA APPLICATA E GENETICA",
-    "testo_domanda": "Rispetto al nucleotide +1, il promotore si trova:",
+    "testo_domanda": "Nella TATA box di un promotore il DNA si apre più facilmente perché le coppie A-T:",
     "opzioni": [
-      "a) Necessariamente all'interno del primo introne",
-      "b) A monte, verso l'estremità 5' del filamento codificante",
-      "c) All'interno della coda poli(A) dell'mRNA maturo",
-      "d) A valle, dopo il segnale di terminazione",
-      "e) Esclusivamente all'estremità 3' del gene"
+      "a) sono unite da due soli legami a idrogeno",
+      "b) sono unite da legami covalenti deboli",
+      "c) sono prive del gruppo fosfato",
+      "d) si trovano soltanto negli introni",
+      "e) contengono uracile al posto della timina"
     ],
-    "risposta_esatta": "b) A monte, verso l'estremità 5' del filamento codificante",
-    "spiegazione_esatta": "Il promotore è localizzato a monte rispetto al nucleotide +1, cioè prima del punto in cui inizia la trascrizione.",
-    "spiegazione_integrativa": "Distinguono il promotore dalla regione trascritta e indicano il nucleotide +1 come punto di inizio della sintesi dell'RNA.",
-    "suggerimenti_trucchi": "A monte = prima di +1; a valle = dopo +1.",
-    "argomento_approfondimento": "Promotore e inizio della trascrizione"
+    "risposta_esatta": "a) sono unite da due soli legami a idrogeno",
+    "spiegazione_esatta": "Le coppie A-T hanno due legami a idrogeno, quelle C-G tre. Una sequenza ricca di A e T si separa quindi con meno energia.",
+    "spiegazione_integrativa": "La TATA box si trova a 20-30 nucleotidi a monte del +1 ed è presente soltanto in una parte dei promotori.",
+    "suggerimenti_trucchi": "Meno legami da rompere, apertura più facile.",
+    "argomento_approfondimento": "Promotore: TATA box"
   },
   {
     "id_domanda": 102,
@@ -1872,19 +1872,19 @@
   {
     "id_domanda": 111,
     "materia": "BIOLOGIA APPLICATA E GENETICA",
-    "testo_domanda": "Il codice genetico è definito degenerato perché:",
+    "testo_domanda": "Il codice genetico non è ambiguo perché:",
     "opzioni": [
-      "a) I codoni vengono letti a gruppi di due nucleotidi",
-      "b) Ogni amminoacido ha un codone unico e ogni codone più amminoacidi",
-      "c) Il codice genetico cambia da un tessuto all’altro nello stesso individuo",
-      "d) Uno stesso codone può specificare contemporaneamente amminoacidi diversi",
-      "e) Uno stesso amminoacido può essere specificato da più codoni sinonimi"
+      "a) ogni amminoacido ha un solo codone",
+      "b) ogni base appartiene a tre codoni",
+      "c) tutti i codoni specificano un amminoacido",
+      "d) ogni codone specifica un solo amminoacido",
+      "e) è identico in tutti gli organismi"
     ],
-    "risposta_esatta": "e) Uno stesso amminoacido può essere specificato da più codoni sinonimi",
-    "spiegazione_esatta": "La degenerazione del codice genetico significa che diversi codoni possono specificare lo stesso amminoacido.",
-    "spiegazione_integrativa": "La non ambiguità indica invece che ciascun codone ha un significato definito: non codifica contemporaneamente amminoacidi diversi.",
-    "suggerimenti_trucchi": "Degenerato = più codoni per lo stesso amminoacido; non ambiguo = un significato per codone.",
-    "argomento_approfondimento": "Proprietà del codice genetico"
+    "risposta_esatta": "d) ogni codone specifica un solo amminoacido",
+    "spiegazione_esatta": "A ogni codone corrisponde, di norma, un solo amminoacido: lo stesso codone non può essere letto in due modi diversi.",
+    "spiegazione_integrativa": "Un amminoacido può invece avere più codoni sinonimi: è la degenerazione del codice. Le due proprietà non si contraddicono.",
+    "suggerimenti_trucchi": "Parti dal codone: l'amminoacido è uno. Parti dall'amminoacido: i codoni possono essere molti.",
+    "argomento_approfondimento": "Proprietà del codice genetico: non ambiguità"
   },
   {
     "id_domanda": 112,
@@ -1899,7 +1899,7 @@
     ],
     "risposta_esatta": "d) Appaiamento flessibile tra terza base del codone e prima dell'anticodone",
     "spiegazione_esatta": "Il vacillamento consiste nella flessibilità di appaiamento tra la terza base del codone e la base corrispondente dell'anticodone del tRNA.",
-    "spiegazione_integrativa": "Questo fenomeno contribuisce a spiegare perché il numero dei tRNA (circa 45 secondo ) sia inferiore al numero dei codoni che codificano amminoacidi.",
+    "spiegazione_integrativa": "Questo fenomeno contribuisce a spiegare perché il numero dei tRNA (circa 45) sia inferiore al numero dei codoni che codificano amminoacidi.",
     "suggerimenti_trucchi": "Vacillamento: flessibilità in terza posizione del codone.",
     "argomento_approfondimento": "Codice genetico e tRNA"
   },
@@ -1933,7 +1933,7 @@
     ],
     "risposta_esatta": "b) Aminoacil-tRNA sintetasi – legame dell'amminoacido al tRNA, con consumo di ATP",
     "spiegazione_esatta": "L'aminoacil-tRNA sintetasi riconosce uno specifico amminoacido e il tRNA corrispondente e catalizza il legame tra i due, utilizzando ATP.",
-    "spiegazione_integrativa": "Distinguono questa fase ATP-dipendente dalle fasi GTP-dipendenti di inizio, allungamento e terminazione della traduzione.",
+    "spiegazione_integrativa": "Questa fase è ATP-dipendente e precede le fasi GTP-dipendenti di inizio, allungamento e terminazione della traduzione.",
     "suggerimenti_trucchi": "Caricamento del tRNA = ATP; fasi successive della traduzione = GTP.",
     "argomento_approfondimento": "Aminoacilazione del tRNA"
   },
@@ -2085,8 +2085,8 @@
       "e) Replicazione del DNA e formazione dei nucleosomi"
     ],
     "risposta_esatta": "a) Metabolismo dei lipidi e detossificazione di sostanze",
-    "spiegazione_esatta": "Il REL è privo di ribosomi ed è indicato come sede del metabolismo di fosfolipidi, steroidi e acidi grassi e della detossificazione di sostanze.",
-    "spiegazione_integrativa": "Segnalano una particolare abbondanza del REL nelle cellule epatiche, coinvolte anche nella trasformazione di composti tossici in molecole più idrosolubili.",
+    "spiegazione_esatta": "Il REL è privo di ribosomi ed è sede del metabolismo di fosfolipidi, steroidi e acidi grassi e della detossificazione di sostanze.",
+    "spiegazione_integrativa": "Il REL è particolarmente abbondante nelle cellule epatiche, coinvolte anche nella trasformazione di composti tossici in molecole più idrosolubili.",
     "suggerimenti_trucchi": "REL = lipidi e detossificazione; RER = sintesi e maturazione iniziale delle proteine.",
     "argomento_approfondimento": "Reticolo endoplasmatico liscio"
   },
@@ -2188,7 +2188,7 @@
     ],
     "risposta_esatta": "e) La comparsa di un codone di stop prematuro nella sequenza codificante",
     "spiegazione_esatta": "Una mutazione nonsense genera un codone di stop prematuro (UAA, UGA o UAG), interrompendo anticipatamente la traduzione.",
-    "spiegazione_integrativa": "Indicano che l'effetto può variare: una proteina tronca può essere instabile e venire degradata, mentre in alcuni casi l'effetto può essere meno grave.",
+    "spiegazione_integrativa": "L'effetto può variare: una proteina tronca può essere instabile e venire degradata, mentre in alcuni casi l'effetto può essere meno grave.",
     "suggerimenti_trucchi": "Nonsense = stop anticipato; pensa a una frase interrotta prima della fine.",
     "argomento_approfondimento": "Mutazioni nonsense"
   },
@@ -2205,7 +2205,7 @@
     ],
     "risposta_esatta": "e) Inserzione/delezione non multipla di tre che altera la cornice",
     "spiegazione_esatta": "Le mutazioni frameshift derivano dall'inserzione o dalla delezione di nucleotidi in numero non multiplo di tre, con spostamento della cornice di lettura dal punto della mutazione in poi.",
-    "spiegazione_integrativa": "Sottolinea che la sequenza degli amminoacidi cambia da quel punto in avanti, a differenza di una sostituzione puntiforme che può interessare un singolo codone.",
+    "spiegazione_integrativa": "La sequenza degli amminoacidi cambia da quel punto in avanti, a differenza di una sostituzione puntiforme che può interessare un singolo codone.",
     "suggerimenti_trucchi": "Se il numero di basi inserite/eliminate non è multiplo di 3, cambia il frame di lettura.",
     "argomento_approfondimento": "Mutazioni frameshift"
   },
@@ -2222,7 +2222,7 @@
     ],
     "risposta_esatta": "b) Sostituzione amminoacidica senza effetti rilevanti sulla funzione",
     "spiegazione_esatta": "Una mutazione missenso neutra sostituisce un amminoacido con un altro senza produrre effetti funzionali apprezzabili sulla proteina.",
-    "spiegazione_integrativa": "La neutralità riguarda l’effetto funzionale, non il fatto che gli amminoacidi debbano essere chimicamente identici. usano l’espressione «biologicamente equivalente»; la formulazione è stata resa più precisa.",
+    "spiegazione_integrativa": "La neutralità riguarda l’effetto funzionale, non il fatto che gli amminoacidi debbano essere chimicamente identici. Può esserlo, per esempio, la sostituzione della lisina con l’arginina, entrambe basiche.",
     "suggerimenti_trucchi": "Missenso = cambia l’amminoacido; neutra = la funzione proteica non risulta apprezzabilmente alterata.",
     "argomento_approfondimento": "Mutazioni missenso"
   },
@@ -2256,7 +2256,7 @@
     ],
     "risposta_esatta": "c) Dimeri di α- e β-tubulina organizzati in 13 protofilamenti",
     "spiegazione_esatta": "I microtubuli sono costituiti da dimeri di α- e β-tubulina organizzati in protofilamenti; nella struttura tipica sono presenti 13 protofilamenti disposti a formare un cilindro cavo.",
-    "spiegazione_integrativa": "Riportano un diametro di circa 25 nm, un'estremità plus e una minus, e il ruolo dei microtubuli nel fuso mitotico, nel trasporto intracellulare e nella struttura di ciglia e flagelli.",
+    "spiegazione_integrativa": "I microtubuli hanno un diametro di circa 25 nm, un'estremità plus e una minus. Partecipano al fuso mitotico, al trasporto intracellulare e alla struttura di ciglia e flagelli.",
     "suggerimenti_trucchi": "Microtubulo = tubulina; 13 protofilamenti; diametro circa 25 nm.",
     "argomento_approfondimento": "Citoscheletro: microtubuli"
   },
@@ -2392,7 +2392,7 @@
     ],
     "risposta_esatta": "b) I cromosomi si allineano sul piano equatoriale e si collegano al fuso",
     "spiegazione_esatta": "In metafase i cromosomi dicromatidici sono condensati e allineati sulla piastra metafasica; i cinetocori permettono l'aggancio alle fibre del fuso.",
-    "spiegazione_integrativa": "Riportano anche la scomparsa del nucleolo e la frammentazione dell'involucro nucleare in questa fase.",
+    "spiegazione_integrativa": "In metafase il nucleolo è già scomparso e l'involucro nucleare si è già frammentato.",
     "suggerimenti_trucchi": "Metafase = cromosomi allineati al centro e agganciati al fuso.",
     "argomento_approfondimento": "Mitosi: metafase"
   },
@@ -2443,7 +2443,7 @@
     ],
     "risposta_esatta": "e) I cromosomi si decondensano e si riformano gli involucri nucleari",
     "spiegazione_esatta": "In telofase i cromosomi monocromatidici arrivano ai poli, si decondensano, si riformano gli involucri nucleari e ricompaiono i nucleoli.",
-    "spiegazione_integrativa": "Indicano anche la scomparsa dei microtubuli del fuso e la defosforilazione delle lamine nucleari.",
+    "spiegazione_integrativa": "In telofase scompaiono anche i microtubuli del fuso e le lamine nucleari vengono defosforilate.",
     "suggerimenti_trucchi": "Telofase = ricostruzione dei nuclei e decondensazione dei cromosomi.",
     "argomento_approfondimento": "Mitosi: telofase"
   },
@@ -2518,36 +2518,36 @@
   {
     "id_domanda": 149,
     "materia": "BIOLOGIA APPLICATA E GENETICA",
-    "testo_domanda": "Durante l'anafase I della meiosi si separano:",
+    "testo_domanda": "Che cosa distingue la metafase I della meiosi dalla metafase della mitosi?",
     "opzioni": [
-      "a) I cromosomi omologhi, mentre i cromatidi fratelli restano uniti",
-      "b) I cromatidi fratelli, mentre gli omologhi restano appaiati",
-      "c) I cromosomi omologhi e i cromatidi fratelli",
-      "d) I centromeri, mentre i cromosomi restano appaiati",
-      "e) I cromatidi non fratelli dopo il crossing-over"
+      "a) I cromosomi non sono ancora duplicati",
+      "b) Il fuso si forma dopo l'allineamento",
+      "c) I cromatidi fratelli sono già separati",
+      "d) L'involucro nucleare è ancora integro",
+      "e) Gli omologhi si allineano in coppie"
     ],
-    "risposta_esatta": "a) I cromosomi omologhi, mentre i cromatidi fratelli restano uniti",
-    "spiegazione_esatta": "In anafase I si separano i cromosomi omologhi; i cromatidi fratelli rimangono uniti.",
-    "spiegazione_integrativa": "La separazione dei cromatidi fratelli avviene invece in anafase II, dopo l'intercinesi che non comprende una nuova fase S.",
-    "suggerimenti_trucchi": "Meiosi I separa omologhi; meiosi II separa cromatidi fratelli.",
-    "argomento_approfondimento": "Meiosi: anafase I"
+    "risposta_esatta": "e) Gli omologhi si allineano in coppie",
+    "spiegazione_esatta": "In metafase I sul piano equatoriale si dispongono i bivalenti, cioè coppie di cromosomi omologhi. Nella mitosi i cromosomi si allineano uno per uno.",
+    "spiegazione_integrativa": "L'orientamento di ogni coppia è casuale: da qui deriva l'assortimento indipendente.",
+    "suggerimenti_trucchi": "Mitosi: fila di cromosomi singoli. Metafase I: fila di coppie.",
+    "argomento_approfondimento": "Meiosi: metafase I"
   },
   {
     "id_domanda": 150,
     "materia": "BIOLOGIA APPLICATA E GENETICA",
-    "testo_domanda": "Tra la meiosi I e la meiosi II (intercinesi):",
+    "testo_domanda": "Quali cromosomi contiene normalmente un gamete umano?",
     "opzioni": [
-      "a) Il DNA si replica nuovamente per preparare la meiosi II",
-      "b) Si ripristina stabilmente il numero diploide di cromosomi",
-      "c) Non avviene una nuova replicazione del DNA",
-      "d) Si verifica una seconda fase S completa",
-      "e) I cromosomi omologhi si appaiano per la prima volta"
+      "a) 22 autosomi e un cromosoma sessuale",
+      "b) 22 coppie di autosomi e una X",
+      "c) 23 autosomi e nessun cromosoma sessuale",
+      "d) 44 autosomi e due cromosomi sessuali",
+      "e) 21 autosomi e due cromosomi sessuali"
     ],
-    "risposta_esatta": "c) Non avviene una nuova replicazione del DNA",
-    "spiegazione_esatta": "Specificano che l'intercinesi è priva di fase S e quindi non comporta una seconda duplicazione del DNA.",
-    "spiegazione_integrativa": "Dopo la meiosi I, ogni cellula è aploide ma contiene cromosomi ancora dicromatidici; la meiosi II separa i cromatidi fratelli.",
-    "suggerimenti_trucchi": "Tra meiosi I e II non c'è una seconda fase S.",
-    "argomento_approfondimento": "Intercinesi"
+    "risposta_esatta": "a) 22 autosomi e un cromosoma sessuale",
+    "spiegazione_esatta": "Il gamete è aploide: ha 23 cromosomi, cioè 22 autosomi e un cromosoma sessuale.",
+    "spiegazione_integrativa": "La cellula uovo porta una X, lo spermatozoo una X oppure una Y. Con la fecondazione lo zigote torna a 46 cromosomi: 44 autosomi e due cromosomi sessuali.",
+    "suggerimenti_trucchi": "Dimezza il corredo dello zigote: 44 + 2 diventa 22 + 1.",
+    "argomento_approfondimento": "Meiosi: corredo cromosomico dei gameti"
   },
   {
     "id_domanda": 151,
@@ -2663,8 +2663,8 @@
       "e) 45,X"
     ],
     "risposta_esatta": "b) 47,XX,+21 oppure 47,XY,+21",
-    "spiegazione_esatta": "La sindrome di Down è associata alla trisomia del cromosoma 21; riportano 47,XX,+21 e 47,XY,+21.",
-    "spiegazione_integrativa": "Distingue anche la trisomia 18 (sindrome di Edwards) e la trisomia 13 (sindrome di Patau), oltre alle aneuploidie dei cromosomi sessuali.",
+    "spiegazione_esatta": "La sindrome di Down è associata alla trisomia del cromosoma 21: il cariotipo è 47,XX,+21 nella femmina e 47,XY,+21 nel maschio.",
+    "spiegazione_integrativa": "Altre trisomie degli autosomi sono la trisomia 18 (sindrome di Edwards) e la trisomia 13 (sindrome di Patau). Esistono anche aneuploidie dei cromosomi sessuali.",
     "suggerimenti_trucchi": "Down = +21; Edwards = +18; Patau = +13.",
     "argomento_approfondimento": "Trisomie autosomiche"
   },
@@ -2680,8 +2680,8 @@
       "e) 47,XY,+21"
     ],
     "risposta_esatta": "b) 45,X",
-    "spiegazione_esatta": "Riporta per la sindrome di Turner il cariotipo 45,X, e segnala anche la possibilità di mosaicismi come 45,X/46,XX.",
-    "spiegazione_integrativa": "Le aneuploidie dei cromosomi sessuali sono descritte come meglio tollerate rispetto a molte aneuploidie autosomiche, anche per la compensazione del dosaggio del cromosoma X.",
+    "spiegazione_esatta": "Il cariotipo della sindrome di Turner è 45,X. Esistono anche forme a mosaico, come 45,X/46,XX.",
+    "spiegazione_integrativa": "Le aneuploidie dei cromosomi sessuali sono in genere meglio tollerate delle aneuploidie autosomiche, anche per la compensazione del dosaggio del cromosoma X.",
     "suggerimenti_trucchi": "Turner = monosomia X (45,X).",
     "argomento_approfondimento": "Aneuploidie dei cromosomi sessuali"
   },
@@ -2851,7 +2851,7 @@
     ],
     "risposta_esatta": "c) Reazione corticale e modificazione della zona pellucida",
     "spiegazione_esatta": "Nella fecondazione umana il blocco alla polispermia è associato alla reazione corticale: i granuli corticali liberano il loro contenuto e modificano la zona pellucida, ostacolando l’ingresso di altri spermatozoi.",
-    "spiegazione_integrativa": "Descrive la depolarizzazione della membrana come blocco rapido della polispermia. Questo meccanismo è presente in alcuni organismi a fecondazione esterna, ma non va generalizzato alla fecondazione umana. Nei mammiferi, incluso l’uomo, la protezione principale dipende dalla reazione corticale e dalle modificazioni della zona pellucida che impediscono l’ingresso di altri spermatozoi.",
+    "spiegazione_integrativa": "La depolarizzazione della membrana è detta blocco rapido della polispermia. Questo meccanismo è presente in alcuni organismi a fecondazione esterna, ma non va generalizzato alla fecondazione umana. Nei mammiferi, incluso l’uomo, la protezione principale dipende dalla reazione corticale e dalle modificazioni della zona pellucida che impediscono l’ingresso di altri spermatozoi.",
     "suggerimenti_trucchi": "Reazione corticale = risposta dell’ovocita dopo la fusione; reazione acrosomiale = risposta dello spermatozoo.",
     "argomento_approfondimento": "Fecondazione: blocco della polispermia"
   },
@@ -2919,7 +2919,7 @@
     ],
     "risposta_esatta": "d) Gastrulazione",
     "spiegazione_esatta": "La gastrulazione è il processo attraverso il quale si organizzano i tre foglietti embrionali: ectoderma, mesoderma ed endoderma.",
-    "spiegazione_integrativa": "Descrivono ectoderma, mesoderma ed endoderma come i tre foglietti da cui derivano diversi tessuti e organi.",
+    "spiegazione_integrativa": "I tre foglietti sono ectoderma, mesoderma ed endoderma: da ciascuno derivano tessuti e organi diversi.",
     "suggerimenti_trucchi": "Gastrulazione = organizzazione dei foglietti embrionali.",
     "argomento_approfondimento": "Embriogenesi: gastrulazione"
   },
@@ -3106,7 +3106,7 @@
     ],
     "risposta_esatta": "b) Sporofito diploide e gametofito aploide, entrambi pluricellulari",
     "spiegazione_esatta": "Molte piante presentano alternanza di generazioni: uno sporofito diploide pluricellulare produce spore per meiosi e un gametofito aploide pluricellulare produce gameti.",
-    "spiegazione_integrativa": "Descrive nelle piante l’alternanza di generazioni pluricellulari: lo sporofito è diploide e produce spore per meiosi; il gametofito è aploide e produce gameti. Non confondere lo sporofito (2N) con il gametofito (N). La nota sulla variabilità dei cicli di funghi e alghe si riferisce invece al quesito precedente sul ciclo aplonte.",
+    "spiegazione_integrativa": "Nelle piante si alternano due generazioni pluricellulari: lo sporofito è diploide e produce spore per meiosi; il gametofito è aploide e produce gameti. Non confondere lo sporofito (2N) con il gametofito (N).",
     "suggerimenti_trucchi": "Sporofito = diploide; gametofito = aploide.",
     "argomento_approfondimento": "Alternanza di generazioni nelle piante"
   },
@@ -3122,8 +3122,8 @@
       "e) Nucleosidi"
     ],
     "risposta_esatta": "d) Clatrati",
-    "spiegazione_esatta": "Nell’interazione tra acqua e composti apolari o idrofobi possono formarsi strutture indicate come clatrati.",
-    "spiegazione_integrativa": "Le molecole di acqua possono disporsi intorno a composti idrofobi formando strutture organizzate a gabbia, indicate come clatrati.",
+    "spiegazione_esatta": "Nell’interazione tra acqua e composti apolari o idrofobi possono formarsi strutture dette clatrati.",
+    "spiegazione_integrativa": "Le molecole di acqua possono disporsi intorno a composti idrofobi formando strutture organizzate a gabbia.",
     "suggerimenti_trucchi": "Collega il termine clatrato alla disposizione delle molecole d’acqua intorno a composti idrofobi.",
     "argomento_approfondimento": "Acqua: composti apolari e clatrati"
   },
@@ -3292,7 +3292,7 @@
       "e) Trasporto nucleo-citoplasma attraverso i pori nucleari"
     ],
     "risposta_esatta": "c) Organizzazione interna del nucleo e della cromatina",
-    "spiegazione_esatta": "La matrice nucleare è descritta come un'impalcatura interna che contribuisce all'organizzazione della cromatina e dei processi che si svolgono nel nucleo.",
+    "spiegazione_esatta": "La matrice nucleare è un'impalcatura interna che contribuisce all'organizzazione della cromatina e dei processi che si svolgono nel nucleo.",
     "spiegazione_integrativa": "La matrice nucleare è un modello di sostegno e di organizzazione interna del nucleo. L’esistenza di un’impalcatura stabile e permanente è però discussa nella letteratura scientifica.",
     "suggerimenti_trucchi": "La matrice nucleare è associata al sostegno e all'organizzazione interna del nucleo; non va confusa con il nucleolo o con i pori nucleari.",
     "argomento_approfondimento": "Nucleo: matrice nucleare"
@@ -3310,7 +3310,7 @@
     ],
     "risposta_esatta": "d) Flagellina",
     "spiegazione_esatta": "Il filamento dei flagelli procariotici è costituito dalla proteina flagellina.",
-    "spiegazione_integrativa": "Distingue i flagelli procariotici dalle strutture cellulari eucariotiche, nelle quali i microtubuli sono indicati come componenti strutturali di ciglia e flagelli.",
+    "spiegazione_integrativa": "I flagelli eucariotici hanno una struttura diversa: come le ciglia, sono formati da microtubuli.",
     "suggerimenti_trucchi": "Per i procarioti ricorda la flagellina; per il citoscheletro eucariotico, i microtubuli sono associati a ciglia e flagelli.",
     "argomento_approfondimento": "Cellula procariotica: flagello"
   },
@@ -3327,7 +3327,7 @@
     ],
     "risposta_esatta": "e) È trasmesso prevalentemente per via materna",
     "spiegazione_esatta": "Il DNA mitocondriale umano è una molecola circolare a doppio filamento, presente in numerose copie nei mitocondri e trasmessa prevalentemente per via materna.",
-    "spiegazione_integrativa": "Collegano il DNA e i ribosomi mitocondriali all’origine endosimbiontica dell’organulo.",
+    "spiegazione_integrativa": "Il DNA e i ribosomi propri del mitocondrio sono indizi della sua origine endosimbiontica.",
     "suggerimenti_trucchi": "Il DNA mitocondriale viene ereditato prevalentemente per via materna, attraverso il citoplasma dell'ovocita.",
     "argomento_approfondimento": "Mitocondri: DNA mitocondriale"
   },
@@ -3377,8 +3377,8 @@
       "e) Matrice: ciclo di Krebs; membrana interna: catena respiratoria"
     ],
     "risposta_esatta": "e) Matrice: ciclo di Krebs; membrana interna: catena respiratoria",
-    "spiegazione_esatta": "Localizzano gli enzimi del ciclo di Krebs nella matrice mitocondriale e indicano che nelle creste l’energia chimica viene trasformata in ATP attraverso la fosforilazione ossidativa.",
-    "spiegazione_integrativa": "La membrana interna forma le creste mitocondriali, che si estendono nella matrice. associa alle creste la catena respiratoria e la pompa ATP-sintetasi.",
+    "spiegazione_esatta": "Gli enzimi del ciclo di Krebs si trovano nella matrice mitocondriale. Nelle creste l’energia chimica viene trasformata in ATP attraverso la fosforilazione ossidativa.",
+    "spiegazione_integrativa": "La membrana interna forma le creste mitocondriali, che si estendono nella matrice. Sulle creste si trovano la catena respiratoria e l’ATP sintasi.",
     "suggerimenti_trucchi": "Matrice = ciclo di Krebs; creste = fosforilazione ossidativa.",
     "argomento_approfondimento": "Mitocondri: matrice e creste"
   },
@@ -3395,7 +3395,7 @@
     ],
     "risposta_esatta": "c) Modificazione post-trascrizionale puntiforme della sequenza dell’RNA",
     "spiegazione_esatta": "L'editing dell'RNA è una modificazione della sequenza nucleotidica di un RNA dopo la trascrizione, che può cambiare l'informazione contenuta nel trascritto rispetto alla sequenza del DNA.",
-    "spiegazione_integrativa": "Indicano due meccanismi principali: deaminazione dell’adenina in inosina (A→I) e deaminazione della citosina in uracile (C→U).",
+    "spiegazione_integrativa": "I meccanismi principali sono due: deaminazione dell’adenina in inosina (A→I) e deaminazione della citosina in uracile (C→U).",
     "suggerimenti_trucchi": "Editing = modifica puntiforme post-trascrizionale dell’mRNA; non confonderlo con lo splicing, che rimuove introni e unisce esoni.",
     "argomento_approfondimento": "Trascrizione: editing dell’RNA"
   },
@@ -3412,7 +3412,7 @@
     ],
     "risposta_esatta": "e) Deaminazione di adenosina in inosina e di citidina in uridina",
     "spiegazione_esatta": "Tra i principali meccanismi di editing dell'RNA vi sono la deaminazione dell'adenosina in inosina (A→I) e la deaminazione della citidina in uridina (C→U).",
-    "spiegazione_integrativa": "Cita come esempio di editing quello a carico dell’mRNA che codifica per l’apolipoproteina B.",
+    "spiegazione_integrativa": "Un esempio di editing è quello dell’mRNA che codifica per l’apolipoproteina B.",
     "suggerimenti_trucchi": "Ricorda le due trasformazioni principali dell'editing dell'RNA: A→I e C→U.",
     "argomento_approfondimento": "Trascrizione: deaminazione nell’editing dell’RNA"
   },
@@ -3446,7 +3446,7 @@
     ],
     "risposta_esatta": "e) Modula la traduzione e la stabilità di specifici mRNA",
     "spiegazione_esatta": "Il miRNA è un piccolo RNA non codificante che regola l'espressione genica legandosi a sequenze complementari o parzialmente complementari degli mRNA e riducendone la traduzione o favorendone la degradazione.",
-    "spiegazione_integrativa": "Il siRNA è invece indicato come RNA a doppio filamento di circa 23 nucleotidi che sopprime selettivamente l’espressione di alcuni geni inattivando gli mRNA.",
+    "spiegazione_integrativa": "Il siRNA è invece un RNA a doppio filamento di circa 23 nucleotidi che sopprime selettivamente l’espressione di alcuni geni inattivando gli mRNA.",
     "suggerimenti_trucchi": "MiRNA: singolo filamento, 21–22 nucleotidi; siRNA: doppio filamento, circa 23 nucleotidi.",
     "argomento_approfondimento": "RNA regolatori: miRNA"
   },
@@ -3514,7 +3514,7 @@
     ],
     "risposta_esatta": "e) Indicano il compartimento di destinazione della proteina",
     "spiegazione_esatta": "Le sequenze segnale presenti nella proteina neosintetizzata possono essere riconosciute da recettori e fattori di smistamento, che la indirizzano verso il compartimento cellulare appropriato.",
-    "spiegazione_integrativa": "Menziona inoltre segnali di degradazione che indirizzano le proteine al proteasoma.",
+    "spiegazione_integrativa": "Esistono anche segnali di degradazione, che indirizzano le proteine al proteasoma.",
     "suggerimenti_trucchi": "N-terminale = segnale indicato per l’indirizzamento nel sistema endomembranoso; esistono anche segnali per nucleo e proteasoma.",
     "argomento_approfondimento": "Traduzione: smistamento delle proteine"
   },
@@ -3718,7 +3718,7 @@
     ],
     "risposta_esatta": "a) PHA, blocco in metafase con colchicina, fissazione e bandeggio",
     "spiegazione_esatta": "Per preparare il cariotipo, i linfociti T vengono stimolati con fitoemoagglutinina (PHA), arrestati in metafase con colchicina, fissati, sottoposti a bandeggio e osservati al microscopio.",
-    "spiegazione_integrativa": "Specificano che il cariotipo può essere effettuato sui linfociti T del sangue di un individuo adulto o su cellule fetali ottenute mediante villocentesi o amniocentesi.",
+    "spiegazione_integrativa": "Il cariotipo può essere studiato sui linfociti T del sangue di un individuo adulto o su cellule fetali ottenute mediante villocentesi o amniocentesi.",
     "suggerimenti_trucchi": "Memorizza la sequenza: stimolazione con PHA → arresto in metafase con colchicina → fissazione → bandeggio → osservazione.",
     "argomento_approfondimento": "Cariotipo: preparazione del campione"
   },
@@ -3786,7 +3786,7 @@
     ],
     "risposta_esatta": "b) Dal 1° al 5° giorno",
     "spiegazione_esatta": "In un ciclo convenzionale di circa 28 giorni, la fase mestruale si colloca generalmente nei primi giorni del ciclo, indicativamente dal 1° al 5° giorno, e comporta l'eliminazione dello strato funzionale dell'endometrio.",
-    "spiegazione_integrativa": "La fase mestruale appartiene al ciclo uterino/mestruale. Il ciclo ovarico si descrive invece con fase follicolare, ovulazione e fase luteinica. tratta insieme i due cicli: per questo è importante attribuire correttamente ciascun nome alla sua sequenza.",
+    "spiegazione_integrativa": "La fase mestruale appartiene al ciclo uterino/mestruale. Il ciclo ovarico si descrive invece con fase follicolare, ovulazione e fase luteinica. I due cicli sono sincronizzati, ma le loro fasi hanno nomi diversi.",
     "suggerimenti_trucchi": "Ciclo uterino: mestruale → proliferativa → secretiva. Ciclo ovarico: follicolare → ovulazione → luteinica.",
     "argomento_approfondimento": "Ciclo ovarico e mestruale: fase mestruale"
   },
@@ -3837,7 +3837,7 @@
     ],
     "risposta_esatta": "c) Il numero di protoni presenti nel nucleo",
     "spiegazione_esatta": "Il numero atomico corrisponde al numero di protoni presenti nel nucleo dell’atomo.",
-    "spiegazione_integrativa": "Riporta anche che il numero atomico è pari al numero di elettroni; distingue questo dato dal numero di elettroni di valenza, coinvolti nella formazione dei legami chimici.",
+    "spiegazione_integrativa": "Nell'atomo neutro coincide con il numero totale di elettroni. Gli elettroni di valenza sono invece solo quelli del livello più esterno, coinvolti nella formazione dei legami chimici.",
     "suggerimenti_trucchi": "Numero atomico = protoni; in un atomo neutro = anche elettroni.",
     "argomento_approfondimento": "Dall’atomo alle biomolecole: numero atomico"
   },
@@ -4041,7 +4041,7 @@
     ],
     "risposta_esatta": "c) Riducono i superavvolgimenti del DNA davanti alla forcella",
     "spiegazione_esatta": "Le topoisomerasi risolvono i superavvolgimenti o topoisomeri che si creano nella regione adiacente a quella via via srotolata della doppia elica.",
-    "spiegazione_integrativa": "Distingue la topoisomerasi I, che opera tagli a singolo filamento, dalla topoisomerasi II, che opera tagli a doppio filamento.",
+    "spiegazione_integrativa": "La topoisomerasi I taglia un solo filamento, la topoisomerasi II li taglia entrambi.",
     "suggerimenti_trucchi": "Topoisomerasi I = taglio a singolo filamento; topoisomerasi II = taglio a doppio filamento.",
     "argomento_approfondimento": "Replicazione: topoisomerasi I e II"
   },
@@ -4065,19 +4065,19 @@
   {
     "id_domanda": 240,
     "materia": "BIOLOGIA APPLICATA E GENETICA",
-    "testo_domanda": "Durante la trascrizione, la RNA polimerasi:",
+    "testo_domanda": "A differenza della DNA polimerasi, la RNA polimerasi:",
     "opzioni": [
-      "a) Sintetizza RNA in direzione 3′→5′ e richiede un primer",
-      "b) Legge lo stampo 5′→3′ e sintetizza RNA 3′→5′",
-      "c) Sintetizza DNA in direzione 5′→3′ a partire da un innesco di RNA",
-      "d) Sintetizza RNA 5′→3′ sullo stampo 3′→5′, senza primer",
-      "e) Aggiunge nucleotidi soltanto al gruppo –OH del carbonio 2′"
+      "a) allunga la catena in direzione 3'→5'",
+      "b) utilizza uno stampo di proteine",
+      "c) corregge gli errori con la telomerasi",
+      "d) può iniziare una catena senza innesco",
+      "e) incorpora desossiribonucleotidi"
     ],
-    "risposta_esatta": "d) Sintetizza RNA 5′→3′ sullo stampo 3′→5′, senza primer",
-    "spiegazione_esatta": "La RNA polimerasi sintetizza RNA in direzione 5′→3′ leggendo il filamento stampo di DNA in direzione 3′→5′. A differenza della DNA polimerasi, non necessita di un primer.",
-    "spiegazione_integrativa": "Le RNA polimerasi sono descritte come enzimi DNA-dipendenti che utilizzano ribonucleosidi trifosfato.",
-    "suggerimenti_trucchi": "RNA polimerasi: sintetizza 5’→3’, legge lo stampo 3’→5’, senza primer.",
-    "argomento_approfondimento": "Trascrizione: attività della RNA polimerasi"
+    "risposta_esatta": "d) può iniziare una catena senza innesco",
+    "spiegazione_esatta": "La RNA polimerasi può unire i primi due nucleotidi e cominciare una catena da zero. La DNA polimerasi ha bisogno di un innesco con un'estremità 3'-OH libera.",
+    "spiegazione_integrativa": "Entrambe sintetizzano in direzione 5'→3' e usano uno stampo di DNA. La RNA polimerasi incorpora ribonucleotidi.",
+    "suggerimenti_trucchi": "Per questo l'innesco della replicazione è fatto di RNA: lo sintetizza una RNA polimerasi, la primasi.",
+    "argomento_approfondimento": "Trascrizione: RNA polimerasi e innesco"
   },
   {
     "id_domanda": 241,
@@ -4126,7 +4126,7 @@
     ],
     "risposta_esatta": "a) La corretta replicazione del DNA e l'assenza di danni prima della mitosi",
     "spiegazione_esatta": "Il checkpoint G2/M controlla che la replicazione del DNA sia completata e che non siano presenti danni incompatibili con l'ingresso in mitosi.",
-    "spiegazione_integrativa": "Richiama il coinvolgimento di p53. La risposta conserva il contenuto centrale del checkpoint: integrità del DNA e completamento della replicazione prima della mitosi. p53 partecipa alla risposta al danno, ma non è l’unico elemento della rete di controllo.",
+    "spiegazione_integrativa": "La proteina p53 partecipa alla risposta al danno, ma non è l’unico elemento della rete di controllo.",
     "suggerimenti_trucchi": "Per: G2/M = controllo del DNA e della preparazione mitotica; p53 è menzionata, ma il circuito comprende anche ATM/ATR–Chk1/Chk2–Cdc25–CDK1.",
     "argomento_approfondimento": "Ciclo cellulare: checkpoint G2/M"
   },
@@ -4771,7 +4771,7 @@
       "e) B"
     ],
     "risposta_esatta": "a) D",
-    "spiegazione_esatta": "Il sistema Rh considerato nel corso fa riferimento alla presenza o assenza dell'antigene D sulla membrana dei globuli rossi.",
+    "spiegazione_esatta": "Il sistema Rh si basa sulla presenza o assenza dell'antigene D sulla membrana dei globuli rossi.",
     "spiegazione_integrativa": "L'antigene D è distinto dagli antigeni A e B del sistema AB0.",
     "suggerimenti_trucchi": "Rh positivo significa presenza dell'antigene D.",
     "argomento_approfondimento": "Sistema Rh"
@@ -5451,7 +5451,7 @@
       "e) bacilli, plasmidi e capsidi"
     ],
     "risposta_esatta": "a) cocchi, bastoncelli e spirali",
-    "spiegazione_esatta": "La classificazione morfologica riportata distingue batteri di forma rotondeggiante (cocchi), allungata (bastoncelli) e spiralata (spirali).",
+    "spiegazione_esatta": "La classificazione morfologica distingue batteri di forma rotondeggiante (cocchi), allungata (bastoncelli) e spiralata (spirali).",
     "spiegazione_integrativa": "La classificazione riguarda la forma cellulare e non le strutture di movimento o il materiale genetico.",
     "suggerimenti_trucchi": "Cocchi: rotondeggianti; bastoncelli: allungati; spirali: spiralati.",
     "argomento_approfondimento": "Morfologia batterica"
@@ -6105,7 +6105,7 @@
   {
     "id_domanda": 360,
     "materia": "BIOLOGIA APPLICATA E GENETICA",
-    "testo_domanda": "La sostituzione del codone AAG con TAG, indicata come esempio di beta-talassemia β⁰, è una mutazione:",
+    "testo_domanda": "La sostituzione del codone AAG con TAG, responsabile di una forma di beta-talassemia β⁰, è una mutazione:",
     "opzioni": [
       "a) non senso, perché introduce un codone di stop",
       "b) silente, perché mantiene lo stesso amminoacido",
