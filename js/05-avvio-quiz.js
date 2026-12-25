@@ -17,7 +17,6 @@ function buildSetupSubjectChecklist() {
     const col=SUBJ_COLOR[s];
     const btn=document.createElement('button');
     btn.className='qspill'; btn.dataset.subj=s;
-    btn.dataset.col=col;
     btn.textContent=SUBJ_SHORT[s];
     btn.style.setProperty('--qspill-col', col);
     pillsHost.appendChild(btn);
@@ -32,8 +31,8 @@ function buildSetupSubjectChecklist() {
     const col=SUBJ_COLOR[s];
     return `<label class="subj-check-row${cnt?'':' subj-check-disabled'}" style="color:${col}">
       <input type="checkbox" value="${esc(s)}" ${cnt?'checked':''} ${!cnt?'disabled':''}>
-      <span class="subj-check-box"><span class="subj-check-mark">✓</span></span>
-      <span class="subj-check-name">${esc(s)}</span>
+      <span class="subj-check-box">${_si('check', 13)}</span>
+      <span class="subj-check-name">${esc(subjName(s))}</span>
       <span class="subj-check-cnt" id="cnt_${esc(s.replace(/\s/g,'_'))}">${cnt}</span>
     </label>`;
   }).join('');
@@ -56,8 +55,8 @@ function buildSetupSubjectChecklist() {
       const col=SUBJ_COLOR[s];
       return `<label class="subj-check-row" style="color:${col}">
         <input type="checkbox" class="fc-subj-cb" value="${esc(s)}" ${cnt?'checked':''} ${!cnt?'disabled':''}>
-        <span class="subj-check-box"><span class="subj-check-mark">✓</span></span>
-        <span class="subj-check-name" style="font-size:.8rem">${esc(s)}</span>
+        <span class="subj-check-box">${_si('check', 13)}</span>
+        <span class="subj-check-name">${esc(subjName(s))}</span>
       </label>`;
     }).join('');
     fc.addEventListener('change',()=>{ renderChapterBox('fc'); checkFcReady(); });
@@ -111,6 +110,8 @@ function buildPool(subjects, status, scope) {
 }
 function refreshSetupCounts() {
   renderChapterBox('setup'); // dipende dalle materie spuntate e dal tipo di domande
+  const slider = el('qtySlider'); // la parte percorsa della barra si colora da CSS
+  slider.style.setProperty('--p', `${(slider.value - slider.min) / (slider.max - slider.min) * 100}%`);
   const sels   = getSelectedSubjects();
   const status = getStatusFilter();
 
@@ -294,14 +295,14 @@ function startCustomQuiz() {
   if (!pool.length){ toast('Nessuna domanda disponibile','warning'); return; }
   launchQuiz(weightedSample(pool,qty),
     el('optShuffle').checked, el('optShuffleOpts').checked,
-    el('optTimer').checked, false);
+    el('optTimer').checked, false, status === 'wrong' ? 'wrong' : 'custom');
 }
 /* Prova d'esame da EXAM_SIZE domande, divise in proporzione tra le materie e, in
    ogni materia, tra i capitoli. */
 function startExamSimulation() {
   if (!S.db.length) { toast('Carica prima un database di domande','error'); return; }
   const target = Math.min(EXAM_SIZE, S.db.length);
-  if (target < EXAM_SIZE) toast(`⚠️ Database ridotto: simulazione da ${target} domande`,'warning',5000);
+  if (target < EXAM_SIZE) toast(`Database ridotto: simulazione da ${target} domande`,'warning',5000);
   const quotas = allocateProportional(target, getDbComposition());
   const sample = [];
   Object.entries(quotas).forEach(([s, n]) => {
@@ -320,7 +321,7 @@ function retryWrongFromSession(wrongIds) {
   if (!pool.length){ toast('Nessun errore da ripetere','info'); return; }
   S.sessionGoal = null; // nessun obiettivo % su retry
   S._isRetrySession = true; // flag per banner in results
-  launchQuiz(pool,true,true,true,false);
+  launchQuiz(pool,true,true,true,false,'wrong');
 }
 
 /* Adattivo: le domande vengono dalle aree con più margine (capitoli o, se una materia
@@ -391,7 +392,7 @@ function startOptimalSession() {
     combined.push(q);
   }
   if (!combined.length) {
-    toast('Nessuna priorità rilevata al momento — tutto in ordine! 🎉', 'success', 3000);
+    toast('Niente da ripassare adesso: sei in pari.', 'success', 3000);
     return;
   }
   const cap = newPool.length ? 40 : 30;
@@ -399,8 +400,7 @@ function startOptimalSession() {
   const capped = combined.length > cap
     ? [...newPool, ...shuffle(combined.filter(q => !newPool.includes(q)))].slice(0, cap)
     : combined;
-  const parts = newPool.length ? `ripetizioni + ${newPool.length} nuove verso l'esame + priorità` : 'ripetizioni + priorità + misconcezioni';
-  toast(`✨ Sessione Ottimale — ${capped.length} domande (${parts})`, 'info', 3400);
+  toast(`${_plural(capped.length, 'domanda', 'domande')}: ripassi in scadenza${newPool.length ? `, ${_plural(newPool.length, 'nuova', 'nuove')}` : ''} e capitoli deboli`, 'info', 3400);
   launchQuiz(capped, true, true, false, false);
 }
 
@@ -417,10 +417,11 @@ function startSpacedReview() {
     .sort((a, b) => S.spaced[String(a.id_domanda)].nextReview - S.spaced[String(b.id_domanda)].nextReview)
     .slice(0, SPACED_SESSION_MAX);
   toast(`Ripetizione spaziata: ${pool.length} domande${all.length > pool.length ? ` su ${all.length} da ripassare` : ''}`, 'info', 3000);
-  launchQuiz(pool, true, true, false, false);
+  launchQuiz(pool, true, true, false, false, 'spaced');
 }
-function launchQuiz(rawQ, doShQ, doShO, useTimer, official) {
-  S.quiz.active=true; S.quiz.official=official;
+/* kind: 'custom', 'wrong' o 'spaced'. Resta nella sessione salvata e serve ai traguardi. */
+function launchQuiz(rawQ, doShQ, doShO, useTimer, official, kind = '') {
+  S.quiz.active=true; S.quiz.official=official; S.quiz.kind=kind;
   S.quiz.adaptive=!!S._adaptiveNext; S._adaptiveNext=false;
   // Leggi obiettivo sessione dal campo HTML (se presente e non è un retry)
   if (!S._isRetrySession) {
@@ -437,7 +438,7 @@ function launchQuiz(rawQ, doShQ, doShO, useTimer, official) {
   
   // Una domanda diventa «vista» solo quando si risponde o si omette (markSeen):
   // segnarle tutte all'avvio faceva sparire da «Mai viste» quelle mai lette.
-  S.quiz.answers=S.quiz.questions.map(q=>({id:q._id,chosen:null,correct:false,omitted:false,flagged:S.flagged.has(q._id),subject:q.materia||''}));
+  S.quiz.answers=S.quiz.questions.map(q=>({id:q._id,chosen:null,correct:false,omitted:false,flagged:S.flagged.has(q._id),wasFlagged:S.flagged.has(q._id),subject:q.materia||''}));
   S.answered=false; S.timer.enabled=useTimer;
   S.quiz.pauseMs = 0; // accumulatore ms in pausa (per speed tracking accurato)
   S.quiz.pauseTs = 0; // timestamp inizio pausa corrente
@@ -445,6 +446,5 @@ function launchQuiz(rawQ, doShQ, doShO, useTimer, official) {
   el('timerCardBig').style.display=useTimer?'':'none';
   navigateTo('quiz');
   renderQuestion();
-  toast(official?`🎓 Simulazione d'esame — ${S.quiz.questions.length} domande, in bocca al lupo!`:`🚀 Quiz avviato — ${S.quiz.questions.length} domande`,'success',3200);
 }
 

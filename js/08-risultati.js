@@ -8,24 +8,19 @@ function renderResults(sess) {
   const answered = sess.correct + sess.wrong;
   const pct = sess.total > 0 ? Math.round(sess.correct / sess.total * 100) : 0;
   const precision = answered > 0 ? Math.round(sess.correct / answered * 100) : null;
-  let grade = 'D', verdict = 'Continua a studiare';
-  if (pct >= 90)      { grade = 'A'; verdict = 'Eccellente, preparazione solida'; }
-  else if (pct >= 70) { grade = 'B'; verdict = 'Molto bene, sei sulla strada giusta'; }
-  else if (pct >= 50) { grade = 'C'; verdict = 'Discreto: ripassa le lacune'; }
+  let verdict = pct >= 90 ? 'Ottimo risultato' : pct >= 70 ? 'Buon risultato' : pct >= PASS_PCT ? 'Sopra la sufficienza' : 'Sotto la sufficienza';
   const retry = !!S._isRetrySession;
   S._isRetrySession = false; // il banner di recupero vale una sola volta
 
   // Intestazione: tipo di sessione, verdetto, riepilogo in una riga
-  const kind = sess.official ? "Simulazione d'esame" : retry ? 'Sessione di recupero' : 'Quiz';
+  const kind = sess.official ? "Simulazione d’esame" : retry ? 'Sessione di recupero' : 'Quiz';
   el('resEyebrow').textContent = `${kind} · ${sess.total} domande`;
   if (sess.official) {
     const v = sessVoto30(sess);
     verdict = pct >= 98 ? '30 e lode' : v >= PASS_GRADE ? 'Esame superato' : 'Esame non superato';
   }
   el('scoreVerdict').textContent = verdict;
-  el('resSub').textContent = `${sess.correct} corrette, ${sess.wrong} errate, ${sess.omitted} omesse`;
-  el('gradeLetter').textContent = grade;
-  el('gradeLetter').className = `res-grade g${grade}`;
+  el('resSub').textContent = `${_plural(sess.correct, 'giusta', 'giuste')}, ${_plural(sess.wrong, 'sbagliata', 'sbagliate')}, ${sess.omitted} senza risposta`;
 
   // Punteggio principale: voto in trentesimi per la simulazione, punti per il quiz libero
   const unit = el('resScoreUnit');
@@ -84,13 +79,14 @@ function renderResults(sess) {
   const tile = (cls, icon, val, lbl) =>
     `<div class="res-stat ${cls}"><span class="res-stat-icon">${_si(icon, 16)}</span><span class="res-stat-val">${val}</span><span class="res-stat-lbl">${lbl}</span></div>`;
   el('scoreTiles').innerHTML = [
-    // Corrette, errate e omesse sono già nel riepilogo in alto
+    // Giuste, sbagliate e senza risposta sono già nel riepilogo in alto
     answered < sess.total && tile('', 'chart-bar', precision === null ? '—' : precision + '\u202F%', 'Precisione sulle risposte date'),
     recovered > 0 && tile('is-ok', 'check-circle', recovered, recovered === 1 ? 'Domanda uscita dagli errori' : 'Domande uscite dagli errori'),
     tile('',        'clock',        fmtTime(sess.elapsed), 'Tempo totale'),
-    tile('',        'timer-fill',   avgS === null ? '—' : avgS + ' s', 'Tempo medio per risposta'),
+    tile('',        'timer',   avgS === null ? '—' : avgS + '\u202Fs', 'Tempo medio per risposta'),
   ].filter(Boolean).join('');
 
+  el('btnRetryWrong').hidden = !sess.wrong;
   renderResultAreas();
 
   renderReviewList('all');
@@ -112,6 +108,7 @@ function renderResults(sess) {
 function renderResultAreas() {
   const areas = new Map();
   S.quiz.answers.forEach((a, i) => {
+    if (a.chosen === null && !a.omitted) return; // mai arrivati a leggerla: non dice nulla sul capitolo
     const q = S.quiz.questions[i], c = chapterOf(q._id, q.materia);
     const key = c ? c.key : q.materia;
     if (!areas.has(key)) areas.set(key, { key, c, subj: q.materia, total: 0, ok: 0 });
@@ -124,12 +121,12 @@ function renderResultAreas() {
   const good = all.filter(r => r.ok === r.total).sort((x, y) => (order.get(x.key) ?? 99) - (order.get(y.key) ?? 99));
   el('resAreasTitle').textContent = bad.length ? 'Dove ripassare' : 'Nessun errore';
   el('resSubjects').innerHTML = bad.map(r => {
-    const p = Math.round(r.ok / r.total * 100), name = r.c ? chapterName(r.c) : r.subj;
-    return `<div class="res-subj" style="--c:${SUBJ_COLOR[r.subj] || 'var(--accent)'}">
+    const p = Math.round(r.ok / r.total * 100), name = r.c ? chapterName(r.c) : subjName(r.subj);
+    return `<div class="res-subj">
       <span class="res-subj-name">${esc(name)}</span>
       <span class="res-subj-bar"><span style="width:${p}%"></span></span>
       <span class="res-subj-val">${r.ok}/${r.total}</span>
-      ${r.c ? `<button type="button" class="btn btn-ghost btn-sm" data-chapter="${esc(r.key)}" aria-label="Ripassa ${esc(name)}">Ripassa</button>` : `<span class="res-subj-pct">${p}\u202F%</span>`}
+      ${r.c ? `<button type="button" class="btn btn-tint btn-sm" data-chapter="${esc(r.key)}" aria-label="Ripassa ${esc(name)}">Ripassa</button>` : `<span class="res-subj-pct">${p}\u202F%</span>`}
     </div>`;
   }).join('') + (good.length ? `<p class="res-areas-ok">${_si('check-circle', 16)}<span>Senza errori: ${good.map(r => esc(short(r))).join(', ')}</span></p>` : '');
   const host = el('resSubjects');
@@ -140,26 +137,26 @@ function renderResultAreas() {
 }
 function renderReviewList(filter) {
   const list = el('reviewList');
-  // Prima gli errori, poi le omesse: sono le domande da rileggere
+  // Prima gli errori, poi quelle senza risposta: sono le domande da rileggere
   const rank = a => a.correct ? 2 : a.chosen ? 0 : 1;
   let items = S.quiz.answers.map((a,i) => ({a, q:S.quiz.questions[i]})).sort((x, y) => rank(x.a) - rank(y.a));
-  if (filter==='wrong')   items = items.filter(x => x.a.chosen&&!x.a.correct&&!x.a.omitted);
+  if (filter==='wrong')   items = items.filter(x => x.a.chosen && !x.a.correct);
   if (filter==='correct') items = items.filter(x => x.a.correct);
-  if (filter==='omitted') items = items.filter(x => x.a.omitted);
-  if (!items.length) { list.innerHTML=emptyState('list-dashes', 'Nessuna domanda in questa categoria'); return; }
+  if (filter==='omitted') items = items.filter(x => x.a.chosen === null);
+  if (!items.length) { list.innerHTML=emptyState('list-bullets', 'Nessuna domanda in questa categoria'); return; }
   list.innerHTML = items.map(({a, q}) => {
-    const cls = a.correct ? 'ri-correct' : a.omitted ? 'ri-omitted' : 'ri-wrong';
+    const cls = a.correct ? 'ri-correct' : a.chosen === null ? 'ri-blank' : 'ri-wrong';
     const txt = q.testo_domanda || q.domanda || '';
     return `<div class="review-item ${cls}">
       <div class="review-item-head">
         <span class="review-status-dot"></span>
         <span class="review-q-text">${esc(txt)}</span>
-        <span class="review-expand">▼</span>
+        <span class="review-expand">${_si('caret-down', 14)}</span>
       </div>
       <div class="review-body">
-        <p class="review-correct-ans"><span class="no-print">✅ </span>Risposta: ${esc(q._opts ? resolveCorrectFormatted(q) : stripLetter(q.risposta_esatta||'—'))}</p>
-        ${a.chosen&&!a.correct?`<p class="review-your-ans"><span class="no-print">❌ </span>Tua risposta: ${esc(a.chosen||'—')}</p>`:''}
-        ${a.omitted?`<p class="review-your-ans"><span class="no-print">⊘ </span>Omessa</p>`:''}
+        <p class="review-correct-ans">Risposta esatta: ${esc(q._opts ? resolveCorrectFormatted(q) : stripLetter(q.risposta_esatta||'—'))}</p>
+        ${a.chosen&&!a.correct?`<p class="review-your-ans">La tua risposta: ${esc(a.chosen||'—')}</p>`:''}
+        ${a.chosen === null ? `<p class="review-none">${a.timedOut ? 'Tempo scaduto' : a.omitted ? 'Domanda omessa' : 'Senza risposta'}</p>` : ''}
         <p class="review-exp">${esc(q.spiegazione_esatta||q.spiegazione||'')}</p>
         ${q.spiegazione_integrativa ? `<p class="review-extra">${esc(q.spiegazione_integrativa)}</p>` : ''}
       </div>
@@ -210,7 +207,7 @@ function _timerTick() {
     if (S.quiz.active && !S.answered) {
       S.quiz.answers[S.quiz.idx].timedOut = true;
       omitQuestion();
-      toast('⏱ Tempo scaduto: domanda registrata come omessa', 'warning', 2600);
+      toast('Tempo scaduto: domanda registrata come omessa', 'warning', 2600);
     }
   }
 }
@@ -228,9 +225,7 @@ function timerToggle() {
   }
 }
 function setTimerIcons(playing) {
-  const pauseSVG='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>';
-  const playSVG='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.6v14.8a1 1 0 0 0 1.5.86l12.4-7.4a1 1 0 0 0 0-1.72L7.5 3.74A1 1 0 0 0 6 4.6"/></svg>';
-  el('btnTimerPlay2').innerHTML=playing?pauseSVG:playSVG;
+  el('btnTimerPlay2').innerHTML = _si(playing ? 'pause-fill' : 'play-fill', 15);
 }
 function updateGauge() {
   const pct=S.timer.remaining/QUESTION_TIME_S;
@@ -243,32 +238,30 @@ function updateGauge() {
 /* ── RICERCA GLOBALE ─────────────────────────────────────────── */
 let _searchTimeout = null;
 function openGlobalSearch() {
-  const modal = el('modalGlobalSearch');
-  if (!modal) return;
-  modal.classList.remove('hidden');
-  setTimeout(() => el('globalSearchInput')?.focus(), 80);
+  openDialog('modalGlobalSearch');
   el('globalSearchInput').value = '';
-  el('globalSearchResults').innerHTML = '<p class="empty-state" style="padding:2rem">Inizia a digitare per cercare...</p>';
+  runGlobalSearch('');
+  el('globalSearchInput').focus();
 }
 function runGlobalSearch(query) {
   const host = el('globalSearchResults');
   if (!query.trim()) {
-    host.innerHTML = '<p class="empty-state" style="padding:2rem">Inizia a digitare per cercare...</p>';
+    host.innerHTML = '<p class="search-empty">Scrivi una parola: cerco nelle domande, nelle risposte e negli argomenti.</p>';
     return;
   }
   const q = query.toLowerCase();
   const results = S.db.filter(d =>
     (d.testo_domanda||d.domanda||'').toLowerCase().includes(q) ||
     (d.risposta_esatta||'').toLowerCase().includes(q) ||
+    (d.argomento_approfondimento||d.argomento||'').toLowerCase().includes(q) ||
     (d.materia||'').toLowerCase().includes(q)
   ).slice(0, 40);
 
   if (!results.length) {
-    host.innerHTML = `<p class="empty-state" style="padding:2rem">Nessun risultato per "<strong>${esc(query)}</strong>"</p>`;
+    host.innerHTML = `<p class="search-empty">Nessun risultato per «${esc(query)}»</p>`;
     return;
   }
   host.innerHTML = results.map(d => {
-    const col = SUBJ_COLOR[d.materia] || '#888';
     const rawTxt = d.testo_domanda || d.domanda || '';
     // SICUREZZA: escape HTML del testo PRIMA di applicare il markup highlight.
     // Senza questo, testo contenente < > & potrebbe rompere il DOM o iniettare tag.
@@ -279,13 +272,13 @@ function runGlobalSearch(query) {
     const isFlagged = S.flagged.has(String(d.id_domanda));
     return `<div class="search-result-item">
       <div class="search-result-head">
-        <span class="err-subj-pill" style="background:${hexRgba(col,.12)};border:1px solid ${hexRgba(col,.28)};color:${col}">${esc(d.materia||'')}</span>
-        ${hasError  ? '<span class="search-tag tag-err">✗ Errore</span>' : ''}
-        ${isFlagged ? '<span class="search-tag tag-flag">🚩</span>' : ''}
-        ${hasNote   ? '<span class="search-tag tag-note">📝</span>' : ''}
+        <span class="search-where">${esc([SUBJECTS.length > 1 || !chapterOf(d.id_domanda, d.materia) ? subjName(d.materia || '') : '', chapterOf(d.id_domanda, d.materia) ? chapterName(chapterOf(d.id_domanda, d.materia)) : ''].filter(Boolean).join(' · '))}</span>
+        ${hasError  ? '<span class="search-tag tag-err">Errore</span>' : ''}
+        ${isFlagged ? '<span class="search-tag tag-flag">Segnata</span>' : ''}
+        ${hasNote   ? '<span class="search-tag tag-note">Nota</span>' : ''}
       </div>
       <p class="search-result-text">${hi}</p>
-      <p class="search-result-ans">✅ ${esc(stripLetter(d.risposta_esatta||''))}</p>
+      <p class="search-result-ans">${_si('check-circle-fill', 15)} ${esc(stripLetter(d.risposta_esatta||''))}</p>
     </div>`;
   }).join('');
 }
@@ -303,15 +296,16 @@ function renderStats() {
   const memModel = fitPersonalStability();
   const memLoggedCount = S.reviewLog.filter(r => r.gap > 0).length;
   const memCard = memModel
-    ? [`~${memModel.stability.toFixed(1)}gg`, 'Memoria personale', 'brain']
-    : [`${memLoggedCount}/${MIN_REVIEWS_FOR_MODEL}`, 'Memoria in apprendimento', 'brain'];
+    ? [`${memModel.stability.toFixed(1).replace('.', ',')} gg`, 'durata del ricordo']
+    : [`${memLoggedCount}/${MIN_REVIEWS_FOR_MODEL}`, 'ripassi per stimare la memoria'];
   el('globalMetricsGrid').innerHTML=[
-    [totalQ,            'Domande fatte',    'books'         ],
-    [`${avgPct}\u202F%`,      'Media globale',    'chart-bar'     ],
-    [S.sessions.length, 'Sessioni totali',  'calendar-check'],
-    [S.streak.best,     'Serie record',    'fire'          ],
+    [totalQ.toLocaleString('it-IT'), 'domande fatte'],
+    [`${avgPct}\u202F%`, 'risposte giuste'],
+    [S.sessions.length, S.sessions.length === 1 ? 'sessione' : 'sessioni'],
+    [S.streak.cur, `giuste di fila, record ${S.streak.best}`],
+    [S.sessions.reduce((a, s) => a + (s.score || 0), 0).toLocaleString('it-IT', { maximumFractionDigits: 1 }), 'punti totali'],
     memCard,
-  ].map(([v,l,icon])=>`<div class="stat-metric-card"><div class="stat-metric-icon">${_si(icon, 20)}</div><div class="stat-metric-val">${v}</div><div class="stat-metric-lbl">${l}</div></div>`).join('');
+  ].map(([v,l])=>`<div class="stat-metric-card"><div class="stat-metric-val">${v}</div><div class="stat-metric-lbl">${l}</div></div>`).join('');
 
   renderTrendChart();
   renderSubjectBreakdown();
@@ -331,53 +325,56 @@ function renderStats() {
     el('btnResetAll').addEventListener('click', resetAll);
   }
 }
-function renderTrendChart() {
-  const canvas=el('trendCanvas');
-  const sessions=S.sessions.slice(-20);
-  if(!sessions.length) return;
-  const ctx=canvas.getContext('2d');
-  const W=canvas.offsetWidth||600, H=150;
-  canvas.width=W; canvas.height=H;
-  ctx.clearRect(0,0,W,H);
-  const pcts=sessions.map(s=>s.total>0?s.correct/s.total*100:0);
-  const padX=30, padY=14, iW=W-padX*2, iH=H-padY*2;
-  const pts=pcts.map((p,i)=>[padX+i/(pcts.length-1||1)*iW, padY+(1-p/100)*iH]);
-  // Colori dalla palette attiva (il canvas non legge le variabili CSS da solo)
-  const cv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const cAcc = cv('--accent'), cGrid = cv('--border-1'), cTxt = cv('--txt-3');
-  const cOk = cv('--green'), cMid = cv('--amber'), cKo = cv('--red'), cRim = cv('--bg-card');
-
-  // Grid
-  [0,25,50,75,100].forEach(v=>{
-    const y=padY+(1-v/100)*iH;
-    ctx.beginPath(); ctx.strokeStyle=cGrid; ctx.lineWidth=1;
-    ctx.moveTo(padX,y); ctx.lineTo(padX+iW,y); ctx.stroke();
-    ctx.fillStyle=cTxt; ctx.font=`9px ${cv('--mono')}`;
-    ctx.fillText(v+'\u202F%',0,y+4);
-  });
-
-  if(pts.length<2){
-    ctx.beginPath(); ctx.arc(pts[0][0],pts[0][1],5,0,Math.PI*2);
-    ctx.fillStyle=cAcc; ctx.fill(); return;
-  }
-  // Area
-  const grad=ctx.createLinearGradient(0,padY,0,padY+iH);
-  grad.addColorStop(0, cAcc + '38'); grad.addColorStop(1, cAcc + '00'); // token esadecimali #rrggbb + alfa
-  ctx.beginPath(); ctx.moveTo(pts[0][0],padY+iH);
-  pts.forEach(([x,y])=>ctx.lineTo(x,y));
-  ctx.lineTo(pts[pts.length-1][0],padY+iH);
-  ctx.closePath(); ctx.fillStyle=grad; ctx.fill();
-  // Line
-  ctx.beginPath(); ctx.strokeStyle=cAcc; ctx.lineWidth=2.2; ctx.lineJoin='round';
-  pts.forEach(([x,y],i)=>i===0?ctx.moveTo(x,y):ctx.lineTo(x,y)); ctx.stroke();
-  // Dots
-  pts.forEach(([x,y],i)=>{
-    ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2);
-    const p=pcts[i];
-    ctx.fillStyle=p>=70?cOk:p>=50?cMid:cKo; ctx.fill();
-    ctx.strokeStyle=cRim; ctx.lineWidth=1.5; ctx.stroke();
-  });
+/* Andamento delle ultime sessioni. È un SVG: resta nitido sugli schermi ad alta densità
+   e prende i colori dal tema, quindi non va ridisegnato quando si cambia palette. */
+const TREND_MAX = 20;
+const PASS_PCT = 60; // 18 su 30
+let _trendWidth = 0;
+function trendPath(pts) {
+  // curva monotòna (Fritsch-Carlson): passa dai punti senza inventare picchi
+  const n = pts.length, dx = [], m = [], t = [];
+  for (let i = 0; i < n - 1; i++) { dx[i] = pts[i + 1][0] - pts[i][0]; m[i] = (pts[i + 1][1] - pts[i][1]) / dx[i]; }
+  t[0] = m[0]; t[n - 1] = m[n - 2];
+  for (let i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : 2 * m[i - 1] * m[i] / (m[i - 1] + m[i]);
+  return pts.slice(1).reduce((d, [x, y], i) => {
+    const [px, py] = pts[i], h = dx[i] / 3;
+    return `${d}C${(px + h).toFixed(1)} ${(py + t[i] * h).toFixed(1)} ${(x - h).toFixed(1)} ${(y - t[i + 1] * h).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`;
+  }, `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`);
 }
+function renderTrendChart() {
+  const host = el('trendChart');
+  const sessions = S.sessions.filter(s => sessFaced(s) > 0).slice(-TREND_MAX);
+  if (!sessions.length) { host.innerHTML = emptyState('chart-line-up', 'Il grafico parte dalla prima sessione'); return; }
+  const W = _trendWidth = host.clientWidth || 600, H = 190;
+  const box = { l: 4, r: W - 46, t: 26, b: H - 30 };
+  const y = v => box.t + (1 - v / 100) * (box.b - box.t);
+  const pct = sessions.map(s => Math.round(s.correct / sessFaced(s) * 100));
+  const step = sessions.length > 1 ? (box.r - box.l - 16) / (sessions.length - 1) : 0;
+  const pts = pct.map((v, i) => [box.l + 8 + i * step, y(v)]);
+  const grid = [0, 100].map(v => `<line class="tr-grid" x1="${box.l}" x2="${box.r}" y1="${y(v)}" y2="${y(v)}"/><text class="tr-lbl" x="${box.r + 10}" y="${y(v) + 4}">${v}\u202F%</text>`).join('');
+  const pass = `<line class="tr-pass" x1="${box.l}" x2="${box.r}" y1="${y(PASS_PCT)}" y2="${y(PASS_PCT)}"/><text class="tr-lbl tr-lbl-pass" x="${box.r + 10}" y="${y(PASS_PCT) + 1}">18/30</text>`;
+  // sotto l'asse al massimo cinque date, sempre la prima e l'ultima
+  const every = Math.max(1, Math.ceil((sessions.length - 1) / (W < 460 ? 2 : 4)));
+  const end = fmtDay(sessions.at(-1).ts);
+  const marks = sessions.map((s, i) => i).filter(i => i === sessions.length - 1 || (i % every === 0 && sessions.length - 1 - i >= every * .6 && fmtDay(sessions[i].ts) !== end))
+    .filter((i, k, all) => k === 0 || fmtDay(sessions[i].ts) !== fmtDay(sessions[all[k - 1]].ts)); // più quiz nello stesso giorno: la data si scrive una volta
+  const dates = marks.map(i => `<text class="tr-lbl" x="${pts[i][0].toFixed(1)}" y="${H - 6}" text-anchor="${i === 0 ? 'start' : i === sessions.length - 1 && i > 0 ? 'end' : 'middle'}">${fmtDay(sessions[i].ts)}</text>`).join('');
+  const last = pts.length - 1;
+  const line = pts.length > 1 ? trendPath(pts) : '';
+  // il valore va dalla parte opposta alla curva, così non ci finisce sopra
+  const under = last > 0 && pts[last - 1][1] < pts[last][1] && pct[last] > 15;
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${_plural(sessions.length, 'sessione', 'sessioni')}: dalla prima all’ultima si passa dal ${pct[0]} al ${pct[last]} per cento di risposte giuste">
+    <defs><linearGradient id="trendFill" x1="0" x2="0" y1="0" y2="1"><stop class="tr-s0" offset="0"/><stop class="tr-s1" offset="1"/></linearGradient></defs>
+    ${grid}${line ? `<path d="${line}L${pts[last][0].toFixed(1)} ${box.b}L${pts[0][0].toFixed(1)} ${box.b}Z" fill="url(#trendFill)"/>` : ''}${pass}
+    ${line ? `<path class="tr-line" d="${line}"/>` : ''}
+    ${pts.map(([cx, cy], i) => `<circle class="tr-dot${i === last ? ' is-last' : ''}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${i === last ? 6 : 4}"><title>${fmtDay(sessions[i].ts)}: ${sessions[i].correct} giuste su ${sessFaced(sessions[i])}</title></circle>`).join('')}
+    <text class="tr-val" x="${pts[last][0].toFixed(1)}" y="${(pts[last][1] + (under ? 23 : -14)).toFixed(1)}" text-anchor="${pts.length > 1 ? 'end' : 'start'}">${pct[last]}\u202F%</text>
+    ${dates}</svg>`;
+}
+new ResizeObserver(([e]) => {
+  if (e.contentRect.width && Math.abs(e.contentRect.width - _trendWidth) > 1 && el('panel-stats').classList.contains('active')) renderTrendChart();
+}).observe(el('trendChart'));
+
 function renderSubjectBreakdown() {
   el('subjectBreakdown').innerHTML=SUBJECTS.map(s=>{
     const st=S.stats[s]||{total:0,correct:0,wrong:0};
@@ -385,16 +382,16 @@ function renderSubjectBreakdown() {
     const col=SUBJ_COLOR[s];
     const spd = S.speed[s];
     const avgSec = spd && spd.count > 0 ? Math.round(spd.totalMs / spd.count / 1000) : null;
-    const spdTxt = avgSec !== null ? `${avgSec}s` : '—';
+    const spdTxt = avgSec !== null ? `${avgSec}\u202Fs` : '—';
     return `<div class="sbr-row">
-      <span class="sbr-name" style="color:${col}">${esc(s)}</span>
+      <span class="sbr-name">${esc(subjName(s))}</span>
       <div class="sbr-bar-track"><div class="sbr-bar-fill" style="width:${pct}%;background:${col}"></div></div>
       <div class="sbr-stat-group">
-        <span class="sbr-stat" style="color:var(--txt-3)">${spdTxt}<span class="sbr-stat-lbl">⏱</span></span>
-        <span class="sbr-stat" style="color:${col}">${pct}\u202F%<span class="sbr-stat-lbl">corr.</span></span>
-        <span class="sbr-stat" style="color:var(--green)">${st.correct}<span class="sbr-stat-lbl">ok</span></span>
-        <span class="sbr-stat" style="color:var(--red)">${st.wrong||0}<span class="sbr-stat-lbl">err</span></span>
-        <span class="sbr-stat" style="color:var(--txt-3)">${st.total}<span class="sbr-stat-lbl">tot</span></span>
+        <span class="sbr-stat">${spdTxt}<span class="sbr-stat-lbl">tempo</span></span>
+        <span class="sbr-stat">${pct}\u202F%<span class="sbr-stat-lbl">esito</span></span>
+        <span class="sbr-stat" style="color:var(--green)">${st.correct}<span class="sbr-stat-lbl">giuste</span></span>
+        <span class="sbr-stat" style="color:var(--red)">${st.wrong||0}<span class="sbr-stat-lbl">errate</span></span>
+        <span class="sbr-stat">${st.total}<span class="sbr-stat-lbl">fatte</span></span>
       </div>
     </div>`;
   }).join('');

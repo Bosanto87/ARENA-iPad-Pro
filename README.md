@@ -28,4 +28,22 @@ cd prove && npm ci && npm test
 
 Aprire il sito in Safari, poi **Condividi → Aggiungi alla schermata Home**.
 
-Crediti e licenze dei font: `fonts/CREDITI_FONT.md`.
+Dopo un cambio di icona, iOS tiene quella vecchia sulla schermata Home. Non rimuovere l'app per aggiornarla:
+con l'app si cancellano anche i progressi. Prima usare **Statistiche → Esporta**.
+
+## Icone
+
+Le icone vengono da Phosphor (licenza MIT) e stanno in `icone.css`, file generato. Per usarne una nuova:
+
+1. Scegliere il nome su phosphoricons.com e scriverlo nel codice: `<svg class="ic ic-nome" …>` oppure `_si('nome', 16)`.
+2. Rigenerare il file:
+
+```
+npm i @phosphor-icons/core --prefix /tmp/ph
+node strumenti/icone.mjs /tmp/ph
+```
+
+## Crediti e licenze
+
+- Font: `fonts/CREDITI_FONT.md`
+- Icone: `icone/CREDITI_ICONE.md`

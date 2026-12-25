@@ -10,7 +10,7 @@ const USER_FONT_MAX = 2 * 1024 * 1024;
 let _userFaces = [];
 
 function setTextFont(name) {
-  document.documentElement.setAttribute('data-font', name === 'palette' ? 'palette' : 'dispense');
+  document.documentElement.setAttribute('data-font', ['palette', 'sistema'].includes(name) ? name : 'dispense');
   try { localStorage.setItem('fontPref', name); } catch (e) { /* preferenza solo per questa sessione */ }
   document.querySelectorAll('[data-font-opt]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.fontOpt === name)));
   requestAnimationFrame(moveDockIndicator); // i font cambiano larghezza alle voci

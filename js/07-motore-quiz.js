@@ -11,7 +11,7 @@ function _ensureFocusExitBtn() {
   _focusExitBtn = document.createElement('button');
   _focusExitBtn.id = 'focusModeExitBtn';
   _focusExitBtn.setAttribute('aria-label', 'Esci dalla modalità Focus');
-  _focusExitBtn.innerHTML = `${_si('eye-slash', 14)} Esci da Focus`;
+  _focusExitBtn.innerHTML = `${_si('corners-in', 16)} Esci da Focus`;
   _focusExitBtn.addEventListener('click', () => toggleFocusMode(false));
   document.body.appendChild(_focusExitBtn);
 }
@@ -20,15 +20,11 @@ function toggleFocusMode(force) {
   _focusActive = (force !== undefined) ? force : !_focusActive;
   document.body.classList.toggle('focus-mode', _focusActive);
   const btn = el('btnFocusMode');
-  if (btn) btn.innerHTML = _focusActive ? _si('eye-slash') : _si('eye');
+  if (btn) btn.innerHTML = _si(_focusActive ? 'corners-in' : 'corners-out', 18);
 
   // Floating exit pill — always reachable on mobile (no keyboard needed)
   _ensureFocusExitBtn();
   _focusExitBtn.classList.toggle('visible', _focusActive);
-
-  toast(_focusActive
-    ? '👁 Modalità Focus — tocca il pulsante in alto per uscire'
-    : '👁 Modalità Focus disattivata', 'info', 2200);
 }
 
 /* ── STAMPA RISULTATI ────────────────────────────────────────── */
@@ -50,41 +46,39 @@ function printResults() {
 
 
 
-function toggleDeepDive() {
-  const body=el('ddBody'), toggle=el('ddToggleBtn');
-  const open=body.hidden;
-  body.hidden=!open;
-  toggle.setAttribute('aria-expanded',open?'true':'false');
-}
-
-/* ── MINIMAP ─────────────────────────────────────────────────── */
+/* ── MAPPA DELLE DOMANDE ─────────────────────────────────────── */
+/* La striscia in alto mostra l'esito di ogni domanda; toccandola si apre la mappa
+   numerata (#quizMap), da cui si salta a una domanda qualsiasi. */
+const _ansState = a => a.correct ? 'correct' : a.omitted ? 'omitted' : a.chosen ? 'wrong' : '';
+const _mapClass = i => [_ansState(S.quiz.answers[i]), i === S.quiz.idx ? 'current' : '', S.quiz.answers[i].flagged ? 'flagged' : ''].filter(Boolean).join(' ');
 function renderMinimap() {
-  const map=el('qMinimap'); map.innerHTML='';
-  S.quiz.questions.forEach((_,i)=>{
-    const ans=S.quiz.answers[i];
-    const dot=document.createElement('button');
-    // Pulsanti in un gruppo, non voci di lista: il ruolo listitem su un <button> non è valido
-    dot.type='button'; dot.className='map-dot';
-    dot.setAttribute('aria-label',`Domanda ${i+1}`); dot.textContent=i+1;
-    if(i===S.quiz.idx)    { dot.classList.add('current'); dot.setAttribute('aria-current','step'); }
-    else if(ans.correct)  dot.classList.add('correct');
-    else if(ans.omitted)  dot.classList.add('omitted');
-    else if(ans.chosen)   dot.classList.add('wrong');
-    if(ans.flagged) dot.classList.add('flagged');
-    dot.addEventListener('click',()=>goToQ(i));
-    map.appendChild(dot);
-  });
+  const n = S.quiz.questions.length;
+  el('qStrip').innerHTML = S.quiz.questions.map((_, i) => `<i class="${_mapClass(i)}"></i>`).join('');
+  el('qStrip').classList.toggle('is-dense', n > 60);
+  // Pulsanti in un gruppo, non voci di lista: il ruolo listitem su un <button> non è valido
+  el('qMinimap').innerHTML = S.quiz.questions.map((_, i) =>
+    `<button type="button" class="map-dot ${_mapClass(i)}" data-q="${i}" aria-label="Domanda ${i + 1}"${i === S.quiz.idx ? ' aria-current="step"' : ''}>${i + 1}</button>`).join('');
 }
 function updateMapDot(idx) {
-  const dots=el('qMinimap').querySelectorAll('.map-dot');
-  const ans=S.quiz.answers[idx];
-  if(!dots[idx]) return;
-  dots[idx].classList.remove('current','correct','wrong','omitted');
-  if(ans.correct)       dots[idx].classList.add('correct');
-  else if(ans.omitted)  dots[idx].classList.add('omitted');
-  else if(ans.chosen)   dots[idx].classList.add('wrong');
-  dots[idx].classList.toggle('flagged',ans.flagged);
+  const dot = el('qMinimap').children[idx], bar = el('qStrip').children[idx];
+  if (!dot || !bar) return;
+  dot.className = `map-dot ${_mapClass(idx)}`;
+  bar.className = `${_mapClass(idx)}${_ansState(S.quiz.answers[idx]) ? ' just-now' : ''}`;
 }
+function toggleQuizMap(open = el('quizMap').hidden) {
+  el('quizMap').hidden = !open;
+  el('qStrip').setAttribute('aria-expanded', String(open));
+}
+function initQuizMap() {
+  el('qStrip').addEventListener('click', () => toggleQuizMap());
+  el('qMinimap').addEventListener('click', e => {
+    const b = e.target.closest('[data-q]');
+    if (b) { toggleQuizMap(false); goToQ(Number(b.dataset.q)); }
+  });
+  document.addEventListener('pointerdown', e => { if (!el('quizMap').hidden && !e.target.closest('.quiz-strip-wrap')) toggleQuizMap(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !el('quizMap').hidden) { toggleQuizMap(false); el('qStrip').focus(); } });
+}
+const fmtPoints = n => n.toLocaleString('it-IT', { maximumFractionDigits: 1 });
 const calcLiveScore=()=>S.quiz.answers.reduce((acc,a)=>acc+(a.correct?SCORE.correct:(a.chosen&&!a.correct&&!a.omitted?SCORE.wrong:0)),0);
 
 /* Distingue una MISCONCEZIONE (risposta rapida, data con sicurezza, sbagliata
@@ -126,6 +120,7 @@ function recordAnswer(q, ans) {
     
     // Esce dagli errori solo dopo due risposte giuste in giorni diversi (19-registro.js)
     ans.recovery = confirmError(id);
+    if (ans.recovery === 'done') S.stats.totalErrorsCleared = (S.stats.totalErrorsCleared || 0) + 1;
     S.omitted.delete(id);
   } 
   else if (ans.omitted) {
@@ -163,7 +158,6 @@ function recordAnswer(q, ans) {
   lsSet(LS.stats, S.stats); 
   lsSet(LS.wrong, S.wrong);
   updateErrorCount();
-  updateHUD();
 
   if (el('panel-errors')?.classList.contains('active')) {
     clearTimeout(recordAnswer._debounce);
@@ -296,7 +290,6 @@ function updateStreakAndBadges(correct) {
     checkBadge('streak30', S.streak.cur>=30);
     checkBadge('streak50', S.streak.cur>=50);
   } else S.streak.cur=0;
-  el('metricStreak').textContent=S.streak.cur;
   lsSet(LS.streak,S.streak);
 }
 function checkBadge(id,cond) {
@@ -335,15 +328,13 @@ function checkEndBadges(sess) {
   checkBadge('q2500', tot >= 2500);
   checkBadge('q5000', tot >= 5000);
   checkBadge('q10000', tot >= 10000);
-  checkBadge('marathon100', sess.total >= 100);
+  checkBadge('marathon100', sessFaced(sess) >= 100);
   checkBadge('seen500', S.seen.size >= 500);
   checkBadge('seen2000', S.seen.size >= 2000);
   checkBadge('halfway', S.seen.size >= (S.db.length / 2) && S.db.length > 100);
   checkBadge('completionist', S.seen.size >= S.db.length && S.db.length > 100);
 
-  const today = new Date().toDateString();
-  const todayQs = S.sessions.filter(s => new Date(s.ts).toDateString() === today).reduce((acc, s) => acc + s.total, 0);
-  checkBadge('dayMarathon', todayQs >= 100);
+  checkBadge('dayMarathon', answersByDay().get(_ymd(new Date())) >= 100);
 
   checkBadge('streak5',  S.streak.best >= 5);
   checkBadge('streak10', S.streak.best >= 10);
@@ -360,7 +351,7 @@ function checkEndBadges(sess) {
   const noOmit3Count = S.sessions.filter(s => s.omitted === 0 && s.total >= 20).length;
   checkBadge('noOmit3', noOmit3Count >= 3);
   
-  if (sess.type === 'wrong' && sess.wrong === 0 && sess.total >= 10 && Object.keys(S.wrong).length >= 10) checkBadge('redemption', true);
+  if (sess.type === 'wrong' && sess.correct === sess.total && sess.total >= 10) checkBadge('redemption', true);
   checkBadge('cleaner', Object.keys(S.wrong).length === 0 && (S.stats.totalErrorsCleared || 0) >= 20);
 
   if (sessCount >= 2) {
@@ -386,8 +377,9 @@ function checkEndBadges(sess) {
   checkBadge('archivist', notesCount >= 20);
   checkBadge('fcMaster', (S.stats.fcFlips || 0) >= 50);
 
-  if (sess.total >= 20 && sess.elapsed <= 480) checkBadge('speed', true);
-  if (sess.total >= 20 && sess.elapsed > 0 && (sess.elapsed / sess.total < 15)) checkBadge('speedster', true);
+  const faced = sessFaced(sess);
+  if (faced >= 20 && sess.elapsed <= 480) checkBadge('speed', true);
+  if (faced >= 20 && sess.elapsed > 0 && sess.elapsed / faced < 15) checkBadge('speedster', true);
   
   const h = new Date(sess.ts).getHours();
   if (h < 8) checkBadge('earlybird', true);
@@ -423,7 +415,7 @@ function checkEndBadges(sess) {
   checkBadge('founder', Object.keys(S.wrong).length === 0 && S.sessions.filter(s => (now - s.ts) < 5 * 86400000).length >= 5 && sessCount >= 10);
 }
 function showBadgePopup(def) {
-  el('badgePopupEmoji').textContent = def.emoji;
+  el('badgePopupIcon').innerHTML = badgeMedal(def);
   el('badgePopupName').textContent  = def.name;
   const descEl = el('badgePopupDesc');
   if (descEl) descEl.textContent = def.desc || '';
@@ -449,9 +441,14 @@ const SESSIONS_MAX = 5000;
 function endQuiz() {
   S.quiz.active=false; timerStop();
   const answers=S.quiz.answers;
+  // Nessuna risposta: non c'è una sessione da salvare né un risultato da mostrare
+  if (!answers.some(a=>a.chosen!==null || a.omitted)) { navigateTo('dashboard'); toast('Quiz chiuso senza risposte','info'); return; }
   const correct=answers.filter(a=>a.correct).length;
   const wrong=answers.filter(a=>a.chosen&&!a.correct&&!a.omitted).length;
-  const omitted=answers.filter(a=>a.omitted).length;
+  // Chi termina prima lascia domande senza risposta: valgono zero come le omesse. Contarle a parte
+  // faceva scattare «Perfezione» con metà quiz ancora da fare.
+  const omitted=answers.length-correct-wrong;
+  const blank=answers.filter(a=>a.chosen===null && !a.omitted).length; // mai raggiunte
   const total=answers.length;
   const score=correct*SCORE.correct+wrong*SCORE.wrong;
   const elapsed=Math.round((Date.now()-S.quiz.startTs)/1000);
@@ -465,7 +462,8 @@ function endQuiz() {
     if (a.correct) bySubjSess[a.subject].correct++;
   });
   const voto30 = total > 0 ? Math.round(correct / total * 300) / 10 : 0;
-  const sess = { ts:Date.now(), score, correct, wrong, omitted, total, elapsed, subjects, official:S.quiz.official, bySubj:bySubjSess, voto30 };
+  const sess = { ts:Date.now(), score, correct, wrong, omitted, total, elapsed, subjects, official:S.quiz.official, bySubj:bySubjSess, voto30,
+    blank, type:S.quiz.kind || '', flagsCount:answers.filter(a=>a.flagged && !a.wasFlagged).length };
   S.sessions.push(sess);
   // Storico praticamente illimitato: ogni sessione pesa ~200 byte, 5000 sessioni ≈ 1 MB.
   // Il vecchio tetto (100) faceva perdere giorni al calendario e alla serie.
@@ -529,7 +527,7 @@ function renderWeaknessClusters() {
   const clusters = computeWeaknessClusters();
   if (!clusters.length) {
     host.innerHTML = `<p class="weakness-cluster-empty">
-      Ancora nessuno schema emerso — servono più sessioni con più domande sbagliate insieme nella stessa sessione.
+      Ancora nessun gruppo: serve qualche altra sessione con più di un errore.
     </p>`;
     return;
   }
@@ -556,30 +554,27 @@ function renderCalibration() {
     const pct = Math.min(100, Math.round((n / 10) * 100));
     host.innerHTML = `
       <p class="weakness-cluster-empty" style="margin-bottom:.5rem">
-        Ancora troppo pochi dati — servono almeno 10 risposte con il livello di sicurezza dichiarato.
+        Servono almeno dieci risposte con il livello di sicurezza dichiarato.
       </p>
-      <div class="badge-tooltip-progress" style="margin:0">
-        <div class="badge-tooltip-progress-bar"><div class="badge-tooltip-progress-fill" style="width:${Math.max(4,pct)}%;background:var(--purple)"></div></div>
-        <span>${n}/10</span>
-      </div>`;
+      <p class="next-badge-prog"><span class="bar"><span style="width:${Math.max(4,pct)}%"></span></span>${n} di 10</p>`;
     return;
   }
   const overconfidentNote = c.overconfident > 0
-    ? `<li>Sicuro ma sbagliato: <strong>${c.overconfident}</strong> volte — il segnale più utile: dove ti fidi troppo</li>`
-    : `<li>Nessun caso di eccessiva sicurezza fin qui — ottimo segno</li>`;
+    ? `<li>Sicuro ma sbagliato: <strong>${c.overconfident}</strong> volte. Sono le domande da rivedere per prime.</li>`
+    : `<li>Finora nessun errore quando ti dicevi sicuro</li>`;
   host.innerHTML = `
     <div class="calibration-row">
       <div class="calibration-stat">
         <span class="calibration-stat-val" style="color:var(--green)">${c.surePct != null ? c.surePct + '\u202F%' : '—'}</span>
-        <span class="calibration-stat-lbl">corrette quando "Ero sicuro" (${c.sureCount})</span>
+        <span class="calibration-stat-lbl">giuste su ${c.sureCount} con «Ero sicuro»</span>
       </div>
       <div class="calibration-stat">
         <span class="calibration-stat-val" style="color:var(--amber)">${c.unsurePct != null ? c.unsurePct + '\u202F%' : '—'}</span>
-        <span class="calibration-stat-lbl">corrette quando "Tiravo a indovinare" (${c.unsureCount})</span>
+        <span class="calibration-stat-lbl">giuste su ${c.unsureCount} con «Tiravo a indovinare»</span>
       </div>
       <div class="calibration-stat">
-        <span class="calibration-stat-val">${c.brier}</span>
-        <span class="calibration-stat-lbl">indice di calibrazione (0 = perfetta, 0.25 = come tirare a caso)</span>
+        <span class="calibration-stat-val">${Number(c.brier).toFixed(2).replace('.', ',')}</span>
+        <span class="calibration-stat-lbl">indice di calibrazione: 0 è perfetto, 0,25 vale come tirare a caso</span>
       </div>
     </div>
     <ul class="weakness-cluster-sample">${overconfidentNote}</ul>

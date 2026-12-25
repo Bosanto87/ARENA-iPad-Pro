@@ -30,7 +30,7 @@ function applyExtraProfile(x) {
   if (x.topics && typeof x.topics === 'object') { _topicStats = x.topics; lsSet(TOPICS_KEY, _topicStats); }
   if (x.examRules && typeof x.examRules === 'object') { _examRules = x.examRules; lsSet(RULES_KEY, _examRules); renderExamRules(); }
   if (typeof x.examDate === 'string' || x.examDate === null) { _examDate = x.examDate; lsSet(EXAM_DATE_KEY, x.examDate); }
-  renderRails();
+  refreshDashboard(); renderExamCountdown();
 }
 
 /* ── BACKUP ──────────────────────────────────────────────────────
@@ -69,8 +69,8 @@ async function runBackup({ force = false, interactive = false } = {}) {
   try { onDisk = await _writeBackupToDir(data, interactive); }
   catch (e) { console.warn('[backup] scrittura su cartella non riuscita:', e); }
   if (interactive) {
-    if (onDisk) toast('💾 Backup salvato nella cartella scelta', 'success');
-    else if (await IDB.get(BACKUP_DIR_KEY)) toast('💾 Backup interno salvato; cartella non accessibile', 'warning', 5000);
+    if (onDisk) toast('Backup salvato nella cartella scelta', 'success');
+    else if (await IDB.get(BACKUP_DIR_KEY)) toast('Backup interno salvato; cartella non accessibile', 'warning', 5000);
     else downloadJSON(data, `arena_backup_${today}.json`);
   }
 }
@@ -91,48 +91,42 @@ async function openRestoreDialog() {
   const list = ((await IDB.get(BACKUPS_KEY)) || []).slice().reverse();
   let modal = el('restoreModal');
   if (!modal) {
-    modal = document.createElement('div');
+    modal = document.createElement('dialog');
     modal.id = 'restoreModal';
-    modal.className = 'modal-overlay hidden';
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('aria-labelledby', 'restoreTitle');
     document.body.appendChild(modal);
     modal.addEventListener('click', e => {
-      if (e.target === modal || e.target.closest('[data-restore-close]')) { modal.classList.add('hidden'); return; }
       const b = e.target.closest('[data-restore-ts]');
       if (!b) return;
       const ts = Number(b.dataset.restoreTs);
       showConfirm({
         heading: 'Ripristinare questa copia?',
-        body: `Dati e domande torneranno a com'erano il ${new Date(ts).toLocaleString('it-IT')}.\nQuello che hai fatto dopo andrà perso.`,
+        body: `Dati e domande torneranno a com’erano il ${new Date(ts).toLocaleString('it-IT')}.\nQuello che hai fatto dopo andrà perso.`,
         okLabel: 'Ripristina', okIcon: 'arrow-counter-clockwise', danger: true,
         onOk: async () => {
           const all = (await IDB.get(BACKUPS_KEY)) || [];
           const hit = all.find(x => x.ts === ts);
           if (!hit) return;
-          try { applyProfile(hit.data); saveState(); toast('Copia ripristinata', 'success'); modal.classList.add('hidden'); }
+          try { applyProfile(hit.data); saveState(); toast('Copia ripristinata', 'success'); closeDialog('restoreModal'); }
           catch { toast('Copia non valida', 'error'); }
         }
       });
     });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.add('hidden'); });
   }
   modal.innerHTML = `
-    <div class="modal-box card restore-box">
+    <div class="modal-box restore-box">
       <div class="modal-box-head">
-        <h3 id="restoreTitle">${_si('arrow-counter-clockwise', 14)} Copie di sicurezza</h3>
-        <button type="button" class="icon-btn" data-restore-close aria-label="Chiudi">${_si('x', 12)}</button>
+        <h3 id="restoreTitle">Copie di sicurezza</h3>
+        <button type="button" class="icon-btn" data-close aria-label="Chiudi">${_si('x', 18)}</button>
       </div>
       <p class="restore-hint">ARENA salva una copia completa al giorno e tiene le ultime ${BACKUPS_MAX}.</p>
       ${list.length ? `<ul class="restore-list">${list.map(b => `
         <li><span>${new Date(b.ts).toLocaleString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}
           <small>${(b.data.db || []).length} domande · ${(b.data.sessions || []).length} sessioni</small></span>
-          <button type="button" class="btn btn-ghost btn-sm" data-restore-ts="${b.ts}">Ripristina</button></li>`).join('')}</ul>`
-        : '<p class="restore-hint">Nessuna copia ancora: la prima si crea all\'apertura successiva.</p>'}
+          <button type="button" class="btn btn-sm" data-restore-ts="${b.ts}">Ripristina</button></li>`).join('')}</ul>`
+        : '<p class="restore-hint">Nessuna copia ancora: la prima si crea all’apertura successiva.</p>'}
     </div>`;
-  modal.classList.remove('hidden');
-  modal.querySelector('[data-restore-close]').focus();
+  openDialog('restoreModal');
 }
 
 /* ── CONTROLLO DEI JSON ──────────────────────────────────────────
@@ -164,7 +158,7 @@ function validateQuestionFiles(results) {
   if (issues.length) {
     console.table(issues.map(([dove, problema]) => ({ dove, problema })));
     const [w, p] = issues[0];
-    toast(`🔎 ${issues.length} problem${issues.length > 1 ? 'i' : 'a'} nei JSON — es. ${esc(w)}: ${esc(p)} (elenco completo nella console, F12)`, 'warning', 9000);
+    toast(`${_plural(issues.length, 'problema', 'problemi')} nei file JSON. Il primo: ${w}, ${p}`, 'warning', 9000);
   }
   return issues;
 }
@@ -216,10 +210,10 @@ function renderTopicStats() {
       <div class="topic-main">
         <span class="topic-name">${esc(r.t)}</span>
         <span class="topic-meta">${esc(SUBJ_SHORT[r.subj] || r.subj)} · ${r.ok}/${r.n} giuste</span>
-        <div class="topic-bar" aria-hidden="true"><span style="width:${r.pct}%"></span></div>
+        <div class="topic-bar" aria-hidden="true"><span style="width:${r.pct}%;background:var(--tone-${r.pct >= 70 ? 'green' : r.pct >= 40 ? 'orange' : 'red'})"></span></div>
       </div>
-      <span class="topic-pct" style="color:${r.pct >= 70 ? 'var(--green)' : r.pct >= 40 ? 'var(--amber)' : 'var(--red)'}">${r.pct} %</span>
-      <button type="button" class="btn btn-ghost btn-sm" data-topic="${esc(r.t)}">Ripassa</button>
+      <span class="topic-pct">${r.pct}\u202F%</span>
+      <button type="button" class="btn btn-sm" data-topic="${esc(r.t)}">Ripassa</button>
     </li>`).join('')}</ul>`;
 }
 function startTopicQuiz(topic) {
@@ -249,7 +243,7 @@ function renderExamRules() {
   const entries = Object.entries(_examRules);
   host.innerHTML = entries.length
     ? entries.map(([s, v]) => `<li><strong>${esc(SUBJ_SHORT[s] || s)}</strong>: ${v.n} domande, ${v.timer ? 'con' : 'senza'} timer
-        <button type="button" class="btn btn-ghost btn-sm" data-rule-del="${esc(s)}" aria-label="Elimina la regola di ${esc(SUBJ_SHORT[s] || s)}">Elimina</button></li>`).join('')
+        <button type="button" class="btn btn-sm" data-rule-del="${esc(s)}" aria-label="Elimina la regola di ${esc(SUBJ_SHORT[s] || s)}">Elimina</button></li>`).join('')
     : '<li class="rule-empty">Nessuna regola: vale la simulazione standard da 30 domande.</li>';
 }
 function saveExamRule() {
@@ -258,7 +252,7 @@ function saveExamRule() {
   const n = Math.min(200, Math.max(5, parseInt(el('ruleCount').value, 10) || EXAM_SIZE));
   _examRules[s] = { n, timer: el('ruleTimer').checked };
   lsSet(RULES_KEY, _examRules); renderExamRules();
-  toast(`Regola salvata per ${esc(SUBJ_SHORT[s] || s)}`, 'success');
+  toast(`Regola salvata per ${SUBJ_SHORT[s] || s}`, 'success');
 }
 const _startExamOrig = startExamSimulation;
 startExamSimulation = function () {
@@ -268,35 +262,9 @@ startExamSimulation = function () {
   const pool = S.db.filter(q => q.materia === subj[0]);
   if (!pool.length) { toast('Nessuna domanda per questa materia', 'error'); return; }
   const sample = sampleAcrossChapters(pool, rule.n);
-  if (sample.length < rule.n) toast(`⚠️ Solo ${sample.length} domande disponibili su ${rule.n}`, 'warning', 5000);
+  if (sample.length < rule.n) toast(`Solo ${sample.length} domande disponibili su ${rule.n}`, 'warning', 5000);
   launchQuiz(sample, true, true, rule.timer, true);
 };
-
-/* ── COLONNE SOTTO I 1600 PX ────────────────────────────────────
-   Sopra i 1600 px le colonne stanno nella griglia di #contentHost; sotto,
-   vengono spostate dentro la Dashboard prima dei crediti. Gli ID non cambiano,
-   quindi renderRails() continua a funzionare ovunque si trovino. */
-const _railsMQ = matchMedia('(max-width: 1599.98px)');
-/* Esame e obiettivo del giorno sono la prima cosa da vedere: sotto i 1600 px
-   salgono in cima alla Dashboard, il resto delle colonne resta in fondo. */
-function _placeTodayCards(onTop) {
-  const top = el('homeToday'), left = document.querySelector('.rail-left');
-  const cards = [el('railExam'), el('railGoal')];
-  if (!top || !left || cards.some(c => !c)) return;
-  if (onTop) top.append(...cards); else left.prepend(...cards);
-}
-function placeRailsForWidth() {
-  const host = el('contentHost'), dash = el('panel-dashboard');
-  const rails = [...document.querySelectorAll('.side-rail')];
-  if (!host || !dash || !rails.length) return;
-  _placeTodayCards(_railsMQ.matches);
-  if (_railsMQ.matches) {
-    const credits = dash.querySelector('.app-credits');
-    rails.forEach(r => dash.insertBefore(r, credits || null));
-  } else {
-    rails.reverse().forEach(r => host.insertBefore(r, host.firstChild));
-  }
-}
 
 /* ── AVVIO ─────────────────────────────────────────────────────── */
 /* Fino alla versione 5 le domande estratte diventavano «viste» all'avvio del quiz,
@@ -345,8 +313,6 @@ async function initExtra() {
     delete _examRules[b.dataset.ruleDel]; lsSet(RULES_KEY, _examRules); renderExamRules();
   });
   renderExamRules();
-  placeRailsForWidth();
-  _railsMQ.addEventListener('change', placeRailsForWidth);
   // Il backup del giorno parte dopo il caricamento, senza rallentare l'avvio
   setTimeout(() => runBackup().catch(e => console.warn('[backup]', e)), 4000);
 }

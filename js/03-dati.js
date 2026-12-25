@@ -30,12 +30,12 @@ function handleFiles(files) {
         const json=JSON.parse(e.target.result);
         const arr=Array.isArray(json)?json:json.domande||json.questions||Object.values(json).find(v=>Array.isArray(v))||[];
         if (arr.length) results.push({name:file.name, stem:file.name.replace(/\.json$/i,''), data:arr});
-        else toast(`⚠️ ${esc(file.name)}: formato non riconosciuto`,'warning');
-      } catch { toast(`❌ ${esc(file.name)}: JSON non valido`,'error'); }
+        else toast(`${file.name}: formato non riconosciuto`,'warning');
+      } catch { toast(`${file.name}: JSON non valido`,'error'); }
       onDone();
     };
     fr.onerror = () => {
-      toast(`❌ ${esc(file.name)}: impossibile leggere il file`, 'error');
+      toast(`${file.name}: impossibile leggere il file`, 'error');
       onDone();
     };
     fr.readAsText(file,'utf-8');
@@ -50,7 +50,7 @@ function mergeDb(results) {
   const ignored={}; // materia fuori piano -> n. domande scartate
   results.forEach(({stem, data})=>{
     if (!Array.isArray(data) || !data.length) {
-      toast(`⚠️ ${esc(stem)}: nessuna domanda trovata nel file`, 'warning', 4000);
+      toast(`${stem}: nessuna domanda trovata nel file`, 'warning', 4000);
       return;
     }
     data.forEach((q, idx)=>{
@@ -79,124 +79,35 @@ function mergeDb(results) {
   const before = SUBJECTS.length;
   syncDynamicSubjects();
   saveState();
+  // Un avviso solo; il totale serve quando c'erano già altre domande
   const newSubj = SUBJECTS.length - before;
-  if (newSubj > 0) toast(`📚 ${newSubj} nuov${newSubj > 1 ? 'e materie rilevate' : 'a materia rilevata'} — totale ${SUBJECTS.length}`, 'info', 4000);
-  const msg = skipped>0
-    ? `✅ Aggiunte ${added} domande (${skipped} già presenti) — Totale: ${S.db.length}`
-    : `✅ Aggiunte ${added} domande — Totale: ${S.db.length}`;
-  toast(msg, added || updated ? 'success' : 'warning', 4500);
-  if (updated) toast(`✏️ ${updated} domand${updated > 1 ? 'e aggiornate' : 'a aggiornata'} con il nuovo testo del file`, 'info', 5000);
+  const msg = `${added ? _plural(added, 'domanda aggiunta', 'domande aggiunte') : 'Nessuna domanda nuova'}${before && newSubj > 0 ? `, ${_plural(newSubj, 'nuova materia', 'nuove materie')}` : ''}${skipped ? `, ${skipped} già presenti` : ''}`;
+  toast(added < S.db.length ? `${msg}. In tutto sono ${fmtN(S.db.length)}` : msg, added || updated ? 'success' : 'warning', 4500);
+  if (updated) toast(`${updated} domand${updated > 1 ? 'e aggiornate' : 'a aggiornata'} con il nuovo testo del file`, 'info', 5000);
   const ign = Object.entries(ignored);
   if (ign.length) {
     const n = ign.reduce((a, [, c]) => a + c, 0);
-    toast(`⚠️ ${n} domande ignorate: materia non nel piano di studi — ${ign.slice(0, 3).map(([s]) => esc(s)).join(', ')}${ign.length > 3 ? '…' : ''}`, 'warning', 7000);
+    toast(`${_plural(n, 'domanda ignorata', 'domande ignorate')}, materia fuori dal piano di studi: ${ign.slice(0, 3).map(([s]) => s).join(', ')}${ign.length > 3 ? '…' : ''}`, 'warning', 7000);
   }
-  updateUploadUI(); refreshDashboard(); updateHUD();
+  updateUploadUI(); refreshDashboard();
   buildSetupSubjectChecklist(); refreshSetupCounts();
 }
 function clearDb() {
   showConfirm({
-    heading: 'Svuotare il database?',
-    body: 'Tutte le domande caricate verranno rimosse.\nLe statistiche e i progressi rimarranno.',
-    okLabel: 'Svuota', okIcon: 'ph-trash', danger: true,
+    heading: 'Togliere le domande?',
+    body: 'Tutte le domande caricate verranno rimosse da questo dispositivo.\nStatistiche e progressi restano.',
+    okLabel: 'Togli', okIcon: 'trash', danger: true,
     onOk: () => {
-      S.db=[]; syncDynamicSubjects(); saveState(); updateUploadUI(); refreshDashboard(); updateHUD();
+      S.db=[]; syncDynamicSubjects(); saveState(); updateUploadUI(); refreshDashboard();
       buildSetupSubjectChecklist(); refreshSetupCounts();
-      toast('Database svuotato.','info');
+      toast('Domande rimosse','info');
     }
   });
 }
 function updateUploadUI() {
-  const isEmpty=S.db.length===0;
-  el('uploadEmpty').classList.toggle('hidden',!isEmpty);
-  el('uploadLoaded').classList.toggle('hidden',isEmpty);
-  if (!isEmpty) {
-    // Conteggio per materia: le materie sono quelle scritte nel JSON, senza rimappature
-    const byS={};
-    S.db.forEach(q=>{ byS[q.materia] = (byS[q.materia] || 0) + 1; });
-    
-    const total=S.db.length;
-    const matCount=Object.keys(byS).length;
-    
-    // Calcoliamo la percentuale di domande viste rispetto al database attuale
-    const seenCount = S.db.reduce((n, q) => n + (S.seen.has(String(q.id_domanda)) ? 1 : 0), 0);
-    const completionPct = total > 0 ? Math.round((seenCount / total) * 100) : 0;
-
-    // Aggiorna i valori nella colonna sinistra
-    const numEl=el('dbMosaicNum'); if(numEl) numEl.textContent=total.toLocaleString('it-IT');
-    const matEl=el('dbMosaicMat'); if(matEl) matEl.textContent=matCount;
-    
-    // Aggiorniamo il campo con la percentuale di completamento
-    const compEl=el('dbMosaicAvg'); 
-    if(compEl) {
-      compEl.textContent = completionPct + '\u202F%';
-      // Rinomina l'etichetta testuale sottostante
-      if(compEl.nextElementSibling) compEl.nextElementSibling.textContent = 'viste';
-    }
-
-    // Costruisci il mosaico a 2 righe proporzionali
-    // Ordina per conteggio decrescente
-    const entries=Object.entries(byS).sort((a,b)=>b[1]-a[1]);
-
-    // Riga 1: prime 3 materie (le più numerose) — Riga 2: successive 3.
-    // Oltre 6 materie, l'ultima cella aggrega le rimanenti ("+N altre").
-    let cells=entries;
-    if (entries.length>6) {
-      const rest=entries.slice(5);
-      cells=[...entries.slice(0,5), [`+${rest.length} altre`, rest.reduce((a,[,c])=>a+c,0)]];
-    }
-    const row1=cells.slice(0,3);
-    const row2=cells.slice(3,6);
-
-    const makeCells=arr=>arr.map(([s,c])=>{
-      const col=SUBJ_COLOR[s]||'#888';
-      const r=hexRgba;
-      const flex=c; // flex proporzionale
-      const pct=(c/total*100).toFixed(1);
-      return `<div class="db-mosaic-cell" style="flex:${flex};background:${r(col,.07)};color:${col};position:relative;overflow:hidden">
-        <div style="position:absolute;top:0;left:0;right:0;height:2px;background:${col};opacity:.65"></div>
-        <div class="db-cell-num">${c}</div>
-        <div class="db-cell-name">${esc(SUBJ_SHORT[s]||s)}</div>
-        <div class="db-cell-pct">${pct}\u202F%</div>
-      </div>`;
-    }).join('');
-
-    const right=el('dbMosaicRight');
-    // Con una sola materia il mosaico ripeterebbe il totale: la card si stringe
-    right?.closest('.dash-grid')?.classList.toggle('is-single', entries.length===1);
-    if(right) right.innerHTML=
-      `<div class="db-mosaic-row">${makeCells(row1)}</div>`+
-      (row2.length?`<div class="db-mosaic-row">${makeCells(row2)}</div>`:'');
-  }
-}
-
-/* ── HUD ─────────────────────────────────────────────────────── */
-function updateHUD() {
-  const total = SUBJECTS.reduce((a,s) => a + (S.stats[s]?.total||0), 0);
-  if (EL.metricTotal)  EL.metricTotal.textContent  = total;
-  if (EL.metricStreak) EL.metricStreak.textContent = S.streak.cur;
-  const pts = S.sessions.reduce((a,s) => a + (s.score||0), 0);
-  if (EL.metricScore)  EL.metricScore.textContent  = pts.toFixed(1);
-}
-
-
-/* ── ANIMATED COUNTER ────────────────────────────────────────── */
-function animateCounter(el, target, duration=600) {
-  if (!el) return;
-  // Cancella eventuale loop precedente sullo stesso elemento
-  if (el._rafId) { cancelAnimationFrame(el._rafId); el._rafId = null; }
-  const start   = parseInt(el.textContent.replace(/[^0-9-]/g,'')) || 0;
-  const startTs = performance.now();
-  const update  = now => {
-    const elapsed = now - startTs;
-    const progress = Math.min(elapsed / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    const current = Math.round(start + (target - start) * eased);
-    el.textContent = current + (el.dataset.suffix || '');
-    if (progress < 1) { el._rafId = requestAnimationFrame(update); }
-    else { el._rafId = null; }
-  };
-  el._rafId = requestAnimationFrame(update);
+  const empty = !S.db.length;
+  el('uploadEmpty').classList.toggle('hidden', !empty);
+  el('subjectsCard').classList.toggle('hidden', empty);
 }
 
 let _dashRafId = null;

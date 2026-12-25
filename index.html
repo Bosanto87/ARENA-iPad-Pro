@@ -8,10 +8,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="ARENA" />
   <meta name="format-detection" content="telephone=no" />
-  <meta name="description" content="ARENA — Piattaforma quiz e simulazioni d'esame" />
-  <title>ARENA — Piattaforma quiz e simulazioni d'esame</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='4' y1='2' x2='28' y2='30' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%235EEAD4'/%3E%3Cstop offset='.5' stop-color='%2338BDF8'/%3E%3Cstop offset='1' stop-color='%23A78BFA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230B1020'/%3E%3Cg transform='translate(3 3) scale(.8125)'%3E%3Cpath d='M16 2.6 27.2 7.1v8.1c0 6.6-4.7 11.8-11.2 14.2C9.5 27 4.8 21.8 4.8 15.2V7.1z' fill='none' stroke='url(%23g)' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='m11 9.8 8.9 8.9M21 9.8l-8.9 8.9' stroke='url(%23g)' stroke-width='2.4' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E" />
-  <!-- Tutti i font sono locali (fonts/ e fonts/mono/): l'app non dipende dalla rete -->
+  <meta name="description" content="ARENA: quiz e simulazioni d’esame" />
+  <title>ARENA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7.5' fill='%231b1c1f'/%3E%3Cg transform='translate(4.8 4.8) scale(.7)' fill='none' stroke='%23fff' stroke-width='2.9' stroke-linecap='round'%3E%3Cpath d='M6 5.5 26 25.5M26 5.5 6 25.5m12.4-1.3 6.4-6.4M13.6 24.2l-6.4-6.4'/%3E%3C/g%3E%3C/svg%3E" />
+  <!-- Font e icone sono locali: l'app non dipende dalla rete -->
   <script>
     (function(){
       try{
@@ -20,33 +20,23 @@
         document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
         var pal = localStorage.getItem('palettePref');
         if (pal && pal !== 'graphite') document.documentElement.setAttribute('data-palette', pal);
-        document.documentElement.setAttribute('data-font', localStorage.getItem('fontPref') === 'palette' ? 'palette' : 'dispense');
+        document.documentElement.setAttribute('data-font', ['palette','sistema'].includes(localStorage.getItem('fontPref')) ? localStorage.getItem('fontPref') : 'dispense');
       }catch(e){}
     })();
   </script>
   <!-- PWA: per installazione e offline usare HTTPS (oppure localhost sul PC). -->
   <link rel="manifest" href="manifest.webmanifest" />
-  <meta name="theme-color" content="#0B1020" />
+  <meta name="theme-color" content="#f4f3ef" />
   <link rel="apple-touch-icon" sizes="180x180" href="icone/arena-180.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="icone/arena-192.png" />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="icone.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body>
   <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="arenaGrad" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
-        <stop class="ag-a" offset="0"/><stop class="ag-b" offset=".5"/><stop class="ag-c" offset="1"/>
-      </linearGradient>
-      <symbol id="arena-emblem" viewBox="0 0 32 32">
-        <path d="M16 2.6 27.2 7.1v8.1c0 6.6-4.7 11.8-11.2 14.2C9.5 27 4.8 21.8 4.8 15.2V7.1z" fill="url(#arenaGrad)" fill-opacity=".22" stroke="url(#arenaGrad)" stroke-width="1.8" stroke-linejoin="round"/>
-        <g fill="none" stroke="url(#arenaGrad)" stroke-width="2" stroke-linecap="round">
-          <path d="m11 9.8 8.9 8.9"/><path d="m21 9.8-8.9 8.9"/>
-          <path d="m18.6 20.2 3-3"/><path d="m10.4 17.2 3 3"/>
-          <path d="M11.2 23.4c1.4.8 3 1.2 4.8 1.2s3.4-.4 4.8-1.2" stroke-width="1.7"/>
-        </g>
-        <path d="M16 4.9l.85 1.75 1.75.85-1.75.85L16 10.1l-.85-1.75-1.75-.85 1.75-.85z" fill="url(#arenaGrad)"/>
-      </symbol>
-    </defs>
+    <symbol id="arena-emblem" viewBox="0 0 32 32">
+      <g fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M6 5.5 26 25.5M26 5.5 6 25.5"/><path d="m18.4 24.2 6.4-6.4M13.6 24.2l-6.4-6.4"/></g>
+    </symbol>
   </svg>
 
   <!-- ══════════════════════════════════════════
@@ -56,30 +46,20 @@
 
     <!-- Brand + pannello corrente -->
     <div class="topbar-left">
-      <div class="brand-mark">
-        <svg class="arena-emblem" width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><use href="#arena-emblem"/></svg>
-      </div>
-      <div class="brand-text-block">
-        <span class="brand-name">ARENA</span>
-        <span class="brand-sub">Piattaforma quiz e simulazioni d'esame</span>
-      </div>
-      <div class="topbar-crumb" aria-live="polite">
-        <span class="topbar-bc-icon" id="topbarBcIcon" aria-hidden="true"></span>
-        <span class="topbar-bc-label" id="topbarBcLabel">Home</span>
-        <span class="topbar-bc-sublabel" id="topbarBcSublabel" hidden></span>
-      </div>
+      <span class="brand-mark" aria-hidden="true"><svg class="arena-emblem" width="20" height="20"><use href="#arena-emblem"/></svg></span>
+      <span class="brand-name">ARENA</span>
     </div>
 
-    <!-- Right: metrics pill group + shortcuts -->
+    <!-- Data dell'esame, aspetto, ricerca -->
     <div class="topbar-right">
       <!-- Conto alla rovescia all'esame: data scelta dallo studente -->
       <div class="exam-cd-wrap">
-        <button type="button" class="exam-cd" id="examCountdown" aria-haspopup="dialog" aria-expanded="false" aria-controls="examDatePop" title="Data dell'esame">
-          <svg class="lg lg-calendar" width="15" height="15" aria-hidden="true"></svg><span class="exam-cd-val" id="examCountdownVal">Data esame</span>
+        <button type="button" class="exam-cd" id="examCountdown" aria-haspopup="dialog" aria-expanded="false" aria-controls="examDatePop" title="Data dell’esame">
+          <svg class="ic ic-calendar-blank" width="15" height="15" aria-hidden="true"></svg><span class="exam-cd-val" id="examCountdownVal">Data esame</span>
         </button>
-        <div class="exam-date-pop" id="examDatePop" role="dialog" aria-label="Data dell'esame" hidden>
+        <div class="exam-date-pop" id="examDatePop" role="dialog" aria-label="Data dell’esame" hidden>
           <div class="dp-head">
-            <span class="dp-eyebrow">Data dell'esame</span>
+            <span class="dp-eyebrow">Data dell’esame</span>
             <span class="dp-title" id="examDatePreview">Scegli un giorno</span>
           </div>
           <input type="hidden" id="examDateInput" />
@@ -93,84 +73,73 @@
             </div>
           </div>
           <div class="exam-date-acts">
-            <button type="button" class="btn btn-danger dp-clear" id="btnExamDateClear" aria-label="Rimuovi la data dell'esame" title="Rimuovi la data">
-              <svg class="lg lg-trash" width="16" height="16" aria-hidden="true"></svg>
+            <button type="button" class="btn btn-danger dp-clear" id="btnExamDateClear" aria-label="Rimuovi la data dell’esame" title="Rimuovi la data">
+              <svg class="ic ic-trash" width="16" height="16" aria-hidden="true"></svg>
             </button>
             <button type="button" class="btn btn-primary dp-save" id="btnExamDateSave">
-              <svg class="lg lg-checkmark" width="16" height="16" aria-hidden="true"></svg> Salva data
+              <svg class="ic ic-check" width="16" height="16" aria-hidden="true"></svg> Salva data
             </button>
           </div>
-        </div>
-      </div>
-      <div class="topbar-metrics" aria-label="Metriche in tempo reale">
-        <div class="tmetric">
-          <div class="tmetric-inner">
-            <svg class="lg lg-folder-invoices" width="16" height="16" aria-hidden="true"></svg>
-            <span class="tmetric-val" id="metricTotal">0</span>
-          </div>
-          <span class="tmetric-lbl">domande</span>
-        </div>
-        <div class="tmetric tmetric-streak">
-          <div class="tmetric-inner">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-            <span class="tmetric-val" id="metricStreak">0</span>
-          </div>
-          <span class="tmetric-lbl">di fila</span>
-        </div>
-        <div class="tmetric tmetric-score">
-          <div class="tmetric-inner">
-            <svg class="lg lg-star" width="16" height="16" aria-hidden="true"></svg>
-            <span class="tmetric-val" id="metricScore">0.0</span>
-          </div>
-          <span class="tmetric-lbl">punti</span>
         </div>
       </div>
       <div class="palette-wrap">
-        <button type="button" class="topbar-icon-btn" id="btnPalette" title="Palette colori"
-                aria-label="Scegli la palette colori" aria-haspopup="true" aria-expanded="false" aria-controls="palettePop">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.96 6.01 17.46 2 12 2z"/></svg>
+        <button type="button" class="topbar-icon-btn" id="btnPalette" title="Aspetto"
+                aria-label="Aspetto: tema, colori e carattere" aria-haspopup="true" aria-expanded="false" aria-controls="palettePop">
+          <svg class="ic ic-palette" width="16" height="16" aria-hidden="true"></svg>
         </button>
-        <div class="palette-pop" id="palettePop" role="radiogroup" aria-label="Palette colori" hidden>
-          <span class="eyebrow palette-pop-head">Palette</span>
-          <button type="button" class="palette-opt" role="radio" aria-checked="false" data-palette-opt="graphite">
-            <span class="palette-swatch" style="--sw:#0e0f11;--sw2:#c6f432" aria-hidden="true"></span>
-            <span class="palette-opt-txt"><span class="palette-opt-name">Graphite</span><span class="palette-opt-font">Geist</span></span>
-            <span class="palette-opt-check"><svg class="lg lg-checkmark" width="14" height="14" aria-hidden="true"></svg></span>
-          </button>
-          <button type="button" class="palette-opt" role="radio" aria-checked="false" data-palette-opt="blue">
-            <span class="palette-swatch" style="--sw:#2f6bff;--sw2:#e2533f" aria-hidden="true"></span>
-            <span class="palette-opt-txt"><span class="palette-opt-name">Blu</span><span class="palette-opt-font">Inter · Sora</span></span>
-            <span class="palette-opt-check"><svg class="lg lg-checkmark" width="14" height="14" aria-hidden="true"></svg></span>
-          </button>
-          <button type="button" class="palette-opt" role="radio" aria-checked="false" data-palette-opt="ink">
-            <span class="palette-swatch" style="--sw:#e04e1f;--sw2:#0e5e5a" aria-hidden="true"></span>
-            <span class="palette-opt-txt"><span class="palette-opt-name">Ink</span><span class="palette-opt-font">Inter · Instrument Serif</span></span>
-            <span class="palette-opt-check"><svg class="lg lg-checkmark" width="14" height="14" aria-hidden="true"></svg></span>
-          </button>
-          <button type="button" class="palette-opt" role="radio" aria-checked="false" data-palette-opt="forest">
-            <span class="palette-swatch" style="--sw:#1f4d3a;--sw2:#b5602f" aria-hidden="true"></span>
-            <span class="palette-opt-txt"><span class="palette-opt-name">Forest</span><span class="palette-opt-font">Manrope</span></span>
-            <span class="palette-opt-check"><svg class="lg lg-checkmark" width="14" height="14" aria-hidden="true"></svg></span>
-          </button>
-          <button type="button" class="palette-opt" role="radio" aria-checked="false" data-palette-opt="terracotta">
-            <span class="palette-swatch" style="--sw:#c2562f;--sw2:#5d6c2e" aria-hidden="true"></span>
-            <span class="palette-opt-txt"><span class="palette-opt-name">Terracotta</span><span class="palette-opt-font">Inter · Bricolage</span></span>
-            <span class="palette-opt-check"><svg class="lg lg-checkmark" width="14" height="14" aria-hidden="true"></svg></span>
-          </button>
+        <div class="palette-pop" id="palettePop" role="dialog" aria-label="Aspetto" hidden>
+          <span class="palette-pop-head">Tema</span>
+          <div class="seg seg-full" role="group" aria-label="Tema">
+            <button type="button" class="seg-btn" data-theme-opt="light" aria-pressed="false">Chiaro</button>
+            <button type="button" class="seg-btn" data-theme-opt="dark" aria-pressed="false">Scuro</button>
+            <button type="button" class="seg-btn" data-theme-opt="auto" aria-pressed="false">Automatico</button>
+          </div>
+          <span class="palette-pop-head" id="palHead">Colori</span>
+          <div class="palette-list" role="radiogroup" aria-labelledby="palHead">
+            <button type="button" class="palette-opt" role="radio" aria-checked="false" data-palette-opt="graphite">
+              <span class="palette-swatch" style="--sw:#1b1c1f;--sw2:#f4f3ef" aria-hidden="true"></span>
+              <span class="palette-opt-name">Grafite</span>
+              <svg class="ic ic-check palette-opt-check" width="16" height="16" aria-hidden="true"></svg>
+            </button>
+            <button type="button" class="palette-opt" role="radio" aria-checked="false" data-palette-opt="blue">
+              <span class="palette-swatch" style="--sw:#0b62d6;--sw2:#eaf1fd" aria-hidden="true"></span>
+              <span class="palette-opt-name">Blu</span>
+              <svg class="ic ic-check palette-opt-check" width="16" height="16" aria-hidden="true"></svg>
+            </button>
+            <button type="button" class="palette-opt" role="radio" aria-checked="false" data-palette-opt="ink">
+              <span class="palette-swatch" style="--sw:#4a3a8c;--sw2:#f6f2ea" aria-hidden="true"></span>
+              <span class="palette-opt-name">Inchiostro</span>
+              <svg class="ic ic-check palette-opt-check" width="16" height="16" aria-hidden="true"></svg>
+            </button>
+            <button type="button" class="palette-opt" role="radio" aria-checked="false" data-palette-opt="forest">
+              <span class="palette-swatch" style="--sw:#1d5a3f;--sw2:#e6efe2" aria-hidden="true"></span>
+              <span class="palette-opt-name">Bosco</span>
+              <svg class="ic ic-check palette-opt-check" width="16" height="16" aria-hidden="true"></svg>
+            </button>
+            <button type="button" class="palette-opt" role="radio" aria-checked="false" data-palette-opt="terracotta">
+              <span class="palette-swatch" style="--sw:#a8471f;--sw2:#f9ece2" aria-hidden="true"></span>
+              <span class="palette-opt-name">Terracotta</span>
+              <svg class="ic ic-check palette-opt-check" width="16" height="16" aria-hidden="true"></svg>
+            </button>
+          </div>
           <!-- Carattere dei testi (js/18-font.js) -->
           <div class="font-pick" role="radiogroup" aria-label="Carattere dei testi">
-            <span class="eyebrow palette-pop-head">Carattere</span>
+            <span class="palette-pop-head">Carattere</span>
             <button type="button" class="palette-opt" role="radio" aria-checked="true" data-font-opt="dispense">
-              <span class="palette-opt-txt"><span class="palette-opt-name">Come le dispense</span></span>
-              <span class="palette-opt-check"><svg class="lg lg-checkmark" width="14" height="14" aria-hidden="true"></svg></span>
+              <span class="palette-opt-name">Come le dispense</span>
+              <svg class="ic ic-check palette-opt-check" width="16" height="16" aria-hidden="true"></svg>
+            </button>
+            <button type="button" class="palette-opt" role="radio" aria-checked="false" data-font-opt="sistema">
+              <span class="palette-opt-name">Di sistema</span>
+              <svg class="ic ic-check palette-opt-check" width="16" height="16" aria-hidden="true"></svg>
             </button>
             <button type="button" class="palette-opt" role="radio" aria-checked="false" data-font-opt="palette">
-              <span class="palette-opt-txt"><span class="palette-opt-name">Della palette</span></span>
-              <span class="palette-opt-check"><svg class="lg lg-checkmark" width="14" height="14" aria-hidden="true"></svg></span>
+              <span class="palette-opt-name">Della palette</span>
+              <svg class="ic ic-check palette-opt-check" width="16" height="16" aria-hidden="true"></svg>
             </button>
             <div class="font-own">
-              <button type="button" class="btn btn-ghost btn-xs" id="btnUserFont">Carica i tuoi font</button>
-              <button type="button" class="btn btn-ghost btn-xs" id="btnUserFontClear" hidden>Rimuovi</button>
+              <button type="button" class="btn btn-xs" id="btnUserFont">Carica i tuoi font</button>
+              <button type="button" class="btn btn-xs" id="btnUserFontClear" hidden>Rimuovi</button>
               <input type="file" id="userFontInput" accept=".ttf,.otf,font/ttf,font/otf" multiple hidden aria-label="File dei font" />
               <p class="font-info" id="userFontInfo">Restano solo su questo dispositivo.</p>
             </div>
@@ -179,16 +148,16 @@
       </div>
       <button type="button" class="topbar-icon-btn" id="btnThemeToggle"
               title="Cambia tema" aria-label="Cambia tema chiaro/scuro">
-        <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-        <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9"/></svg>
+        <svg class="theme-icon-sun ic ic-sun" width="18" height="18" aria-hidden="true"></svg>
+        <svg class="theme-icon-moon ic ic-moon" width="18" height="18" aria-hidden="true"></svg>
       </button>
       <button type="button" class="topbar-icon-btn" id="btnGlobalSearch"
               title="Cerca nel database (Ctrl+K)" aria-label="Ricerca globale">
-        <svg class="lg lg-search" width="16" height="16" aria-hidden="true"></svg>
+        <svg class="ic ic-magnifying-glass" width="16" height="16" aria-hidden="true"></svg>
       </button>
       <button type="button" class="topbar-icon-btn" id="btnShortcuts"
               title="Tasti rapidi (?)" aria-label="Apri tasti rapidi">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg>
+        <svg class="ic ic-keyboard" width="16" height="16" aria-hidden="true"></svg>
       </button>
     </div>
 
@@ -200,134 +169,62 @@
   ══════════════════════════════════════════ -->
   <main class="content-host" id="contentHost" role="main">
 
-    <!-- Colonne laterali (solo schermi larghi): ritmo di studio a sinistra, cose da fare a destra -->
-    <aside class="side-rail rail-left" aria-label="Il tuo ritmo di studio">
-      <section class="rail-card rail-exam" id="railExam"></section>
-      <section class="rail-card" id="railGoal"></section>
-      <section class="rail-card rail-calendar" id="railCalendar" aria-label="Calendario e agenda"></section>
-    </aside>
-    <aside class="side-rail rail-right" aria-label="Da fare adesso">
-      <section class="rail-card" id="railDue"></section>
-      <section class="rail-card" id="railWeak"></section>
-      <section class="rail-card" id="railNextBadge"></section>
-    </aside>
 
     <!-- ─────────────────────────────────────
          PANEL: DASHBOARD
     ───────────────────────────────────── -->
     <section id="panel-dashboard" class="panel active" aria-label="Dashboard">
-      <div class="page-header">
-        <div>
-          <h2 class="page-title">Home</h2>
-          <p class="page-sub">Che cosa fare oggi e a che punto sei</p>
-        </div>
-        <div class="page-header-actions">
-          <button type="button" class="btn btn-ghost" id="btnShortSession" title="Ripassi in scadenza, errori e domande nuove in circa 10 minuti">
-            <svg class="lg lg-clock" width="15" height="15" aria-hidden="true"></svg> 10 minuti
-          </button>
-          <button type="button" class="btn btn-optimal" id="btnOptimalSession">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="5.5" r="1.5"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="4.5" cy="18.5" r="1.5"/><path d="M6 6c3.2.4 5 2.4 7 5"/><path d="M6 12h7"/><path d="M6 18c3.2-.4 5-2.4 7-5"/><circle cx="17.5" cy="12" r="4.25"/><path d="m15.6 12.1 1.3 1.3 2.4-2.6"/></svg>
-            Sessione Ottimale
-          </button>
-          <button type="button" class="btn btn-primary" id="btnGoQuickQuiz">
-            <svg class="lg lg-youtube-play" width="15" height="15" aria-hidden="true"></svg> Inizia Subito
-          </button>
-        </div>
-      </div>
-      <!-- Quiz in sospeso (js/17-sessione.js) ed esame + obiettivo di oggi (placeRailsForWidth, js/14-extra.js) -->
+      <!-- Quiz in sospeso (js/17-sessione.js) -->
       <section class="card resume-card" id="resumeCard" aria-label="Quiz in sospeso" hidden></section>
-      <div class="home-today" id="homeToday"></div>
-      <!-- Dashboard a griglia (12 colonne, §9): riga 1 database + proiezione voto,
-           riga 2 materie | analisi giornaliera | ripetizione + sessioni -->
-      <div class="dash-grid">
 
-        <!-- Upload card -->
-        <div class="card upload-card dash-db">
-          <div id="uploadEmpty">
-            <div class="upload-drop-zone" id="uploadDropZone">
-              <div class="upload-drop-icon" aria-hidden="true">
-                <svg class="lg lg-upload-2" width="36" height="36" aria-hidden="true"></svg>
-              </div>
-              <h3>Carica il Database</h3>
-              <p>Trascina i file <code>.json</code> qui oppure clicca per sfogliare.<br>
-                 Supporta upload multiplo e unione automatica dei dati.</p>
-              <button type="button" class="btn btn-primary" id="btnOpenFile">
-                <svg class="lg lg-opened-folder" width="16" height="16" aria-hidden="true"></svg> Sfoglia file
-              </button>
-            </div>
-          </div>
-          <div id="uploadLoaded" class="hidden">
-            <div class="db-mosaic-layout">
-              <!-- Colonna sinistra: identità + numero + azioni -->
-              <div class="db-mosaic-left">
-                <div class="db-mosaic-status">
-                  <span class="db-mosaic-status-dot"></span>
-                  <span class="db-mosaic-status-lbl">Database Attivo</span>
-                </div>
-                <div class="db-mosaic-num" id="dbMosaicNum">—</div>
-                <div class="db-mosaic-sep"></div>
-                <div class="db-mosaic-sublbl">domande totali</div>
-                <div class="db-mosaic-spacer"></div>
-                <div class="db-mosaic-meta">
-                  <div class="db-mm"><span class="db-mm-n" id="dbMosaicMat">—</span><span class="db-mm-l">materie</span></div>
-                  <div class="db-mm"><span class="db-mm-n" id="dbMosaicAvg">—</span><span class="db-mm-l">media</span></div>
-                </div>
-                <div class="db-mosaic-acts">
-                  <button type="button" class="btn btn-sm btn-ghost" id="btnAddMore">
-                    <svg class="lg lg-plus-math" width="14" height="14" aria-hidden="true"></svg> Aggiungi
-                  </button>
-                  <button type="button" class="btn btn-sm btn-danger" id="btnClearDb" aria-label="Rimuovi database">
-                    <svg class="lg lg-trash" width="15" height="15" aria-hidden="true"></svg>
-                  </button>
-                </div>
-              </div>
-              <!-- Colonna destra: mosaico materie (popolato da JS) -->
-              <div class="db-mosaic-right" id="dbMosaicRight"></div>
-            </div>
-          </div>
-          <input type="file" id="fileInput" accept=".json" multiple
-                 aria-label="Seleziona file JSON" />
-        </div>
-
-        <div class="card dash-exam-card dash-exam" id="dashExamCard" aria-label="Proiezione Voto in trentesimi"></div>
-
-        <section class="card dash-subj" aria-label="Le tue materie">
-          <div class="card-head">
-            <div class="card-head-icon" aria-hidden="true"><svg class="lg lg-folder-invoices" width="16" height="16" aria-hidden="true"></svg></div>
-            <h3>Le tue materie</h3>
-          </div>
-          <div class="dash-overview-row dash-scroll" id="dashOverviewRow"></div>
-        </section>
-
-        <div class="card dash-pront" id="dashProntezzaCard" aria-label="Indice di Prontezza"></div>
-
-        <div class="dash-side">
-          <div class="card dash-spaced">
-            <div class="card-head card-head-spaced">
-              <div class="card-head-left">
-                <div class="card-head-icon" aria-hidden="true"><svg class="lg lg-calendar" width="15" height="15" aria-hidden="true"></svg></div>
-                <h3>Ripetizione Spaziata</h3>
-              </div>
-              <button type="button" class="btn btn-soft btn-xs" id="btnDashSpaced" aria-label="Avvia il ripasso spaziato" title="Ripassa ora">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.6v14.8a1 1 0 0 0 1.5.86l12.4-7.4a1 1 0 0 0 0-1.72L7.5 3.74A1 1 0 0 0 6 4.6"/></svg>
-              </button>
-            </div>
-            <div id="spacedDueCount" class="spaced-due-ok">Caricamento...</div>
-          </div>
-          <div class="card dash-sessions">
-            <div class="card-head">
-              <div class="card-head-icon" aria-hidden="true">
-                <svg class="lg lg-restart" width="15" height="15" aria-hidden="true"></svg>
-              </div>
-              <h3>Sessioni Recenti</h3>
-            </div>
-            <div id="sessionsList" class="dash-scroll">
-              <p class="empty-state">Nessuna sessione ancora</p>
-            </div>
+      <!-- Oggi: esame, ritmo e settimana (renderHomeHero, js/04-dashboard.js) -->
+      <section class="home-hero" aria-label="Oggi">
+        <div class="hero-main">
+          <div id="homeHero"></div>
+          <div class="hero-cta">
+            <button type="button" class="btn btn-primary btn-xl" id="btnOptimalSession" title="Ripassi, errori e domande nuove scelti per te">Studia adesso</button>
+            <button type="button" class="btn btn-xl" id="btnShortSession" title="Ripassi in scadenza, errori e domande nuove in circa 10 minuti">10 minuti</button>
+            <button type="button" class="btn btn-xl" id="btnGoQuickQuiz">Scegli tu</button>
           </div>
         </div>
+        <div class="hero-week" id="homeWeek"></div>
+      </section>
 
+      <!-- Caricamento dei JSON: visibile solo a database vuoto -->
+      <div id="uploadEmpty" class="card upload-card hidden">
+        <div class="upload-drop-zone" id="uploadDropZone">
+          <span class="tile tile-lg tone-blue" aria-hidden="true"><svg class="ic ic-upload-simple" width="28" height="28" aria-hidden="true"></svg></span>
+          <h3>Carica il database</h3>
+          <p>Trascina qui i file <code>.json</code>, anche più di uno, oppure sceglili dal dispositivo.</p>
+          <button type="button" class="btn btn-primary" id="btnOpenFile">Scegli i file</button>
+        </div>
       </div>
+
+      <div class="home-grid">
+        <section class="card home-vote" id="homeVote" aria-label="Voto previsto"></section>
+        <section class="card home-weak" id="homeWeak" aria-label="Capitoli da ripassare"></section>
+        <div class="home-links" id="homeLinks"></div>
+        <section class="card home-cal" id="homeCalendar" aria-label="Calendario e agenda"></section>
+        <div class="home-col">
+          <section class="card" id="homeAnalysis" aria-label="Come stai andando"></section>
+          <section class="card" id="homeBadge" aria-label="Prossimo traguardo"></section>
+          <section class="card home-sessions" aria-label="Sessioni recenti">
+            <div class="card-row">
+              <h3 class="card-title">Sessioni recenti</h3>
+              <button type="button" class="link-btn" id="btnSessionsAll" data-home="sessions" aria-controls="sessionsList" hidden>Mostra tutte</button>
+            </div>
+            <div id="sessionsList"></div>
+          </section>
+        </div>
+        <section class="card home-subjects" id="subjectsCard" aria-label="Materie e database">
+          <div class="card-row">
+            <h3 class="card-title">Materie</h3>
+            <button type="button" class="btn btn-sm" id="btnAddMore"><svg class="ic ic-plus" width="14" height="14" aria-hidden="true"></svg> Aggiungi file</button>
+          </div>
+          <div id="subjectList"></div>
+        </section>
+      </div>
+      <input type="file" id="fileInput" accept=".json" multiple hidden aria-label="Seleziona file JSON" />
 
       <!-- Credits -->
       <footer class="app-credits">
@@ -341,14 +238,14 @@
     <!-- ─────────────────────────────────────
          PANEL: SETUP QUIZ
     ───────────────────────────────────── -->
-    <section id="panel-setup" class="panel" aria-label="Configura Quiz">
+    <section id="panel-setup" class="panel" aria-label="Quiz">
       <div class="page-header">
         <div>
-          <h2 class="page-title">Avvia Quiz</h2>
-          <p class="page-sub">Configura la tua sessione di studio</p>
+          <h2 class="page-title">Quiz</h2>
+          <p class="page-sub">Scegli capitoli, domande e quantità</p>
         </div>
-        <button type="button" class="btn btn-accent btn-lg" id="btnOfficialTest">
-          <svg class="lg lg-scroll" width="15" height="15" aria-hidden="true"></svg> Simulazione d'Esame — 30 domande
+        <button type="button" class="btn btn-tint btn-lg" id="btnOfficialTest">
+          <svg class="ic ic-exam" width="15" height="15" aria-hidden="true"></svg> Simulazione d’esame
         </button>
       </div>
       <!-- Griglia a 12 colonne (§10): riga 1 materie | tipo domande,
@@ -357,23 +254,22 @@
         <div class="setup-main">
         <div class="card setup-subjects-card setup-subj" id="setupSubjCard">
           <div class="card-head">
-            <div class="card-head-icon" aria-hidden="true"><svg class="lg lg-bookmark" width="15" height="15" aria-hidden="true"></svg></div>
-            <h3>Seleziona Materia</h3>
+            <h3>Materia</h3>
           </div>
           <p class="card-hint">Allenati su una singola materia o combinazioni personalizzate.</p>
           <div class="quick-subject-pills" id="quickSubjPills">
             <button type="button" class="qspill active" data-subj="all">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4m0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4"/></svg> Tutte
+              <svg class="ic ic-infinity" width="15" height="15" aria-hidden="true"></svg> Tutte
             </button>
           </div>
           <div class="subj-divider"><span>oppure seleziona manualmente</span></div>
           <div class="subj-checklist" id="subjChecklist"></div>
           <div class="sel-actions">
-            <button type="button" class="btn btn-xs btn-ghost" id="btnSelAll">
-              <svg class="lg lg-check-all" width="14" height="14" aria-hidden="true"></svg> Tutte
+            <button type="button" class="btn btn-xs" id="btnSelAll">
+              <svg class="ic ic-checks" width="14" height="14" aria-hidden="true"></svg> Tutte
             </button>
-            <button type="button" class="btn btn-xs btn-ghost" id="btnSelNone">
-              <svg class="lg lg-cancel" width="14" height="14" aria-hidden="true"></svg> Nessuna
+            <button type="button" class="btn btn-xs" id="btnSelNone">
+              <svg class="ic ic-x" width="14" height="14" aria-hidden="true"></svg> Nessuna
             </button>
           </div>
           <!-- Filtro per capitolo (js/16-capitoli.js) -->
@@ -381,12 +277,12 @@
             <summary>
               <span class="chap-name">Capitoli</span>
               <span class="chap-value">Tutti</span>
-              <svg class="lg lg-expand-arrow chap-caret" width="14" height="14" aria-hidden="true"></svg>
+              <svg class="ic ic-caret-down chap-caret" width="14" height="14" aria-hidden="true"></svg>
             </summary>
             <div class="chap-body">
               <div class="chap-hint">
                 <span>Spunta uno o più capitoli. Senza spunte valgono tutti.</span>
-                <button type="button" class="btn btn-xs btn-ghost chap-reset" hidden>Tutti i capitoli</button>
+                <button type="button" class="btn btn-xs chap-reset" hidden>Tutti i capitoli</button>
               </div>
               <div class="chap-list"></div>
             </div>
@@ -394,44 +290,43 @@
         </div>
         <div class="card setup-type">
             <div class="card-head">
-              <div class="card-head-icon" aria-hidden="true"><svg class="lg lg-menu" width="14" height="14" aria-hidden="true"></svg></div>
-              <h3>Tipo Domande</h3>
+              <h3>Quali domande</h3>
             </div>
             <div class="radio-group">
               <label class="radio-item">
                 <input type="radio" name="qStatus" value="all" checked />
-                <span class="radio-custom"></span>
+                <span class="tile tile-sm tone-ink"><svg class="ic ic-stack" width="15" height="15" aria-hidden="true"></svg></span>
                 <span class="radio-label">Tutte le domande</span>
                 <span class="radio-badge" id="rb_all">—</span>
               </label>
               <label class="radio-item">
                 <input type="radio" name="qStatus" value="never" />
-                <span class="radio-custom"></span>
+                <span class="tile tile-sm tone-blue"><svg class="ic ic-sparkle" width="15" height="15" aria-hidden="true"></svg></span>
                 <span class="radio-label">Mai viste</span>
                 <span class="radio-badge" id="rb_never">—</span>
               </label>
               <label class="radio-item">
                 <input type="radio" name="qStatus" value="wrong" />
-                <span class="radio-custom"></span>
-                <span class="radio-label"><span class="dot dot-red"></span> Solo errori</span>
+                <span class="tile tile-sm tone-red"><svg class="ic ic-x" width="15" height="15" aria-hidden="true"></svg></span>
+                <span class="radio-label">Solo errori</span>
                 <span class="radio-badge" id="rb_wrong">—</span>
               </label>
               <label class="radio-item">
                 <input type="radio" name="qStatus" value="correct" />
-                <span class="radio-custom"></span>
-                <span class="radio-label"><span class="dot dot-green"></span> Già corrette</span>
+                <span class="tile tile-sm tone-green"><svg class="ic ic-check" width="15" height="15" aria-hidden="true"></svg></span>
+                <span class="radio-label">Già corrette</span>
                 <span class="radio-badge" id="rb_correct">—</span>
               </label>
               <label class="radio-item">
                 <input type="radio" name="qStatus" value="flagged" />
-                <span class="radio-custom"></span>
-                <span class="radio-label"><span class="dot dot-amber"></span> Contrassegnate</span>
+                <span class="tile tile-sm tone-orange"><svg class="ic ic-bookmark-simple" width="15" height="15" aria-hidden="true"></svg></span>
+                <span class="radio-label">Segnate</span>
                 <span class="radio-badge" id="rb_flagged">—</span>
               </label>
               <label class="radio-item">
                 <input type="radio" name="qStatus" value="omitted" />
-                <span class="radio-custom"></span>
-                <span class="radio-label"><span class="dot dot-omit"></span> Omesse</span>
+                <span class="tile tile-sm tone-gray"><svg class="ic ic-minus" width="15" height="15" aria-hidden="true"></svg></span>
+                <span class="radio-label">Omesse</span>
                 <span class="radio-badge" id="rb_omitted">—</span>
               </label>
             </div>
@@ -440,8 +335,7 @@
         <div class="setup-side">
           <div class="card setup-qty">
             <div class="card-head">
-              <div class="card-head-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3 8 21"/><path d="M16 3l-2 18"/></svg></div>
-              <h3>Numero di Domande</h3>
+              <h3>Quante domande</h3>
             </div>
             <div class="qty-display-row">
               <span class="qty-num" id="qtyDisplay">20</span>
@@ -458,21 +352,21 @@
             <!-- Obiettivo sessione -->
             <div class="goal-row">
               <label class="goal-label" for="sessionGoalInput">
-                <svg class="lg lg-star" width="15" height="15" aria-hidden="true"></svg> Obiettivo %
+                <svg class="ic ic-target" width="15" height="15" aria-hidden="true"></svg> Obiettivo %
               </label>
               <input type="number" id="sessionGoalInput" class="goal-input"
                      min="10" max="100" step="5" placeholder="es. 70"
                      aria-label="Percentuale obiettivo sessione" />
             </div>
             <button type="button" class="btn btn-primary btn-full btn-xl" id="btnStartQuiz" disabled>
-              <svg class="lg lg-youtube-play" width="18" height="18" aria-hidden="true"></svg> Inizia Quiz
+              <svg class="ic ic-play-fill" width="18" height="18" aria-hidden="true"></svg> Inizia
             </button>
             <div class="setup-alt-btns">
-              <button type="button" class="btn btn-ghost btn-sm" id="btnAdaptiveQuiz" disabled>
-                <svg class="lg lg-idea" width="15" height="15" aria-hidden="true"></svg> Adattivo
+              <button type="button" class="btn btn-sm" id="btnAdaptiveQuiz" disabled>
+                <svg class="ic ic-brain" width="15" height="15" aria-hidden="true"></svg> Adattivo
               </button>
-              <button type="button" class="btn btn-ghost btn-sm" id="btnSpacedReview">
-                <svg class="lg lg-calendar" width="15" height="15" aria-hidden="true"></svg> Ripetizione spaziata
+              <button type="button" class="btn btn-sm" id="btnSpacedReview">
+                <svg class="ic ic-arrows-clockwise" width="15" height="15" aria-hidden="true"></svg> Ripetizione spaziata
                 <span class="spaced-due-pill" id="spacedDuePill"></span>
               </button>
             </div>
@@ -481,20 +375,19 @@
         <details class="setup-more" id="setupMore">
           <summary>
             <span>Altre opzioni</span>
-            <small>Ordine, timer, regole d'esame, mazzi tematici</small>
-            <svg class="lg lg-expand-arrow chap-caret" width="14" height="14" aria-hidden="true"></svg>
+            <small>Ordine, timer, regole d’esame, mazzi tematici</small>
+            <svg class="ic ic-caret-down chap-caret" width="14" height="14" aria-hidden="true"></svg>
           </summary>
           <div class="setup-grid">
         <div class="card setup-opts">
             <div class="card-head">
-              <div class="card-head-icon" aria-hidden="true"><svg class="lg lg-settings" width="15" height="15" aria-hidden="true"></svg></div>
-              <h3>Opzioni Sessione</h3>
+              <h3>Opzioni della sessione</h3>
             </div>
             <div class="toggle-list">
-              <div class="toggle-section-label">Domande &amp; Risposte</div>
+              <div class="toggle-section-label">Domande e risposte</div>
               <label class="toggle-item">
                 <span class="toggle-item-label">
-                  <svg class="lg lg-synchronize" width="14" height="14" aria-hidden="true"></svg>
+                  <svg class="ic ic-shuffle" width="14" height="14" aria-hidden="true"></svg>
                   <span><strong>Mescola domande</strong><small>Ordine casuale ogni sessione</small></span>
                 </span>
                 <span class="toggle-wrap">
@@ -504,7 +397,7 @@
               </label>
               <label class="toggle-item">
                 <span class="toggle-item-label">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
+                  <svg class="ic ic-list-checks" width="14" height="14" aria-hidden="true"></svg>
                   <span><strong>Mescola risposte</strong><small>Opzioni in ordine casuale</small></span>
                 </span>
                 <span class="toggle-wrap">
@@ -512,10 +405,10 @@
                   <span class="toggle-track"><span class="toggle-knob"></span></span>
                 </span>
               </label>
-              <div class="toggle-section-label" style="margin-top:.55rem">Interfaccia Quiz</div>
+              <div class="toggle-section-label">Durante il quiz</div>
               <label class="toggle-item">
                 <span class="toggle-item-label">
-                  <svg class="lg lg-clock" width="14" height="14" aria-hidden="true"></svg>
+                  <svg class="ic ic-timer" width="14" height="14" aria-hidden="true"></svg>
                   <span><strong>Mostra timer</strong><small>Conto alla rovescia visibile</small></span>
                 </span>
                 <span class="toggle-wrap">
@@ -523,10 +416,10 @@
                   <span class="toggle-track"><span class="toggle-knob"></span></span>
                 </span>
               </label>
-              <div class="toggle-section-label" style="margin-top:.55rem">Selezione Domande</div>
+              <div class="toggle-section-label">Scelta delle domande</div>
               <label class="toggle-item">
                 <span class="toggle-item-label">
-                  <svg class="lg lg-calendar" width="14" height="14" aria-hidden="true"></svg>
+                  <svg class="ic ic-calendar-blank" width="14" height="14" aria-hidden="true"></svg>
                   <span><strong>Evita ripetizioni giornaliere</strong><small>Mai le stesse domande in due sessioni dello stesso giorno</small></span>
                 </span>
                 <span class="toggle-wrap">
@@ -536,7 +429,7 @@
               </label>
               <label class="toggle-item">
                 <span class="toggle-item-label">
-                  <svg class="lg lg-clock" width="14" height="14" aria-hidden="true"></svg>
+                  <svg class="ic ic-clock" width="14" height="14" aria-hidden="true"></svg>
                   <span><strong>Priorità alle più datate</strong><small>Tra le già viste, preferisci quelle che non rivedi da più tempo</small></span>
                 </span>
                 <span class="toggle-wrap">
@@ -545,10 +438,10 @@
                 </span>
               </label>
 
-              <div class="toggle-section-label" style="margin-top:.55rem">Metacognizione</div>
+              <div class="toggle-section-label">Metacognizione</div>
               <label class="toggle-item toggle-item-meta">
                 <span class="toggle-item-label">
-                  <svg class="lg lg-clock" width="14" height="14" aria-hidden="true"></svg>
+                  <svg class="ic ic-clock" width="14" height="14" aria-hidden="true"></svg>
                   <span><strong>Chiedi il livello di sicurezza</strong><small>Rispondi veloce se sei sicuro, tieni premuto un attimo se stai tirando a indovinare</small></span>
                 </span>
                 <span class="toggle-wrap">
@@ -561,14 +454,13 @@
         <!-- Regole d'esame per materia (js/14-extra.js) -->
         <section class="card setup-rules" aria-labelledby="ruleTitle">
           <div class="card-head">
-            <div class="card-head-icon" aria-hidden="true"><svg class="lg lg-scroll" width="15" height="15" aria-hidden="true"></svg></div>
-            <h3 id="ruleTitle">Regole d'esame per materia</h3>
+            <h3 id="ruleTitle">Regole d’esame per materia</h3>
           </div>
-          <p class="card-hint">Valgono per «Simulazione d'Esame» quando in alto è selezionata una sola materia.</p>
+          <p class="card-hint">Valgono per «Simulazione d’esame» quando in alto è selezionata una sola materia.</p>
           <div class="rule-form">
             <label class="rule-field"><span>Materia</span><select id="ruleSubject" class="deck-input"></select></label>
             <label class="rule-field rule-field-num"><span>Domande</span><input type="number" id="ruleCount" class="deck-input" min="5" max="200" step="1" value="30" /></label>
-            <label class="rule-check"><input type="checkbox" id="ruleTimer" checked /> Timer (60 s a domanda)</label>
+            <label class="rule-check"><input type="checkbox" id="ruleTimer" class="check ic-check" checked /> Timer (60 s a domanda)</label>
             <button type="button" class="btn btn-primary btn-sm" id="btnRuleSave">Salva regola</button>
           </div>
           <ul class="rule-list" id="ruleList"></ul>
@@ -577,13 +469,12 @@
         <section class="card setup-decks" aria-labelledby="deckTitle">
           <div class="card-head card-head-spaced">
             <div class="card-head-left">
-              <div class="card-head-icon" aria-hidden="true"><svg class="lg lg-folder-invoices" width="15" height="15" aria-hidden="true"></svg></div>
               <h3 id="deckTitle">Mazzi tematici</h3>
             </div>
-            <button type="button" class="btn btn-ghost btn-sm" id="btnDeckImport">Importa mazzo</button>
+            <button type="button" class="btn btn-sm" id="btnDeckImport">Importa mazzo</button>
             <input type="file" id="deckFileInput" accept=".json,application/json" multiple hidden />
           </div>
-          <p class="card-hint">Raggruppa le domande per argomento. Virgola = una qualsiasi delle voci; più parole nella stessa voce = tutte insieme. Valgono le materie selezionate sopra.</p>
+          <p class="card-hint">Raccoglie le domande che contengono certe parole. Separa le alternative con una virgola; le parole di una stessa voce devono esserci tutte. Valgono le materie scelte sopra.</p>
           <div class="deck-form">
             <label class="sr-only" for="deckName">Nome del mazzo</label>
             <input type="text" id="deckName" class="deck-input" maxlength="80" placeholder="Nome, es. Ciclo cellulare" />
@@ -606,13 +497,7 @@
 
       <!-- Header di sessione: marchio, avanzamento, materia, tempo, punteggio -->
       <header class="quiz-topbar">
-        <div class="quiz-topbar-left">
-          <span class="quiz-brand" aria-hidden="true"><svg class="arena-emblem" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><use href="#arena-emblem"/></svg></span>
-          <div class="quiz-step">
-            <span class="quiz-step-lbl">Domanda</span>
-            <span class="quiz-progress-label" id="qNumBadge">1 / 20</span>
-          </div>
-        </div>
+        <span class="quiz-progress-label" id="qNumBadge">1 di 20</span>
         <div class="quiz-topbar-right">
           <!-- Timer a pillola: anello, tempo, controlli; preset e ritmo nel pannello a comparsa -->
           <div class="timer-card-big" id="timerCardBig" tabindex="0" aria-label="Tempo per la domanda: 60 secondi">
@@ -628,32 +513,38 @@
               <span class="timer-display" id="gaugeTimeText">1:00</span>
             </div>
             <div class="timer-btn-group">
-              <button type="button" class="timer-ctl" id="btnTimerPlay2" aria-label="Avvia o metti in pausa il timer" title="Avvia il timer: 60 secondi per questa domanda"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.6v14.8a1 1 0 0 0 1.5.86l12.4-7.4a1 1 0 0 0 0-1.72L7.5 3.74A1 1 0 0 0 6 4.6"/></svg></button>
+              <button type="button" class="timer-ctl" id="btnTimerPlay2" aria-label="Avvia o metti in pausa il timer" title="Avvia il timer: 60 secondi per questa domanda"><svg class="ic ic-play-fill" width="14" height="14" aria-hidden="true"></svg></button>
             </div>
           </div>
           <div class="score-live-pill" aria-label="Punteggio corrente">
-            <span class="score-live-icon" aria-hidden="true"><svg class="lg lg-star" width="14" height="14" aria-hidden="true"></svg></span>
-            <span class="score-live-num" id="liveSc">0.0</span>
-            <span class="score-live-lbl">pt</span>
+            <span class="score-live-num" id="liveSc">0</span>
+            <span class="score-live-lbl">punti</span>
           </div>
           <button type="button" class="timer-btn-sm" id="btnFocusMode"
-                  title="Modalità Focus (Z)" aria-label="Modalità Focus"><svg class="lg lg-visible" width="16" height="16" aria-hidden="true"></svg></button>
-        </div>
-        <div class="quiz-progress-bar" role="progressbar" id="quizProgressBar" aria-label="Avanzamento quiz"
-             aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-          <div class="quiz-progress-fill" id="quizProgFill" style="width:0%"></div>
+                  title="Modalità Focus (Z)" aria-label="Modalità Focus"><svg class="ic ic-corners-out" width="16" height="16" aria-hidden="true"></svg></button>
         </div>
       </header>
+
+      <!-- Esito di ogni domanda; toccandola si apre la mappa -->
+      <div class="quiz-strip-wrap">
+        <button type="button" class="q-strip" id="qStrip" aria-expanded="false" aria-controls="quizMap" aria-label="Apri la mappa delle domande"></button>
+        <aside class="quiz-map" id="quizMap" aria-label="Mappa delle domande" hidden>
+          <div class="qs-grid">
+            <div class="qs-tile qs-ok"><span class="qs-val" id="qsCorrect">0</span><span class="qs-lbl">giuste</span></div>
+            <div class="qs-tile qs-err"><span class="qs-val" id="qsWrong">0</span><span class="qs-lbl">sbagliate</span></div>
+            <div class="qs-tile"><span class="qs-val" id="qsOmit">0</span><span class="qs-lbl">omesse</span></div>
+            <div class="qs-tile"><span class="qs-val" id="qsAcc">—</span><span class="qs-lbl">precisione</span></div>
+          </div>
+          <div class="minimap-grid" id="qMinimap" role="group" aria-label="Vai a una domanda"></div>
+        </aside>
+      </div>
 
       <div class="quiz-body" id="quizScroll">
         <div class="quiz-main-col">
 
-          <div class="card question-card" id="questionCard">
-              <div class="question-card-header">
-                <span class="question-card-subj" id="qCardSubj">—</span>
-                <span class="q-source-badge" id="qSourceBadge" hidden></span>
-              </div>
+          <div class="question-card" id="questionCard">
               <div class="question-card-body">
+                <p class="question-meta" id="qCardSubj">—</p>
                 <p class="question-text" id="questionText">—</p>
               </div>
             </div>
@@ -665,49 +556,34 @@
 
           <div class="deep-dive" id="deepDivePanel" hidden>
               <div class="dd-verdict" id="ddVerdict" role="status" aria-live="polite"></div>
-              <button type="button" class="dd-header-btn" id="ddToggleBtn" aria-expanded="false" aria-controls="ddBody">
-                <span class="dd-header-inner">
-                  <svg class="lg lg-bookmark" width="15" height="15" aria-hidden="true"></svg>
-                  <span>Analisi</span>
-                </span>
-                <span class="dd-caret"><svg class="lg lg-expand-arrow" width="14" height="14" aria-hidden="true"></svg></span>
-              </button>
-              <div class="dd-grid" id="ddBody" role="region" aria-labelledby="ddToggleBtn" hidden>
+              <div class="dd-grid" id="ddBody" role="region" aria-label="Spiegazione">
                 <p class="dd-empty" id="ddEmpty" hidden>Per questa domanda non è disponibile una spiegazione: la risposta esatta è evidenziata qui sopra.</p>
                 <div class="dd-block dd-expl-block" id="ddExplBlock">
-                  <div class="dd-block-label">
-                    <svg class="lg lg-binoculars" width="15" height="15" aria-hidden="true"></svg> Spiegazione
-                  </div>
+                  <div class="dd-block-label">Spiegazione</div>
                   <p class="dd-block-text" id="ddExplanationText">—</p>
                 </div>
                 <div class="dd-block dd-extra-block" id="ddExtraBlock" hidden>
-                  <div class="dd-block-label">
-                    <svg class="lg lg-bookmark" width="14" height="14" aria-hidden="true"></svg> Approfondimento
-                  </div>
+                  <div class="dd-block-label">Approfondimento</div>
                   <p class="dd-block-text" id="ddExtraText">—</p>
                 </div>
                 <div class="dd-block dd-trick-block" id="ddTrickBlock">
-                  <div class="dd-block-label">
-                    <svg class="lg lg-gemini-ai" width="14" height="14" aria-hidden="true"></svg> Trucco rapido
-                  </div>
+                  <div class="dd-block-label">Trucco rapido</div>
                   <p class="dd-block-text" id="ddTrickText">—</p>
                 </div>
                 <div class="dd-block dd-topic-block" id="ddTopicBlock">
-                  <div class="dd-block-label">
-                    <svg class="lg lg-external-link" width="14" height="14" aria-hidden="true"></svg> Capitolo e argomento
-                  </div>
+                  <div class="dd-block-label">Capitolo e argomento</div>
                   <p class="dd-block-text" id="ddTopicText">—</p>
                 </div>
               </div>
               <!-- Note personali — Scholar Card -->
               <div class="dd-notes" id="ddNotes">
                 <button type="button" class="dd-notes-toggle" id="btnNotesToggle" aria-expanded="false" aria-controls="ddNotesBody">
-                  <span class="dd-notes-icon"><svg class="lg lg-edit" width="15" height="15" aria-hidden="true"></svg></span>
+                  <span class="dd-notes-icon"><svg class="ic ic-pencil-simple" width="15" height="15" aria-hidden="true"></svg></span>
                   <span class="dd-notes-text">
                     <span class="dd-notes-title">Le tue note</span>
                     <span class="dd-notes-preview" id="ddNotesPreview">Aggiungi un appunto su questa domanda</span>
                   </span>
-                  <span class="dd-notes-chev"><svg class="lg lg-expand-arrow" width="16" height="16" aria-hidden="true"></svg></span>
+                  <span class="dd-notes-chev"><svg class="ic ic-caret-down" width="16" height="16" aria-hidden="true"></svg></span>
                 </button>
                 <div class="dd-notes-body" id="ddNotesBody" hidden>
                 <div class="nc-shell">
@@ -719,11 +595,11 @@
                   <div class="nc-footer">
                     <span class="nc-status" data-nc-status aria-live="polite"></span>
                     <button type="button" class="btn btn-danger btn-sm nc-btn-del" id="btnDeleteNote" hidden>
-                      <svg class="lg lg-trash" width="14" height="14" aria-hidden="true"></svg>
+                      <svg class="ic ic-trash" width="14" height="14" aria-hidden="true"></svg>
                       <span>Elimina</span>
                     </button>
                     <button type="button" class="btn btn-primary btn-sm nc-btn-save" id="btnSaveNote">
-                      <svg class="lg lg-checkmark" width="14" height="14" aria-hidden="true"></svg>
+                      <svg class="ic ic-check" width="14" height="14" aria-hidden="true"></svg>
                       Salva nota
                     </button>
                   </div>
@@ -733,68 +609,31 @@
             </div>
         </div>
 
-        <aside class="quiz-side-col" aria-label="Andamento e mappa">
-          <div class="card quiz-stats-card" aria-label="Andamento sessione">
-              <div class="card-head card-head-spaced">
-                <div class="card-head-left">
-                  <div class="card-head-icon" aria-hidden="true">
-                    <svg class="lg lg-combo-chart" width="15" height="15" aria-hidden="true"></svg>
-                  </div>
-                  <h3>Sessione</h3>
-                </div>
-                <span class="qs-answered" id="qsAnswered">0 / 0</span>
-              </div>
-              <div class="qs-bar" aria-hidden="true">
-                <span class="qs-bar-ok" id="qsBarOk"></span><span class="qs-bar-err" id="qsBarErr"></span><span class="qs-bar-om" id="qsBarOm"></span>
-              </div>
-              <div class="qs-grid">
-                <div class="qs-tile qs-ok"><span class="qs-val" id="qsCorrect">0</span><span class="qs-lbl">Corrette</span></div>
-                <div class="qs-tile qs-err"><span class="qs-val" id="qsWrong">0</span><span class="qs-lbl">Errate</span></div>
-                <div class="qs-tile qs-om"><span class="qs-val" id="qsOmit">0</span><span class="qs-lbl">Omesse</span></div>
-                <div class="qs-tile"><span class="qs-val" id="qsAcc">—</span><span class="qs-lbl">Precisione</span></div>
-              </div>
-            </div>
-          <div class="card minimap-card">
-              <div class="card-head">
-                <div class="card-head-icon" aria-hidden="true">
-                  <svg class="lg lg-marker" width="15" height="15" aria-hidden="true"></svg>
-                </div>
-                <h3>Mappa</h3>
-              </div>
-              <div class="minimap-grid" id="qMinimap"
-                   role="group" aria-label="Navigazione domande"></div>
-              <div class="minimap-legend" aria-hidden="true">
-                <span class="ml-item"><span class="ml-dot ml-current"></span>corrente</span>
-                <span class="ml-item"><span class="ml-dot ml-correct"></span>corretta</span>
-                <span class="ml-item"><span class="ml-dot ml-wrong"></span>errata</span>
-                <span class="ml-item"><span class="ml-dot ml-omitted"></span>omessa</span>
-                <span class="ml-item"><span class="ml-dot ml-flagged"></span>segnata</span>
-              </div>
-            </div>
-        </aside>
       </div>
 
       <!-- Barra comandi ancorata in basso -->
       <nav class="quiz-nav" aria-label="Comandi quiz">
-        <button type="button" class="btn btn-ghost btn-back" id="btnPrevQ" disabled aria-label="Domanda precedente">
-          <svg class="lg lg-back" width="18" height="18" aria-hidden="true"></svg><span class="btn-label">Precedente</span>
+        <div class="quiz-nav-tray">
+        <button type="button" class="btn btn-back" id="btnPrevQ" disabled aria-label="Domanda precedente">
+          <svg class="ic ic-caret-left" width="18" height="18" aria-hidden="true"></svg><span class="btn-label">Indietro</span>
         </button>
         <button type="button" class="flag-btn" id="flagBtn" aria-label="Segna per revisione (tasto F)">
-          <svg class="lg lg-bookmark-ribbon" width="16" height="16" aria-hidden="true"></svg><span>Segna</span>
+          <svg class="ic ic-bookmark-simple" width="16" height="16" aria-hidden="true"></svg><span>Segna</span>
         </button>
         <span class="quiz-nav-spacer" aria-hidden="true"></span>
-        <button type="button" class="btn btn-ghost btn-omit" id="btnOmit">
-          <svg class="lg lg-cancel-2" width="16" height="16" aria-hidden="true"></svg><span>Ometti</span>
+        <button type="button" class="btn btn-omit" id="btnOmit">
+          <svg class="ic ic-minus-circle" width="16" height="16" aria-hidden="true"></svg><span>Ometti</span>
         </button>
         <button type="button" class="btn btn-danger btn-terminate" id="btnTerminate">
-          <svg class="lg lg-shutdown" width="16" height="16" aria-hidden="true"></svg><span>Termina</span>
+          <svg class="ic ic-sign-out" width="16" height="16" aria-hidden="true"></svg><span>Termina</span>
         </button>
         <button type="button" class="btn btn-primary btn-next" id="btnNextQ">
-          <span>Successiva</span><svg class="lg lg-forward" width="16" height="16" aria-hidden="true"></svg>
+          <span>Successiva</span><svg class="ic ic-caret-right" width="16" height="16" aria-hidden="true"></svg>
         </button>
         <button type="button" class="btn btn-success btn-finish hidden" id="btnFinish">
-          <svg class="lg lg-checked" width="16" height="16" aria-hidden="true"></svg><span>Concludi test</span>
+          <svg class="ic ic-check-circle" width="16" height="16" aria-hidden="true"></svg><span>Concludi</span>
         </button>
+        </div>
       </nav>
 
     </section>
@@ -806,18 +645,18 @@
     <section id="panel-results" class="panel" aria-label="Risultati Quiz">
       <div class="page-header">
         <div>
-          <h2 class="page-title">Risultati Sessione</h2>
+          <h2 class="page-title">Risultati</h2>
           <p class="page-sub" id="resultDateSub">—</p>
         </div>
         <div class="results-header-actions">
-          <button type="button" class="btn btn-ghost btn-sm" id="btnRetryWrong">
-            <svg class="lg lg-restart" width="14" height="14" aria-hidden="true"></svg> Rifai errori
+          <button type="button" class="btn btn-sm" id="btnRetryWrong">
+            <svg class="ic ic-arrow-counter-clockwise" width="14" height="14" aria-hidden="true"></svg> Rifai gli errori
           </button>
-          <button type="button" class="btn btn-teal btn-sm" id="btnPrintResults">
-            <svg class="lg lg-file" width="15" height="15" aria-hidden="true"></svg> Stampa PDF
+          <button type="button" class="btn btn-sm" id="btnPrintResults">
+            <svg class="ic ic-printer" width="15" height="15" aria-hidden="true"></svg> Stampa PDF
           </button>
           <button type="button" class="btn btn-primary btn-sm" id="btnGoSetup">
-            <svg class="lg lg-youtube-play" width="18" height="18" aria-hidden="true"></svg> Nuova sessione
+            <svg class="ic ic-play-fill" width="18" height="18" aria-hidden="true"></svg> Nuovo quiz
           </button>
         </div>
       </div>
@@ -831,7 +670,7 @@
           </svg>
           <div class="res-ring-center">
             <span class="res-ring-pct" id="resPct">0&#8239;%</span>
-            <span class="res-ring-lbl">corrette</span>
+            <span class="res-ring-lbl">giuste</span>
           </div>
         </div>
         <div class="res-main">
@@ -841,7 +680,6 @@
           <div class="res-score">
             <span class="res-score-num" id="scoreBig">0</span>
             <span class="res-score-unit" id="resScoreUnit">punti</span>
-            <span class="res-grade" id="gradeLetter" title="Valutazione">—</span>
           </div>
           <div class="res-goal" id="resGoal" hidden></div>
         </div>
@@ -849,7 +687,6 @@
       <div class="res-stats" id="scoreTiles"></div>
       <section class="card res-subjects">
         <div class="card-head">
-          <div class="card-head-icon" aria-hidden="true"><svg class="lg lg-combo-chart" width="16" height="16" aria-hidden="true"></svg></div>
           <h3 id="resAreasTitle">Dove ripassare</h3>
         </div>
         <div class="res-subj-list" id="resSubjects"></div>
@@ -857,16 +694,13 @@
       <div class="card">
         <div class="card-head card-head-spaced">
           <div class="card-head-left">
-            <div class="card-head-icon" aria-hidden="true">
-              <svg class="lg lg-check-all" width="14" height="14" aria-hidden="true"></svg>
-            </div>
-            <h3>Revisione Domande</h3>
+            <h3>Tutte le domande</h3>
           </div>
           <div class="chip-row" id="reviewChips">
             <button type="button" class="chip active" data-rf="all">Tutte</button>
-            <button type="button" class="chip" data-rf="wrong">Errate</button>
-            <button type="button" class="chip" data-rf="correct">Corrette</button>
-            <button type="button" class="chip" data-rf="omitted">Omesse</button>
+            <button type="button" class="chip" data-rf="wrong">Sbagliate</button>
+            <button type="button" class="chip" data-rf="correct">Giuste</button>
+            <button type="button" class="chip" data-rf="omitted">Senza risposta</button>
           </div>
         </div>
         <div class="review-list" id="reviewList"></div>
@@ -881,26 +715,14 @@
       <div class="page-header">
         <div>
           <h2 class="page-title">Statistiche</h2>
-          <p class="page-sub">Analisi del tuo percorso di studio</p>
+          <p class="page-sub">Come vanno le risposte, capitolo per capitolo</p>
         </div>
         <div class="stats-header-actions">
-          <button type="button" class="btn btn-ghost btn-sm" id="btnExportProfile">
-            <svg class="lg lg-download" width="14" height="14" aria-hidden="true"></svg> Esporta
-          </button>
-          <button type="button" class="btn btn-ghost btn-sm" id="btnImportProfile">
-            <svg class="lg lg-upload-2" width="14" height="14" aria-hidden="true"></svg> Importa
+          <button type="button" class="btn btn-sm" id="btnExportProfile">
+            <svg class="ic ic-export" width="14" height="14" aria-hidden="true"></svg> Esporta
           </button>
           <button type="button" class="btn btn-primary btn-sm" id="btnMergeProfile" title="Somma i progressi di un altro dispositivo, senza contare due volte la stessa risposta">
-            <svg class="lg lg-synchronize" width="14" height="14" aria-hidden="true"></svg> Unisci PC e iPad
-          </button>
-          <button type="button" class="btn btn-ghost btn-sm" id="btnBackupNow" title="Salva subito una copia completa (dati e domande)">
-            <svg class="lg lg-download" width="14" height="14" aria-hidden="true"></svg> Backup ora
-          </button>
-          <button type="button" class="btn btn-ghost btn-sm" id="btnBackupDir" title="Scegli una cartella dove ARENA salverà ogni giorno una copia (Chrome/Edge)">
-            <svg class="lg lg-folder-invoices" width="14" height="14" aria-hidden="true"></svg> Cartella backup
-          </button>
-          <button type="button" class="btn btn-ghost btn-sm" id="btnRestore">
-            <svg class="lg lg-restart" width="14" height="14" aria-hidden="true"></svg> Ripristina
+            <svg class="ic ic-arrows-clockwise" width="14" height="14" aria-hidden="true"></svg> Unisci PC e iPad
           </button>
           <input type="file" id="importInput" accept=".json,application/json" hidden />
           <input type="file" id="mergeInput" accept=".json,application/json" hidden />
@@ -911,66 +733,80 @@
       <div class="stats-grid">
         <div class="card st-radar">
           <div class="card-head">
-            <div class="card-head-icon" aria-hidden="true"><svg class="lg lg-combo-chart" width="15" height="15" aria-hidden="true"></svg></div>
-            <h3>Radar Globale</h3>
+            <h3>Confronto tra materie</h3>
           </div>
           <div class="radar-host" id="globalRadarHost"></div>
         </div>
         <div class="card st-trend">
           <div class="card-head">
-            <div class="card-head-icon" aria-hidden="true"><svg class="lg lg-combo-chart" width="15" height="15" aria-hidden="true"></svg></div>
-            <h3>Andamento Sessioni</h3>
+            <h3>Andamento</h3>
           </div>
-          <div class="trend-host">
-            <canvas id="trendCanvas" height="150"
-                    role="img" aria-label="Andamento sessioni"></canvas>
-          </div>
+          <p class="card-hint">Risposte giuste nelle ultime venti sessioni.</p>
+          <div class="trend-host" id="trendChart"></div>
         </div>
         <div class="card st-subj">
         <div class="card-head">
-          <div class="card-head-icon" aria-hidden="true"><svg class="lg lg-combo-chart" width="15" height="15" aria-hidden="true"></svg></div>
-          <h3>Dettaglio per Materia</h3>
+          <h3>Per materia</h3>
         </div>
         <div id="subjectBreakdown"></div>
       </div>
         <div class="card st-groups">
         <div class="card-head">
-          <div class="card-head-icon" aria-hidden="true"><svg class="lg lg-share-2" width="15" height="15" aria-hidden="true"></svg></div>
-          <h3>Gruppi di Debolezza</h3>
+          <h3>Domande che sbagli insieme</h3>
         </div>
-        <p class="page-sub" style="padding:0 1.4rem .5rem">Domande che sbagli spesso insieme — nessuna materia, emergono dal comportamento reale</p>
+        <p class="card-hint">Compaiono spesso insieme tra i tuoi errori: conviene ripassarle una dopo l’altra.</p>
         <div id="weaknessClusters"></div>
       </div>
         <div class="card st-calib">
         <div class="card-head">
-          <div class="card-head-icon" aria-hidden="true"><svg class="lg lg-clock" width="15" height="15" aria-hidden="true"></svg></div>
-          <h3>Calibrazione della Fiducia</h3>
+          <h3>Sicurezza e risultato</h3>
         </div>
-        <p class="page-sub" style="padding:0 1.4rem .5rem">Non solo se rispondi giusto, ma se sai di saperlo — attiva "Chiedi il livello di sicurezza" in Avvia Quiz</p>
+        <p class="card-hint">Quanto indovini quando dici di essere sicuro. Si attiva con «Chiedi il livello di sicurezza» nelle opzioni del quiz.</p>
         <div id="calibrationStats"></div>
       </div>
         <!-- Statistiche per argomento (js/14-extra.js) -->
         <section class="card st-topics" aria-labelledby="topicTitle">
           <div class="card-head">
-            <div class="card-head-icon" aria-hidden="true"><svg class="lg lg-bookmark" width="15" height="15" aria-hidden="true"></svg></div>
             <h3 id="topicTitle">Argomenti da rivedere</h3>
           </div>
           <p class="card-hint" id="topicHint">Dal campo «argomento» delle domande: i più deboli in alto.</p>
           <div id="topicStats"></div>
         </section>
         <!-- Azioni che cancellano: lontane da esportazione e backup, per non toccarle per sbaglio -->
+        <section class="card st-data" aria-labelledby="dataTitle">
+          <div class="card-head">
+            <h3 id="dataTitle">Copie di sicurezza</h3>
+          </div>
+          <p class="card-hint">ARENA salva una copia al giorno. «Importa» sostituisce i dati: per sommare PC e iPad usa «Unisci».</p>
+          <div class="danger-actions">
+            <button type="button" class="btn btn-sm" id="btnBackupNow" title="Salva subito una copia completa (dati e domande)">
+            <svg class="ic ic-cloud-check" width="14" height="14" aria-hidden="true"></svg> Backup ora
+          </button>
+            <button type="button" class="btn btn-sm" id="btnBackupDir" title="Scegli una cartella dove ARENA salverà ogni giorno una copia (Chrome/Edge)">
+            <svg class="ic ic-folder-open" width="14" height="14" aria-hidden="true"></svg> Cartella backup
+          </button>
+            <button type="button" class="btn btn-sm" id="btnRestore">
+            <svg class="ic ic-clock-counter-clockwise" width="14" height="14" aria-hidden="true"></svg> Ripristina
+          </button>
+            <button type="button" class="btn btn-sm" id="btnImportProfile">
+            <svg class="ic ic-download-simple" width="14" height="14" aria-hidden="true"></svg> Importa
+          </button>
+          </div>
+        </section>
         <section class="card st-danger" aria-labelledby="dangerTitle">
           <div class="card-head">
-            <div class="card-head-icon" aria-hidden="true"><svg class="lg lg-trash" width="15" height="15" aria-hidden="true"></svg></div>
             <h3 id="dangerTitle">Cancellazione dei dati</h3>
           </div>
           <p class="card-hint">Prima fai una copia con «Backup ora»: potrai tornare indietro con «Ripristina».</p>
           <div class="danger-actions">
             <button type="button" class="btn btn-sm btn-danger" id="btnResetStats">
-              <svg class="lg lg-restart" width="14" height="14" aria-hidden="true"></svg> Azzera statistiche
+              <svg class="ic ic-arrow-counter-clockwise" width="14" height="14" aria-hidden="true"></svg> Azzera statistiche
+            </button>
+            <button type="button" class="btn btn-sm btn-danger" id="btnClearDb">
+              <svg class="ic ic-archive" width="15" height="15" aria-hidden="true"></svg> Togli le domande
             </button>
             <button type="button" class="btn btn-sm btn-danger" id="btnResetAll">
-              <svg class="lg lg-trash" width="15" height="15" aria-hidden="true"></svg> Cancella tutto
+              <svg class="ic ic-trash" width="15" height="15" aria-hidden="true"></svg> Cancella tutto
             </button>
           </div>
         </section>
@@ -993,7 +829,6 @@
       <section class="card goals-badges">
         <div class="card-head card-head-spaced">
           <div class="card-head-left">
-            <div class="card-head-icon" aria-hidden="true"><svg class="lg lg-star" width="16" height="16" aria-hidden="true"></svg></div>
             <h3>Traguardi <span class="g-count" id="goalsBadgesCount"></span></h3>
           </div>
           <div class="seg goals-filter" role="group" aria-label="Filtra traguardi">
@@ -1011,48 +846,51 @@
     <!-- ─────────────────────────────────────
          PANEL: ERROR BANK
     ───────────────────────────────────── -->
-    <section id="panel-errors" class="panel" aria-label="Banca Errori">
+    <section id="panel-errors" class="panel" aria-label="Errori">
       <div class="page-header no-print">
         <div>
-          <h2 class="page-title">Banca Errori</h2>
+          <h2 class="page-title">Errori</h2>
           <p class="page-sub">Una domanda esce da qui dopo due risposte giuste, in giorni diversi</p>
         </div>
         <div class="errors-header-actions">
-          <button type="button" class="btn btn-sm btn-misconception hidden" id="btnMisconceptionReview">
-            <svg class="lg lg-idea" width="14" height="14" aria-hidden="true"></svg>
-            Ripasso Misconcezioni <span id="misconceptionCount" class="btn-count-badge">0</span>
+          <button type="button" class="btn btn-primary btn-sm" id="btnStartErrorsQuiz" disabled>
+            <svg class="ic ic-play-fill" width="18" height="18" aria-hidden="true"></svg> Quiz sugli errori
           </button>
-          <button type="button" class="btn btn-ghost btn-sm" id="btnExportErrors">
-            <svg class="lg lg-file" width="14" height="14" aria-hidden="true"></svg> Esporta JSON
+          <button type="button" class="btn btn-sm btn-tint hidden" id="btnMisconceptionReview">
+            <svg class="ic ic-brain" width="14" height="14" aria-hidden="true"></svg>
+            Convinzioni sbagliate <span id="misconceptionCount" class="btn-count-badge">0</span>
           </button>
-          <button type="button" class="btn btn-teal btn-sm" id="btnPrintErrors">
-            <svg class="lg lg-file" width="15" height="15" aria-hidden="true"></svg> Stampa PDF
+          <button type="button" class="btn btn-sm" id="btnExportErrors">
+            <svg class="ic ic-export" width="14" height="14" aria-hidden="true"></svg> Esporta JSON
+          </button>
+          <button type="button" class="btn btn-sm" id="btnPrintErrors">
+            <svg class="ic ic-printer" width="15" height="15" aria-hidden="true"></svg> Stampa PDF
           </button>
           <button type="button" class="btn btn-sm btn-danger" id="btnClearErrors">
-            <svg class="lg lg-trash" width="15" height="15" aria-hidden="true"></svg> Svuota
+            <svg class="ic ic-trash" width="15" height="15" aria-hidden="true"></svg> Svuota
           </button>
         </div>
       </div>
       <div class="errors-filter-row no-print">
         <div class="select-wrap">
-          <svg class="lg lg-menu" width="14" height="14" aria-hidden="true"></svg>
+          <svg class="ic ic-funnel-simple" width="14" height="14" aria-hidden="true"></svg>
           <select id="errSubjFilter" aria-label="Filtra per materia">
             <option value="all">Tutte le materie</option>
           </select>
         </div>
         <div class="select-wrap" hidden>
-          <svg class="lg lg-bookmark" width="14" height="14" aria-hidden="true"></svg>
+          <svg class="ic ic-book-open" width="14" height="14" aria-hidden="true"></svg>
           <select id="errChapFilter" aria-label="Filtra per capitolo"></select>
         </div>
         <div class="search-wrap">
-          <svg class="lg lg-search" width="14" height="14" aria-hidden="true"></svg>
+          <svg class="ic ic-magnifying-glass" width="14" height="14" aria-hidden="true"></svg>
           <input type="text" id="errSearch"
                  placeholder="Cerca nel testo della domanda…"
                  aria-label="Cerca errori" />
         </div>
       </div>
       <div id="errorsList">
-        <p class="empty-state">Nessun errore registrato — ottimo lavoro! 🎉</p>
+        <p class="empty-state">Nessun errore registrato</p>
       </div>
     </section>
 
@@ -1061,44 +899,44 @@
     <!-- ─────────────────────────────────────
          PANEL: CONTRASSEGNATE
     ───────────────────────────────────── -->
-    <section id="panel-flagged" class="panel" aria-label="Domande Contrassegnate">
+    <section id="panel-flagged" class="panel" aria-label="Domande segnate">
       <div class="page-header no-print">
         <div>
-          <h2 class="page-title">Domande Contrassegnate</h2>
-          <p class="page-sub">Domande contrassegnate con 🚩 durante i quiz</p>
+          <h2 class="page-title">Segnate</h2>
+          <p class="page-sub">Le domande che hai segnato durante i quiz</p>
         </div>
         <div class="errors-header-actions">
           <button type="button" class="btn btn-primary btn-sm" id="btnStartFlaggedQuiz" disabled>
-            <svg class="lg lg-youtube-play" width="18" height="18" aria-hidden="true"></svg> Quiz Contrassegnate
+            <svg class="ic ic-play-fill" width="18" height="18" aria-hidden="true"></svg> Quiz sulle segnate
           </button>
-          <button type="button" class="btn btn-teal btn-sm" id="btnPrintFlagged">
-            <svg class="lg lg-file" width="15" height="15" aria-hidden="true"></svg> Stampa PDF
+          <button type="button" class="btn btn-sm" id="btnPrintFlagged">
+            <svg class="ic ic-printer" width="15" height="15" aria-hidden="true"></svg> Stampa PDF
           </button>
           <button type="button" class="btn btn-sm btn-danger" id="btnClearFlagged">
-            <svg class="lg lg-trash" width="15" height="15" aria-hidden="true"></svg> Rimuovi tutti
+            <svg class="ic ic-trash" width="15" height="15" aria-hidden="true"></svg> Togli tutte
           </button>
         </div>
       </div>
       <div class="errors-filter-row no-print">
         <div class="select-wrap">
-          <svg class="lg lg-menu" width="14" height="14" aria-hidden="true"></svg>
+          <svg class="ic ic-funnel-simple" width="14" height="14" aria-hidden="true"></svg>
           <select id="flaggedSubjFilter" aria-label="Filtra per materia">
             <option value="all">Tutte le materie</option>
           </select>
         </div>
         <div class="select-wrap" hidden>
-          <svg class="lg lg-bookmark" width="14" height="14" aria-hidden="true"></svg>
+          <svg class="ic ic-book-open" width="14" height="14" aria-hidden="true"></svg>
           <select id="flaggedChapFilter" aria-label="Filtra per capitolo"></select>
         </div>
         <div class="search-wrap">
-          <svg class="lg lg-search" width="14" height="14" aria-hidden="true"></svg>
+          <svg class="ic ic-magnifying-glass" width="14" height="14" aria-hidden="true"></svg>
           <input type="text" id="flaggedSearch"
                  placeholder="Cerca nel testo della domanda…"
-                 aria-label="Cerca domande segnalate" />
+                 aria-label="Cerca domande segnate" />
         </div>
       </div>
       <div id="flaggedList">
-        <p class="empty-state">Nessuna domanda segnalata — usa 🚩 durante un quiz</p>
+        <p class="empty-state">Nessuna domanda segnata</p>
       </div>
     </section>
 
@@ -1106,37 +944,37 @@
     <!-- ─────────────────────────────────────
          PANEL: OMESSE
     ───────────────────────────────────── -->
-    <section id="panel-omitted" class="panel" aria-label="Domande Omesse">
+    <section id="panel-omitted" class="panel" aria-label="Domande omesse">
       <div class="page-header no-print">
         <div>
-          <h2 class="page-title">Domande Omesse</h2>
-          <p class="page-sub">Domande saltate durante i quiz — organizzate per materia</p>
+          <h2 class="page-title">Omesse</h2>
+          <p class="page-sub">Le domande che hai saltato durante i quiz</p>
         </div>
         <div class="errors-header-actions">
           <button type="button" class="btn btn-primary btn-sm" id="btnStartOmittedQuiz" disabled>
-            <svg class="lg lg-youtube-play" width="18" height="18" aria-hidden="true"></svg> Quiz Omesse
+            <svg class="ic ic-play-fill" width="18" height="18" aria-hidden="true"></svg> Quiz sulle omesse
           </button>
-          <button type="button" class="btn btn-teal btn-sm" id="btnPrintOmitted">
-            <svg class="lg lg-file" width="15" height="15" aria-hidden="true"></svg> Stampa PDF
+          <button type="button" class="btn btn-sm" id="btnPrintOmitted">
+            <svg class="ic ic-printer" width="15" height="15" aria-hidden="true"></svg> Stampa PDF
           </button>
           <button type="button" class="btn btn-sm btn-danger" id="btnClearOmitted">
-            <svg class="lg lg-trash" width="15" height="15" aria-hidden="true"></svg> Svuota
+            <svg class="ic ic-trash" width="15" height="15" aria-hidden="true"></svg> Svuota
           </button>
         </div>
       </div>
       <div class="errors-filter-row no-print">
         <div class="select-wrap">
-          <svg class="lg lg-menu" width="14" height="14" aria-hidden="true"></svg>
+          <svg class="ic ic-funnel-simple" width="14" height="14" aria-hidden="true"></svg>
           <select id="omittedSubjFilter" aria-label="Filtra per materia">
             <option value="all">Tutte le materie</option>
           </select>
         </div>
         <div class="select-wrap" hidden>
-          <svg class="lg lg-bookmark" width="14" height="14" aria-hidden="true"></svg>
+          <svg class="ic ic-book-open" width="14" height="14" aria-hidden="true"></svg>
           <select id="omittedChapFilter" aria-label="Filtra per capitolo"></select>
         </div>
         <div class="search-wrap">
-          <svg class="lg lg-search" width="14" height="14" aria-hidden="true"></svg>
+          <svg class="ic ic-magnifying-glass" width="14" height="14" aria-hidden="true"></svg>
           <input type="text" id="omittedSearch"
                  placeholder="Cerca nel testo della domanda…"
                  aria-label="Cerca domande omesse" />
@@ -1149,39 +987,39 @@
     <!-- ─────────────────────────────────────
          PANEL: FLASHCARD
     ───────────────────────────────────── -->
-    <section id="panel-flashcard" class="panel" aria-label="Ripasso Lampo">
+    <section id="panel-flashcard" class="panel" aria-label="Ripasso">
       <div id="fcSetup">
         <div class="page-header">
           <div>
-            <h2 class="page-title">Ripasso Lampo</h2>
-            <p class="page-sub">Rivedi le domande come flashcard. Clicca per scoprire la risposta e valuta il tuo livello.</p>
+            <h2 class="page-title">Ripasso</h2>
+            <p class="page-sub">Gira la carta per leggere la risposta, poi segna se la sapevi</p>
           </div>
         </div>
 
         <!-- Barra statistiche rapida -->
         <div class="fc-stats-bar">
           <div class="fc-stat-pill fc-stat-err" id="fcStatErr">
-            <svg class="lg lg-cancel" width="14" height="14" aria-hidden="true"></svg>
+            <svg class="ic ic-x-circle" width="14" height="14" aria-hidden="true"></svg>
             <span class="fc-stat-num" id="fcStatErrN">—</span>
             <span class="fc-stat-lbl">errori</span>
           </div>
           <div class="fc-stat-pill fc-stat-flag" id="fcStatFlag">
-            <svg class="lg lg-bookmark-ribbon" width="14" height="14" aria-hidden="true"></svg>
+            <svg class="ic ic-bookmark-simple" width="14" height="14" aria-hidden="true"></svg>
             <span class="fc-stat-num" id="fcStatFlagN">—</span>
             <span class="fc-stat-lbl">segnate</span>
           </div>
           <div class="fc-stat-pill fc-stat-omit" id="fcStatOmit">
-            <svg class="lg lg-cancel-2" width="14" height="14" aria-hidden="true"></svg>
+            <svg class="ic ic-minus-circle" width="14" height="14" aria-hidden="true"></svg>
             <span class="fc-stat-num" id="fcStatOmitN">—</span>
             <span class="fc-stat-lbl">omesse</span>
           </div>
           <div class="fc-stat-pill fc-stat-new" id="fcStatNew">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.18a10 10 0 0 1 3.8 0"/><path d="M13.9 21.82a10 10 0 0 1-3.8 0"/><path d="M17.6 3.72a10 10 0 0 1 2.7 2.7"/><path d="M2.18 13.9a10 10 0 0 1 0-3.8"/><path d="M20.28 17.6a10 10 0 0 1-2.7 2.7"/><path d="M21.82 10.1a10 10 0 0 1 0 3.8"/><path d="M3.72 6.4a10 10 0 0 1 2.7-2.7"/><path d="M6.4 20.28a10 10 0 0 1-2.7-2.7"/></svg>
+            <svg class="ic ic-sparkle" width="14" height="14" aria-hidden="true"></svg>
             <span class="fc-stat-num" id="fcStatNewN">—</span>
             <span class="fc-stat-lbl">mai viste</span>
           </div>
           <div class="fc-stat-pill fc-stat-due" id="fcStatDue">
-            <svg class="lg lg-calendar" width="14" height="14" aria-hidden="true"></svg>
+            <svg class="ic ic-arrows-clockwise" width="14" height="14" aria-hidden="true"></svg>
             <span class="fc-stat-num" id="fcStatDueN">—</span>
             <span class="fc-stat-lbl">in scadenza</span>
           </div>
@@ -1191,7 +1029,6 @@
           <!-- Materie -->
           <div class="card">
             <div class="card-head">
-              <div class="card-head-icon" aria-hidden="true"><svg class="lg lg-bookmark" width="16" height="16" aria-hidden="true"></svg></div>
               <h3>Materie</h3>
             </div>
             <div id="fcSubjectChecks" class="subj-checklist fc-subj-area"></div>
@@ -1199,12 +1036,12 @@
             <summary>
               <span class="chap-name">Capitoli</span>
               <span class="chap-value">Tutti</span>
-              <svg class="lg lg-expand-arrow chap-caret" width="14" height="14" aria-hidden="true"></svg>
+              <svg class="ic ic-caret-down chap-caret" width="14" height="14" aria-hidden="true"></svg>
             </summary>
             <div class="chap-body">
               <div class="chap-hint">
                 <span>Spunta uno o più capitoli. Senza spunte valgono tutti.</span>
-                <button type="button" class="btn btn-xs btn-ghost chap-reset" hidden>Tutti i capitoli</button>
+                <button type="button" class="btn btn-xs chap-reset" hidden>Tutti i capitoli</button>
               </div>
               <div class="chap-list"></div>
             </div>
@@ -1214,58 +1051,56 @@
           <!-- Modalità + Avvia -->
           <div class="card fc-options-card">
             <div class="card-head">
-              <div class="card-head-icon" aria-hidden="true"><svg class="lg lg-home" width="16" height="16" aria-hidden="true"></svg></div>
               <h3>Modalità</h3>
             </div>
             <div class="fc-mode-grid">
               <label class="fc-mode-tile">
                 <input type="radio" name="fcStatus" value="all" checked />
                 <span class="fc-mode-icon">
-                  <svg class="lg lg-folder-invoices" width="16" height="16" aria-hidden="true"></svg>
+                  <svg class="ic ic-stack" width="16" height="16" aria-hidden="true"></svg>
                 </span>
                 <span class="fc-mode-label">Tutte</span>
               </label>
               <label class="fc-mode-tile fc-mode-err">
                 <input type="radio" name="fcStatus" value="wrong" />
                 <span class="fc-mode-icon">
-                  <svg class="lg lg-cancel" width="16" height="16" aria-hidden="true"></svg>
+                  <svg class="ic ic-x-circle" width="16" height="16" aria-hidden="true"></svg>
                 </span>
                 <span class="fc-mode-label">Errori</span>
               </label>
               <label class="fc-mode-tile fc-mode-flag">
                 <input type="radio" name="fcStatus" value="flagged" />
                 <span class="fc-mode-icon">
-                  <svg class="lg lg-bookmark-ribbon" width="16" height="16" aria-hidden="true"></svg>
+                  <svg class="ic ic-bookmark-simple" width="16" height="16" aria-hidden="true"></svg>
                 </span>
                 <span class="fc-mode-label">Segnate</span>
               </label>
               <label class="fc-mode-tile fc-mode-omit">
                 <input type="radio" name="fcStatus" value="omitted" />
                 <span class="fc-mode-icon">
-                  <svg class="lg lg-cancel-2" width="16" height="16" aria-hidden="true"></svg>
+                  <svg class="ic ic-minus-circle" width="16" height="16" aria-hidden="true"></svg>
                 </span>
                 <span class="fc-mode-label">Omesse</span>
               </label>
               <label class="fc-mode-tile fc-mode-new">
                 <input type="radio" name="fcStatus" value="never" />
                 <span class="fc-mode-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.18a10 10 0 0 1 3.8 0"/><path d="M13.9 21.82a10 10 0 0 1-3.8 0"/><path d="M17.6 3.72a10 10 0 0 1 2.7 2.7"/><path d="M2.18 13.9a10 10 0 0 1 0-3.8"/><path d="M20.28 17.6a10 10 0 0 1-2.7 2.7"/><path d="M21.82 10.1a10 10 0 0 1 0 3.8"/><path d="M3.72 6.4a10 10 0 0 1 2.7-2.7"/><path d="M6.4 20.28a10 10 0 0 1-2.7-2.7"/></svg>
+                  <svg class="ic ic-sparkle" width="16" height="16" aria-hidden="true"></svg>
                 </span>
                 <span class="fc-mode-label">Mai viste</span>
               </label>
               <label class="fc-mode-tile fc-mode-spaced">
                 <input type="radio" name="fcStatus" value="spaced" />
                 <span class="fc-mode-icon">
-                  <svg class="lg lg-calendar" width="16" height="16" aria-hidden="true"></svg>
+                  <svg class="ic ic-arrows-clockwise" width="16" height="16" aria-hidden="true"></svg>
                 </span>
                 <span class="fc-mode-label">Ripetizione</span>
               </label>
             </div>
 
             <div class="fc-avail-row">
-              <span class="fc-avail-lbl">Disponibili</span>
+              <span class="fc-avail-lbl">Domande disponibili</span>
               <span class="fc-avail-count" id="fcAvailCount">0</span>
-              <span class="fc-avail-lbl">domande</span>
             </div>
 
             <!-- Opzione ordine -->
@@ -1279,46 +1114,46 @@
             </div>
 
             <button type="button" class="btn btn-primary btn-full" id="btnStartFlash" disabled>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4.6v14.8a1 1 0 0 0 1.5.86l12.4-7.4a1 1 0 0 0 0-1.72L7.5 3.74A1 1 0 0 0 6 4.6"/></svg>
-              Avvia Ripasso
+              <svg class="ic ic-play-fill" width="15" height="15" aria-hidden="true"></svg>
+              Inizia
             </button>
           </div>
         </div>
       </div>
       <div id="fcArena" class="hidden">
         <div class="fc-arena-bar">
-          <button type="button" class="btn btn-ghost btn-sm" id="btnFcExit">
-            <svg class="lg lg-back" width="14" height="14" aria-hidden="true"></svg> Esci
+          <button type="button" class="btn btn-sm" id="btnFcExit">
+            <svg class="ic ic-x" width="14" height="14" aria-hidden="true"></svg> Esci
           </button>
           <span class="fc-counter" id="fcCounter">1 / 0</span>
           <div class="fc-nav-btns">
-            <button type="button" class="btn btn-ghost btn-sm" id="btnFcPrev" aria-label="Precedente">
-              <svg class="lg lg-back" width="14" height="14" aria-hidden="true"></svg>
+            <button type="button" class="btn btn-sm" id="btnFcPrev" aria-label="Precedente">
+              <svg class="ic ic-caret-left" width="14" height="14" aria-hidden="true"></svg>
             </button>
-            <button type="button" class="btn btn-ghost btn-sm" id="btnFcNext" aria-label="Prossima">
-              <svg class="lg lg-forward" width="14" height="14" aria-hidden="true"></svg>
+            <button type="button" class="btn btn-sm" id="btnFcNext" aria-label="Prossima">
+              <svg class="ic ic-caret-right" width="14" height="14" aria-hidden="true"></svg>
             </button>
           </div>
         </div>
         <div class="fc-scene">
           <div class="fc-flipper" id="fcFlipWrap"
-               role="button" tabindex="0" aria-label="Clicca per girare la card">
+               role="button" tabindex="0" aria-label="Gira la carta">
             <div class="fc-card-inner">
               <div class="fc-face fc-front card">
-                <span class="fc-side-pill fc-side-pill-front">DOMANDA</span>
+                <span class="fc-side-pill fc-side-pill-front">Domanda</span>
                 <p class="fc-q-text" id="fcQText">—</p>
                 <span class="fc-subj-tag" id="fcSubjTag">—</span>
                 <span class="fc-hint">
-                  <svg class="lg lg-hand-cursor" width="14" height="14" aria-hidden="true"></svg> clicca per la risposta
+                  <svg class="ic ic-hand-tap" width="14" height="14" aria-hidden="true"></svg> gira per la risposta
                 </span>
               </div>
               <div class="fc-face fc-back card">
-                <span class="fc-side-pill fc-side-pill-back">RISPOSTA</span>
+                <span class="fc-side-pill fc-side-pill-back">Risposta</span>
                 <p class="fc-ans-text" id="fcAnsText">—</p>
                 <p class="fc-exp-text" id="fcExpText"></p>
                 <p class="fc-extra-text" id="fcExtraText" hidden></p>
                 <span class="fc-hint">
-                  <svg class="lg lg-refresh" width="14" height="14" aria-hidden="true"></svg> clicca per girare
+                  <svg class="ic ic-arrows-clockwise" width="14" height="14" aria-hidden="true"></svg> gira di nuovo
                 </span>
               </div>
             </div>
@@ -1327,10 +1162,10 @@
         <!-- Feedback ripetizione spaziata — visibili solo dopo il flip -->
         <div class="fc-feedback-row hidden" id="fcFeedbackRow">
           <button type="button" class="btn btn-danger btn-sm" id="btnFcWrong">
-<svg class="lg lg-cancel" width="15" height="15" aria-hidden="true"></svg> Non lo sapevo
+<svg class="ic ic-x" width="15" height="15" aria-hidden="true"></svg> Non lo sapevo
           </button>
           <button type="button" class="btn btn-success btn-sm" id="btnFcCorrect">
-<svg class="lg lg-checkmark" width="15" height="15" aria-hidden="true"></svg> Lo sapevo
+<svg class="ic ic-check" width="15" height="15" aria-hidden="true"></svg> Lo sapevo
           </button>
         </div>
       </div>
@@ -1347,41 +1182,41 @@
     <span class="dock-indicator" aria-hidden="true"></span>
     <div class="dock-group" role="group" aria-label="Studio">
       <button type="button" class="bnav-btn active" data-panel="dashboard" aria-current="page">
-      <span class="bnav-icon-wrap"><svg class="lg lg-home" width="20" height="20" aria-hidden="true"></svg></span>
+      <span class="bnav-icon-wrap"><svg class="ic ic-house" width="20" height="20" aria-hidden="true"></svg></span>
       <span class="bnav-label">Home</span>
       </button>
       <button type="button" class="bnav-btn" data-panel="setup">
-      <span class="bnav-icon-wrap"><svg class="lg lg-checked-2" width="20" height="20" aria-hidden="true"></svg></span>
+      <span class="bnav-icon-wrap"><svg class="ic ic-list-checks" width="20" height="20" aria-hidden="true"></svg></span>
       <span class="bnav-label">Quiz</span>
       </button>
       <button type="button" class="bnav-btn" data-panel="flashcard">
-      <span class="bnav-icon-wrap"><svg class="lg lg-bookmark" width="20" height="20" aria-hidden="true"></svg></span>
+      <span class="bnav-icon-wrap"><svg class="ic ic-cards-three" width="20" height="20" aria-hidden="true"></svg></span>
       <span class="bnav-label">Ripasso</span>
       </button>
     </div>
     <span class="dock-sep" aria-hidden="true"></span>
     <div class="dock-group" role="group" aria-label="Revisione">
       <button type="button" class="bnav-btn" data-panel="errors">
-      <span class="bnav-icon-wrap"><svg class="lg lg-close-window" width="20" height="20" aria-hidden="true"></svg><span class="nav-badge nav-badge-err" id="snavErrCount"></span></span>
+      <span class="bnav-icon-wrap"><svg class="ic ic-x-circle" width="20" height="20" aria-hidden="true"></svg><span class="nav-badge nav-badge-err" id="snavErrCount"></span></span>
       <span class="bnav-label">Errori</span>
       </button>
       <button type="button" class="bnav-btn" data-panel="flagged">
-      <span class="bnav-icon-wrap"><svg class="lg lg-bookmark-ribbon" width="20" height="20" aria-hidden="true"></svg><span class="nav-badge" id="snavFlagCount"></span></span>
+      <span class="bnav-icon-wrap"><svg class="ic ic-bookmark-simple" width="20" height="20" aria-hidden="true"></svg><span class="nav-badge" id="snavFlagCount"></span></span>
       <span class="bnav-label">Segnate</span>
       </button>
       <button type="button" class="bnav-btn" data-panel="omitted">
-      <span class="bnav-icon-wrap"><svg class="lg lg-cancel-2" width="20" height="20" aria-hidden="true"></svg><span class="nav-badge nav-badge-omit" id="snavOmitCount"></span></span>
+      <span class="bnav-icon-wrap"><svg class="ic ic-minus-circle" width="20" height="20" aria-hidden="true"></svg><span class="nav-badge nav-badge-omit" id="snavOmitCount"></span></span>
       <span class="bnav-label">Omesse</span>
       </button>
     </div>
     <span class="dock-sep" aria-hidden="true"></span>
     <div class="dock-group" role="group" aria-label="Analisi">
       <button type="button" class="bnav-btn" data-panel="stats">
-      <span class="bnav-icon-wrap"><svg class="lg lg-combo-chart" width="20" height="20" aria-hidden="true"></svg></span>
+      <span class="bnav-icon-wrap"><svg class="ic ic-chart-bar" width="20" height="20" aria-hidden="true"></svg></span>
       <span class="bnav-label">Statistiche</span>
       </button>
       <button type="button" class="bnav-btn" data-panel="goals">
-      <span class="bnav-icon-wrap"><svg class="lg lg-star" width="20" height="20" aria-hidden="true"></svg></span>
+      <span class="bnav-icon-wrap"><svg class="ic ic-target" width="20" height="20" aria-hidden="true"></svg></span>
       <span class="bnav-label">Obiettivi</span>
       </button>
     </div>
@@ -1393,94 +1228,49 @@
        OVERLAYS
   ══════════════════════════════════════════ -->
 
-  <!-- Shortcuts modal -->
-  <div id="modalShortcuts" class="modal-overlay hidden"
-       role="dialog" aria-modal="true" aria-label="Tasti rapidi">
-    <div class="modal-box card">
+  <!-- Finestre: <dialog> nativo. Il fuoco resta dentro, Esc le chiude e la pagina sotto è inerte.
+       [data-close] e il tocco fuori dal riquadro le chiudono (openDialog, 02-interfaccia.js). -->
+  <dialog id="modalShortcuts" aria-labelledby="shortcutsTitle">
+    <div class="modal-box">
       <div class="modal-box-head">
-        <h3><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 8h.01"/><path d="M12 12h.01"/><path d="M14 8h.01"/><path d="M16 12h.01"/><path d="M18 8h.01"/><path d="M6 8h.01"/><path d="M7 16h10"/><path d="M8 12h.01"/><rect width="20" height="16" x="2" y="4" rx="2"/></svg> Tasti Rapidi</h3>
-        <button type="button" class="icon-btn" id="btnCloseShortcuts" aria-label="Chiudi">
-          <svg class="lg lg-cancel" width="14" height="14" aria-hidden="true"></svg>
-        </button>
+        <h3 id="shortcutsTitle">Tasti rapidi</h3>
+        <button type="button" class="icon-btn" data-close aria-label="Chiudi"><svg class="ic ic-x" width="18" height="18" aria-hidden="true"></svg></button>
       </div>
-      <div class="shortcut-list">
-        <div class="sc-row">
-          <div class="kbds"><kbd>1</kbd>–<kbd>5</kbd> <kbd>A</kbd>–<kbd>E</kbd></div>
-          <span>Seleziona risposta (solo le opzioni presenti)</span>
-        </div>
-        <div class="sc-row"><kbd>Spazio</kbd><span>Prossima domanda</span></div>
-        <div class="sc-row"><kbd>F</kbd><span>Segna la domanda</span></div>
-        <div class="sc-row"><kbd>S</kbd><span>Apri / Chiudi analisi risposta</span></div>
-        <div class="sc-row"><kbd>O</kbd><span>Ometti domanda</span></div>
-        <div class="sc-row"><kbd>Z</kbd><span>Modalità Focus (nascondi UI)</span></div>
-        <div class="sc-row"><kbd>←</kbd><span>Domanda precedente</span></div>
-        <div class="sc-row"><kbd>→</kbd><span>Domanda successiva</span></div>
-        <div class="sc-row"><kbd>?</kbd><span>Questa finestra</span></div>
-      </div>
+      <dl class="shortcut-list">
+        <div class="sc-row"><dt>Scegli la risposta</dt><dd><kbd>1</kbd>–<kbd>5</kbd> o <kbd>A</kbd>–<kbd>E</kbd></dd></div>
+        <div class="sc-row"><dt>Domanda successiva</dt><dd><kbd>Spazio</kbd> o <kbd>→</kbd></dd></div>
+        <div class="sc-row"><dt>Domanda precedente</dt><dd><kbd>←</kbd></dd></div>
+        <div class="sc-row"><dt>Segna la domanda</dt><dd><kbd>F</kbd></dd></div>
+        <div class="sc-row"><dt>Ometti la domanda</dt><dd><kbd>O</kbd></dd></div>
+        <div class="sc-row"><dt>Mappa delle domande</dt><dd><kbd>M</kbd></dd></div>
+        <div class="sc-row"><dt>Nascondi i comandi</dt><dd><kbd>Z</kbd></dd></div>
+        <div class="sc-row"><dt>Gira la carta, in Ripasso</dt><dd><kbd>Spazio</kbd></dd></div>
+        <div class="sc-row"><dt>Cerca</dt><dd><kbd>Ctrl</kbd> <kbd>K</kbd></dd></div>
+        <div class="sc-row"><dt>Questa finestra</dt><dd><kbd>?</kbd></dd></div>
+      </dl>
     </div>
-  </div>
+  </dialog>
 
-  <!-- Terminate quiz modal -->
-  <div id="modalTerminate" class="modal-overlay hidden"
-       role="dialog" aria-modal="true" aria-label="Conferma terminazione quiz">
-    <div class="modal-box card">
-      <div class="modal-box-head">
-        <h3><svg class="lg lg-shutdown" width="14" height="14" aria-hidden="true"></svg> Termina il Quiz?</h3>
-        <button type="button" class="icon-btn" id="btnCloseTerminate" aria-label="Chiudi">
-          <svg class="lg lg-cancel" width="14" height="14" aria-hidden="true"></svg>
-        </button>
-      </div>
-      <p style="font-size:.84rem;color:var(--txt-2);line-height:1.65;margin-bottom:1.25rem">
-        Stai per terminare il quiz in anticipo.<br>
-        Le domande non risposte verranno conteggiate come omesse.
-      </p>
-      <div style="display:flex;gap:.6rem;justify-content:flex-end">
-        <button type="button" class="btn btn-ghost btn-sm" id="btnTerminateCancel">
-          <svg class="lg lg-back" width="14" height="14" aria-hidden="true"></svg> Continua
-        </button>
-        <button type="button" class="btn btn-danger" id="btnTerminateConfirm">
-          <svg class="lg lg-shutdown" width="14" height="14" aria-hidden="true"></svg> Sì, termina
-        </button>
-      </div>
-    </div>
-  </div>
-
-
-
-  <!-- Global Search Modal -->
-  <div id="modalGlobalSearch" class="modal-overlay hidden"
-       role="dialog" aria-modal="true" aria-label="Ricerca globale">
-    <div class="modal-box card modal-search-box">
+  <dialog id="modalGlobalSearch" class="dialog-top" aria-label="Cerca">
+    <div class="modal-box modal-search-box">
       <div class="search-modal-head">
-        <span class="search-modal-icon"><svg class="lg lg-search" width="14" height="14" aria-hidden="true"></svg></span>
+        <span class="search-modal-icon"><svg class="ic ic-magnifying-glass" width="20" height="20" aria-hidden="true"></svg></span>
         <input type="text" id="globalSearchInput" class="search-modal-input"
-               placeholder="Cerca domande, risposte, argomenti..."
-               autocomplete="off" />
-        <button type="button" class="icon-btn" id="btnCloseGlobalSearch" aria-label="Chiudi">
-          <svg class="lg lg-cancel" width="14" height="14" aria-hidden="true"></svg>
-        </button>
+               placeholder="Cerca domande, risposte, argomenti…" aria-label="Cerca domande, risposte, argomenti"
+               autocomplete="off" enterkeyhint="search" />
+        <button type="button" class="icon-btn" data-close aria-label="Chiudi"><svg class="ic ic-x" width="18" height="18" aria-hidden="true"></svg></button>
       </div>
-      <div id="globalSearchResults" class="search-modal-results">
-        <p class="empty-state" style="padding:2rem">Inizia a digitare per cercare...</p>
-      </div>
+      <div id="globalSearchResults" class="search-modal-results" aria-live="polite"></div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- Ripasso Misconcezioni: risposta sbagliata e corretta affiancate, non
-       solo la domanda da rifare — il confronto diretto è quello che disinnesca
-       davvero un'idea sbagliata radicata, la semplice ri-esposizione spesso no -->
-  <div id="modalMisconceptions" class="modal-overlay hidden"
-       role="dialog" aria-modal="true" aria-labelledby="misconceptionTitle">
-    <div class="modal-box card modal-misconception-box">
+  <!-- Convinzioni sbagliate: la risposta data accanto a quella giusta. Il confronto
+       corregge un'idea radicata meglio del semplice rifare la domanda -->
+  <dialog id="modalMisconceptions" aria-labelledby="misconceptionTitle">
+    <div class="modal-box modal-misconception-box">
       <div class="modal-box-head">
-        <h3 id="misconceptionTitle">
-          <svg class="lg lg-idea" width="15" height="15" aria-hidden="true"></svg>
-          Ripasso Misconcezioni
-          <span id="misconceptionProgress" class="misconception-progress">1/1</span>
-        </h3>
-        <button type="button" class="icon-btn" id="btnCloseMisconceptions" aria-label="Chiudi">
-          <svg class="lg lg-cancel" width="14" height="14" aria-hidden="true"></svg>
-        </button>
+        <h3 id="misconceptionTitle">Convinzioni sbagliate <span id="misconceptionProgress" class="misconception-progress">1/1</span></h3>
+        <button type="button" class="icon-btn" data-close aria-label="Chiudi"><svg class="ic ic-x" width="18" height="18" aria-hidden="true"></svg></button>
       </div>
       <p class="misconception-question" id="misconceptionQuestion"></p>
       <div class="misconception-compare">
@@ -1489,44 +1279,30 @@
           <p id="misconceptionWrongText"></p>
         </div>
         <div class="misconception-block misconception-right">
-          <span class="misconception-block-label">Risposta corretta</span>
+          <span class="misconception-block-label">Risposta esatta</span>
           <p id="misconceptionRightText"></p>
         </div>
       </div>
       <p class="misconception-explain hidden" id="misconceptionExplain"></p>
       <div class="misconception-footer">
-        <button type="button" class="btn btn-ghost btn-sm" id="btnMisconceptionPrev">
-          <svg class="lg lg-back" width="14" height="14" aria-hidden="true"></svg> Precedente
-        </button>
-        <button type="button" class="btn btn-teal btn-sm" id="btnMisconceptionNext">
-          Successiva <svg class="lg lg-forward" width="14" height="14" aria-hidden="true"></svg>
-        </button>
+        <button type="button" class="btn" id="btnMisconceptionPrev">Precedente</button>
+        <button type="button" class="btn btn-primary" id="btnMisconceptionNext">Successiva</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- Generic confirm modal (replaces all native confirm() calls) -->
-  <div id="modalConfirm" class="modal-overlay hidden"
-       role="dialog" aria-modal="true" aria-labelledby="modalConfirmTitle">
-    <div class="modal-box card">
-      <div class="modal-box-head">
-        <h3 id="modalConfirmTitle"><span id="modalConfirmIcon"><svg class="lg lg-info" width="14" height="14" aria-hidden="true"></svg></span> <span id="modalConfirmHeading">Conferma</span></h3>
-        <button type="button" class="icon-btn" id="btnConfirmClose" aria-label="Chiudi">
-          <svg class="lg lg-cancel" width="14" height="14" aria-hidden="true"></svg>
-        </button>
-      </div>
-      <p id="modalConfirmBody" style="font-size:.84rem;color:var(--txt-2);line-height:1.68;margin-bottom:1.25rem;white-space:pre-line"></p>
-      <div style="display:flex;gap:.6rem;justify-content:flex-end">
-        <button type="button" class="btn btn-ghost btn-sm" id="btnConfirmCancel">
-          <svg class="lg lg-cancel" width="14" height="14" aria-hidden="true"></svg> Annulla
-        </button>
-        <button type="button" class="btn btn-danger" id="btnConfirmOk">
-          <span id="modalConfirmOkIcon"><svg class="lg lg-checkmark" width="14" height="14" aria-hidden="true"></svg></span>
-          <span id="modalConfirmOkLabel">Conferma</span>
-        </button>
+  <!-- Conferma: la riempie showConfirm() -->
+  <dialog id="modalConfirm" aria-labelledby="modalConfirmHeading" aria-describedby="modalConfirmBody">
+    <div class="modal-box modal-alert">
+      <span class="tile tile-lg" id="modalConfirmIcon" aria-hidden="true"></span>
+      <h3 id="modalConfirmHeading"></h3>
+      <p id="modalConfirmBody"></p>
+      <div class="modal-alert-actions">
+        <button type="button" class="btn" id="btnConfirmCancel" data-close>Annulla</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmOk">Conferma</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
 
   <!-- Live overlays -->
@@ -1535,10 +1311,10 @@
   <div id="badgePopup" class="badge-popup hidden" role="alert">
     <div class="badge-popup-inner">
       <div class="badge-popup-icon-wrap">
-        <span class="badge-popup-emoji" id="badgePopupEmoji">🏆</span>
+        <span id="badgePopupIcon"></span>
       </div>
       <div class="badge-popup-text">
-        <p class="badge-popup-eyebrow">Traguardo Sbloccato!</p>
+        <p class="badge-popup-eyebrow">Traguardo sbloccato</p>
         <p class="badge-popup-name" id="badgePopupName">—</p>
         <p class="badge-popup-desc" id="badgePopupDesc"></p>
       </div>
@@ -1546,36 +1322,32 @@
   </div>
 
   <div id="streakPopup" class="streak-popup hidden" role="alert">
-    <div class="streak-flames">
-      <div class="streak-flame"></div>
-      <div class="streak-flame"></div>
-      <div class="streak-flame"></div>
-    </div>
+    <svg class="ic ic-fire-fill" width="40" height="40" aria-hidden="true"></svg>
     <div class="streak-number" id="streakNumber">5</div>
-    <div class="streak-sublabel">di fila! 🔥</div>
+    <div class="streak-sublabel">giuste di fila</div>
   </div>
 
 
   <!-- Logica divisa per area; ordine di caricamento obbligatorio (scope globale condiviso). -->
   <!-- ?v= cambia a ogni pubblicazione (stesso numero in sw.js): evita che il browser mescoli file vecchi e nuovi -->
-  <script src="js/01-base.js?v=7"></script>
-  <script src="js/02-interfaccia.js?v=7"></script>
-  <script src="js/03-dati.js?v=7"></script>
-  <script src="js/04-dashboard.js?v=7"></script>
-  <script src="js/05-avvio-quiz.js?v=7"></script>
-  <script src="js/06-domanda.js?v=7"></script>
-  <script src="js/07-motore-quiz.js?v=7"></script>
-  <script src="js/08-risultati.js?v=7"></script>
-  <script src="js/09-pannelli.js?v=7"></script>
-  <script src="js/10-flashcard-avvio.js?v=7"></script>
-  <script src="js/11-colonne-calendario.js?v=7"></script>
-  <script src="js/12-sincronizzazione.js?v=7"></script>
-  <script src="js/13-mazzi.js?v=7"></script>
-  <script src="js/14-extra.js?v=7"></script>
-  <script src="js/16-capitoli.js?v=7"></script>
-  <script src="js/17-sessione.js?v=7"></script>
-  <script src="js/18-font.js?v=7"></script>
-  <script src="js/19-registro.js?v=7"></script>
-  <script src="js/15-ipados.js?v=7"></script>
+  <script src="js/01-base.js?v=8"></script>
+  <script src="js/02-interfaccia.js?v=8"></script>
+  <script src="js/03-dati.js?v=8"></script>
+  <script src="js/04-dashboard.js?v=8"></script>
+  <script src="js/05-avvio-quiz.js?v=8"></script>
+  <script src="js/06-domanda.js?v=8"></script>
+  <script src="js/07-motore-quiz.js?v=8"></script>
+  <script src="js/08-risultati.js?v=8"></script>
+  <script src="js/09-pannelli.js?v=8"></script>
+  <script src="js/10-flashcard-avvio.js?v=8"></script>
+  <script src="js/11-colonne-calendario.js?v=8"></script>
+  <script src="js/12-sincronizzazione.js?v=8"></script>
+  <script src="js/13-mazzi.js?v=8"></script>
+  <script src="js/14-extra.js?v=8"></script>
+  <script src="js/16-capitoli.js?v=8"></script>
+  <script src="js/17-sessione.js?v=8"></script>
+  <script src="js/18-font.js?v=8"></script>
+  <script src="js/19-registro.js?v=8"></script>
+  <script src="js/15-ipados.js?v=8"></script>
 </body>
 </html>

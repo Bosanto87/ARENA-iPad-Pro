@@ -90,7 +90,7 @@ function renderChapterBox(scope) {
   box.querySelector('.chap-list').innerHTML = subjects.map(s => `
     ${subjects.length > 1 ? `<p class="chap-subj">${esc(SUBJ_SHORT[s] || s)}</p>` : ''}
     ${_chapters[s].map(c => `<label class="chap-row">
-      <input type="checkbox" value="${esc(c.key)}" ${_chapSel[scope].has(c.key) ? 'checked' : ''}>
+      <input type="checkbox" class="check ic-check" value="${esc(c.key)}" ${_chapSel[scope].has(c.key) ? 'checked' : ''}>
       <span class="chap-num">${esc(c.label)}</span>
       <span class="chap-title">${esc(c.title)}</span>
       <span class="chap-cnt" data-chap-cnt="${esc(c.key)}"></span>
@@ -186,15 +186,15 @@ function chapterStatsHTML() {
   const list = chapterStats().sort((a, b) => rank(a) - rank(b) || (rank(a) < 2 ? a.pct - b.pct : 0));
   if (!list.length) return '';
   return `<ul class="topic-list">${list.map(({ c, n, ok, seen, total, pct }) => {
-    const col = pct === null ? 'var(--txt-3)' : pct >= 70 ? 'var(--green)' : pct >= 40 ? 'var(--amber)' : 'var(--red)';
+    const col = pct === null ? 'var(--txt-3)' : pct >= 70 ? 'var(--tone-green)' : pct >= 40 ? 'var(--tone-orange)' : 'var(--tone-red)';
     return `<li class="topic-row">
       <div class="topic-main">
         <span class="topic-name">${esc(chapterName(c))}</span>
         <span class="topic-meta">${seen} di ${total} viste · ${n ? `${ok}/${n} giuste${n < MIN_CHAPTER_ANSWERS ? ' (pochi dati)' : ''}` : 'da iniziare'}</span>
         <div class="topic-bar" aria-hidden="true"><span style="width:${pct ?? 0}%;background:${col}"></span></div>
       </div>
-      <span class="topic-pct" style="color:${col}">${pct === null ? '—' : `${pct}\u202F%`}</span>
-      <button type="button" class="btn btn-ghost btn-sm" data-chapter="${esc(c.key)}" aria-label="${n ? 'Ripassa' : 'Inizia'}: ${esc(chapterName(c))}">${n ? 'Ripassa' : 'Inizia'}</button>
+      <span class="topic-pct">${pct === null ? '—' : `${pct}\u202F%`}</span>
+      <button type="button" class="btn btn-tint btn-sm" data-chapter="${esc(c.key)}" aria-label="${n ? 'Ripassa' : 'Inizia'}: ${esc(chapterName(c))}">${n ? 'Ripassa' : 'Inizia'}</button>
     </li>`;
   }).join('')}</ul>`;
 }

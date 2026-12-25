@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "ARENA — Piattaforma quiz e simulazioni d'esame",
+  "name": "ARENA",
   "short_name": "ARENA",
   "description": "Quiz e simulazioni d'esame per Infermieristica, anche offline.",
   "lang": "it",
@@ -12,8 +12,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#0B1020",
-  "theme_color": "#0B1020",
+  "background_color": "#1b1c1f",
+  "theme_color": "#1b1c1f",
   "categories": [
     "education",
     "productivity"

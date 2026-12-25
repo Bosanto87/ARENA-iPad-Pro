@@ -9,11 +9,13 @@ Tutti con licenza libera SIL Open Font License 1.1. Testo completo e autori: `LI
 | Encode Sans | Testi, con il carattere «Come le dispense» |
 | Source Serif 4 | Spiegazioni, con il carattere «Come le dispense» |
 | Commissioner | Lettere greche (α, β, γ) nei testi |
-| Geist, Geist Mono | Palette Graphite |
-| Inter, Sora, JetBrains Mono | Palette Blu |
-| Inter, Instrument Serif, JetBrains Mono | Palette Ink |
-| Manrope, IBM Plex Mono | Palette Forest |
-| Inter, Bricolage Grotesque, IBM Plex Mono | Palette Terracotta |
+| Geist | Colori «Grafite», con il carattere «Della palette» |
+| Inter, Sora | Colori «Blu», con il carattere «Della palette» |
+| Inter, Instrument Serif | Colori «Inchiostro», con il carattere «Della palette» |
+| Manrope | Colori «Bosco», con il carattere «Della palette» |
+| Inter, Bricolage Grotesque | Colori «Terracotta», con il carattere «Della palette» |
+
+Il carattere «Di sistema» usa quello del dispositivo (San Francisco su iPad e iPhone): non ha file inclusi.
 
 ## Font commerciali: non inclusi
 

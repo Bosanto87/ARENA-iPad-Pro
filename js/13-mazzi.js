@@ -63,10 +63,10 @@ function renderDecks() {
         </div>
         <div class="deck-actions">
           <button type="button" class="btn btn-primary btn-sm" data-deck-act="start" ${p.n ? '' : 'disabled'}>Avvia</button>
-          <button type="button" class="btn btn-accent btn-sm" data-deck-act="review" ${p.due ? '' : 'disabled'} title="Solo le domande del mazzo in scadenza nella ripetizione spaziata">Ripasso${p.due ? ` (${p.due})` : ''}</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-deck-act="refresh" title="Ricalcola con le domande caricate ora">Aggiorna</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-deck-act="export">Esporta</button>
-          <button type="button" class="btn btn-ghost btn-sm deck-del" data-deck-act="delete" aria-label="Elimina il mazzo ${esc(d.nome)}">Elimina</button>
+          <button type="button" class="btn btn-tint btn-sm" data-deck-act="review" ${p.due ? '' : 'disabled'} title="Solo le domande del mazzo in scadenza nella ripetizione spaziata">Ripasso${p.due ? ` (${p.due})` : ''}</button>
+          <button type="button" class="btn btn-sm" data-deck-act="refresh" title="Ricalcola con le domande caricate ora">Aggiorna</button>
+          <button type="button" class="btn btn-sm" data-deck-act="export">Esporta</button>
+          <button type="button" class="btn btn-sm deck-del" data-deck-act="delete" aria-label="Elimina il mazzo ${esc(d.nome)}">Elimina</button>
         </div>
       </article>`;
   }).join('');
@@ -82,7 +82,7 @@ function createDeck() {
   _decks.push({ id: 'm' + Date.now().toString(36), nome, parole, materie, ids, creato: Date.now() });
   _saveDecks(); renderDecks();
   el('deckName').value = ''; el('deckWords').value = '';
-  toast(`Mazzo «${esc(nome)}» creato con ${ids.length} domande`, 'success');
+  toast(`Mazzo «${nome}» creato con ${ids.length} domande`, 'success');
 }
 
 function _deckAction(act, deck) {
@@ -107,9 +107,9 @@ function _deckAction(act, deck) {
     downloadJSON({ tipo: 'arena-mazzo', versione: 1, ...deck }, `mazzo_${safe}.json`);
   } else if (act === 'delete') {
     showConfirm({
-      heading: `Eliminare il mazzo «${esc(deck.nome)}»?`,
+      heading: `Eliminare il mazzo «${deck.nome}»?`,
       body: 'Le domande e i tuoi progressi restano: si cancella solo il raggruppamento.',
-      okLabel: 'Elimina', okIcon: 'ph-trash', danger: true,
+      okLabel: 'Elimina', okIcon: 'trash', danger: true,
       onOk: () => { _decks = _decks.filter(d => d !== deck); _saveDecks(); renderDecks(); }
     });
   }
@@ -128,8 +128,8 @@ function importDeckFile(file) {
         ids: d.ids.map(String), creato: Date.now()
       });
       _saveDecks(); renderDecks();
-      toast(`Mazzo «${esc(d.nome)}» importato`, 'success');
-    } catch { toast(`❌ ${esc(file.name)}: non è un mazzo ARENA valido`, 'error'); }
+      toast(`Mazzo «${d.nome}» importato`, 'success');
+    } catch { toast(`${file.name}: non è un mazzo ARENA valido`, 'error'); }
   };
   fr.readAsText(file);
 }

@@ -276,8 +276,7 @@ function mergeProgress(p) {
   for (let i = _log.length - 1; i >= 0 && _log[i][2] === 1; i--) cur++;
   S.streak = { cur, best: Math.max(S.streak.best || 0, p.streak?.best || 0, cur) };
 
-  _saveRegistro(); saveState();
-  updateHUD(); updateErrorCount(); updateFlagCount(); updateOmitCount();
+  _saveRegistro(); saveState(); updateErrorCount(); updateFlagCount(); updateOmitCount();
   refreshDashboard(); refreshSetupCounts(); renderExamRules();
   if (el('panel-stats')?.classList.contains('active')) renderStats();
   return added.length;
@@ -288,11 +287,11 @@ async function mergeFile(file) {
   try { p = JSON.parse(await file.text()); }
   catch { toast('File non valido', 'error'); return; }
   if (!Array.isArray(p?.registro) || !p.dispositivo) {
-    toast('Questo file viene da una versione precedente. Apri ARENA aggiornata sull\'altro dispositivo ed esporta di nuovo.', 'warning', 8000);
+    toast('Questo file viene da una versione precedente. Apri ARENA aggiornata sull’altro dispositivo ed esporta di nuovo.', 'warning', 8000);
     return;
   }
   if (p.dispositivo === _device.id) {
-    toast('Questo file viene da questo stesso dispositivo: scegli quello esportato dall\'altro.', 'warning', 6000);
+    toast('Questo file viene da questo stesso dispositivo: scegli quello esportato dall’altro.', 'warning', 6000);
     return;
   }
   const have = new Set(_log.map(_rowKey));
@@ -301,7 +300,7 @@ async function mergeFile(file) {
   showConfirm({
     heading: 'Unire i progressi?',
     body: `${firstTime ? 'È la prima unione con questo dispositivo: si aggiunge anche il suo storico.' : 'I due dispositivi sono già stati uniti.'}\nRisposte nuove in arrivo: ${fresh}.\nPrima salvo una copia: puoi tornare indietro con «Ripristina».`,
-    okLabel: 'Unisci', okIcon: 'check-circle', danger: false,
+    okLabel: 'Unisci', okIcon: 'arrows-clockwise', danger: false,
     onOk: async () => {
       try {
         await runBackup({ force: true });

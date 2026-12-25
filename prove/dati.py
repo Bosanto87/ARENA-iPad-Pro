@@ -49,4 +49,16 @@ assert len(versions) == 1, f"Versioni diverse tra index.html e sw.js: {sorted(ve
 for script in re.findall(r'src="(js/[\w-]+\.js)', page):
     assert (app / script).exists(), f"Manca {script}"
     assert f"./{script}" in worker, f"{script} non è tra i file per l'uso senza rete (sw.js)"
+for name in ("style.css", "icone.css", "capitoli.json"):
+    assert f"./{name}" in worker, f"{name} non è tra i file per l'uso senza rete (sw.js)"
+
+# Un'icona usata ma assente da icone.css resta un quadratino vuoto: va rigenerata con strumenti/icone.mjs
+code = page + "".join(p.read_text(encoding="utf-8") for p in sorted((app / "js").glob("*.js")))
+icons = (app / "icone.css").read_text(encoding="utf-8")
+used_icons = set(re.findall(r"\bic-([a-z0-9-]+)\b(?!\$)", code))
+used_icons |= set(re.findall(r"(?:_si\(|icon: ?|okIcon: ?|emptyState\()'([a-z0-9-]+)'", code))
+missing_icons = {n for n in used_icons if f".ic-{n}{{" not in icons}
+assert not missing_icons, f"Icone mancanti in icone.css: {sorted(missing_icons)}"
+print(f"{len(used_icons)} icone, tutte presenti")
+
 print(f"Versione {versions.pop()}: {len(ids)} domande, tutto in ordine")

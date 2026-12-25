@@ -7,9 +7,8 @@ const el = id => document.getElementById(id);
 // Cache degli elementi HUD più acceduti (popolata dopo DOMContentLoaded)
 const EL = {};
 function cacheHotElements() {
-  ['metricTotal','metricStreak','metricScore',
-   'snavErrCount','snavFlagCount','snavOmitCount',
-   'quizProgFill','quizProgressBar','liveSc',
+  ['snavErrCount','snavFlagCount','snavOmitCount',
+   'liveSc',
    'gaugeTimeText','gaugeFill'
   ].forEach(id => { EL[id] = document.getElementById(id); });
 }
@@ -77,7 +76,7 @@ function enhanceSelect(select) {
     panel.hidden = true;
     trigger.setAttribute('aria-expanded', 'false');
     wrap.classList.remove('cs-open');
-    if (onDocClick) { document.removeEventListener('mousedown', onDocClick); onDocClick = null; }
+    if (onDocClick) { document.removeEventListener('pointerdown', onDocClick); onDocClick = null; }
   };
   const openPanel = () => {
     list.innerHTML = '';
@@ -102,7 +101,7 @@ function enhanceSelect(select) {
     trigger.setAttribute('aria-expanded', 'true');
     wrap.classList.add('cs-open');
     onDocClick = e => { if (!wrap.contains(e.target)) closePanel(); };
-    document.addEventListener('mousedown', onDocClick);
+    document.addEventListener('pointerdown', onDocClick);
   };
 
   trigger.addEventListener('click', () => { panel.hidden ? openPanel() : closePanel(); });
@@ -112,9 +111,8 @@ function enhanceSelect(select) {
   fitWidth();
 }
 const fmtTime = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
-const fmtDate = ts => ts ? new Date(ts).toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'2-digit'}) : '—';
+const fmtDay = ts => { const d = new Date(ts); return d.toLocaleDateString('it-IT', { day:'numeric', month:'short', ...(d.getFullYear() !== new Date().getFullYear() && { year:'numeric' }) }); };
 const fmtDateFull = ts => ts ? new Date(ts).toLocaleDateString('it-IT',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '—';
-const hexRgba = (hex,a) => { const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16); return `rgba(${r},${g},${b},${a})`; };
 const shuffle = arr => { const a=[...arr]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 const stripLetter = s => String(s||'').replace(/^[A-Ea-e]\s*[).\-–]\s*/,'').trim();
 // Maiuscole e minuscole contano: nei genotipi «DD», «Dd» e «dd» sono risposte diverse
@@ -139,8 +137,8 @@ function resolveCorrectFormatted(q) {
 
 /* ── TOAST ───────────────────────────────────────────────────── */
 const TOAST_ICON = {
-  success:'check-circle', error:'x-circle',
-  warning:'warning-circle', info:'info'
+  success:'check-circle-fill', error:'x-circle-fill',
+  warning:'warning-circle-fill', info:'info-fill'
 };
 function toast(msg, type='info', dur=3000) {
   const host = el('toastHost');
@@ -150,59 +148,38 @@ function toast(msg, type='info', dur=3000) {
   const msgSpan = document.createElement('span');
   msgSpan.className = 'toast-msg';
   msgSpan.textContent = msg;
-  t.innerHTML = `
-    <div class="toast-icon">${_si(TOAST_ICON[type]||'info')}</div>
-    <div class="toast-body"></div>
-    <div class="toast-bar" style="animation-duration:${dur}ms"></div>`;
-  t.querySelector('.toast-body').appendChild(msgSpan);
+  t.innerHTML = _si(TOAST_ICON[type] || 'info', 18);
+  t.appendChild(msgSpan);
   host.appendChild(t);
   setTimeout(() => {
-    t.style.cssText = 'opacity:0;transform:translateX(20px) scale(.94);transition:.26s ease';
+    t.classList.add('is-leaving');
     setTimeout(() => t.remove(), 280);
   }, dur);
 }
 
 
 /* ── CONFIRM MODAL ───────────────────────────────────────────── */
-function showConfirm({ heading, body, okLabel='Conferma', okIcon='check-circle', danger=true, onOk }) {
-  // 1. Popolamento UI e icone
+function openDialog(id) {
+  const d = el(id);
+  if (!d._bound) { // sul <dialog> e non sul documento: Safari su iPad non fa risalire i tocchi fuori dal riquadro
+    d._bound = true;
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+  }
+  if (!d.open) d.showModal();
+}
+function closeDialog(id) { const d = el(id); if (d?.open) d.close(); }
+/* Chiede conferma. Con un'azione che cancella il fuoco parte da «Annulla». */
+function showConfirm({ heading, body, okLabel = 'Conferma', okIcon = 'question', danger = true, onOk }) {
   el('modalConfirmHeading').textContent = heading;
-  el('modalConfirmBody').textContent    = body;
-  el('modalConfirmOkLabel').textContent = okLabel;
-  el('modalConfirmOkIcon').innerHTML    = _si(okIcon, 14);
-  el('modalConfirmIcon').innerHTML      = danger ? _si('warning-circle', 14) : _si('question', 14);
-  
-  const okBtn = el('btnConfirmOk');
-  const cancelBtn = el('btnConfirmCancel');
-  const closeBtn = el('btnConfirmClose');
-  const modal = el('modalConfirm');
-  
-  okBtn.className = `btn ${danger ? 'btn-danger' : 'btn-primary'} btn-sm`;
-  modal.classList.remove('hidden');
-
-  // 2. Funzione di pulizia (rimuove i listener per non accumularli in memoria)
-  const cleanup = () => {
-    modal.classList.add('hidden');
-    okBtn.removeEventListener('click', handleOk);
-    cancelBtn.removeEventListener('click', cleanup);
-    closeBtn.removeEventListener('click', cleanup);
-    modal.removeEventListener('click', handleOutside);
-  };
-
-  function handleOk() {
-    cleanup();
-    if (typeof onOk === 'function') onOk(); // Esegue l'azione solo se confermato
-  }
-
-  function handleOutside(e) {
-    if (e.target === modal) cleanup();
-  }
-
-  // 3. Aggancio dei listener "una tantum"
-  okBtn.addEventListener('click', handleOk);
-  cancelBtn.addEventListener('click', cleanup);
-  closeBtn.addEventListener('click', cleanup);
-  modal.addEventListener('click', handleOutside);
+  el('modalConfirmBody').textContent = body;
+  el('modalConfirmIcon').className = `tile tile-lg tone-${danger ? 'red' : 'ink'}`;
+  el('modalConfirmIcon').innerHTML = _si(okIcon, 26);
+  const ok = el('btnConfirmOk');
+  ok.textContent = okLabel;
+  ok.className = `btn ${danger ? 'btn-danger' : 'btn-primary'}`;
+  ok.onclick = () => { closeDialog('modalConfirm'); onOk?.(); };
+  openDialog('modalConfirm');
+  (danger ? el('btnConfirmCancel') : ok).focus();
 }
 
 
@@ -211,14 +188,7 @@ function emptyState(icon, text) {
   return `<p class="empty-state"><span class="empty-state-icon">${_si(icon, 20)}</span>${text}</p>`;
 }
 
-/* ── Source badge helpers ── */
-const _hexRgb = hex => {
-  const r = parseInt(hex.slice(1,3),16);
-  const g = parseInt(hex.slice(3,5),16);
-  const b = parseInt(hex.slice(5,7),16);
-  return `${r},${g},${b}`;
-};
-/* ── SOURCE BADGE — etichetta dal compositeId, accordata al colore materia ── */
+/* ── ETICHETTA DELLA FONTE: capitolo o nome del file ── */
 function qSourceLabel(id) {
   if (!id) return '';
   const stem = String(id).split('__')[0];
@@ -227,17 +197,11 @@ function qSourceLabel(id) {
     .replace(/[_-]+/g, ' ')
     .trim();
 }
-/* subject opzionale: se passato colora il badge col colore materia */
 function qSourceBadge(id, subject) {
   const chap = chapterOf(id, subject); // il capitolo dice più del nome del file
   const lbl = chap ? chap.label : qSourceLabel(id);
   if (!lbl) return '';
-  const col    = (subject && SUBJ_COLOR[subject]) || null;
-  const colAttr = col
-    ? ` style="--qsb-col:${col};--qsb-rgb:${_hexRgb(col)}"`
-    : '';
-  const icon = '<svg class="lg lg-box" width="12" height="12" aria-hidden="true"></svg>';
-  return `<span class="q-source-badge"${colAttr}${chap ? ` title="${esc(chapterName(chap))}"` : ''}><span class="qsb-icon">${icon}</span>${esc(lbl)}</span>`;
+  return `<span class="q-source-badge"${chap ? ` title="${esc(chapterName(chap))}"` : ''}>${esc(lbl)}</span>`;
 }
 
 
@@ -247,7 +211,7 @@ function navigateTo(panel) {
     showConfirm({
       heading: 'Sospendere il quiz?',
       body: 'Lo ritrovi nella Home e riparti da questa domanda.',
-      okLabel: 'Sospendi', okIcon: 'ph-sign-out', danger: false,
+      okLabel: 'Sospendi', okIcon: 'sign-out', danger: false,
       onOk: () => { suspendQuiz(); _doNavigate(panel); }
     });
     return;
@@ -274,33 +238,19 @@ window.addEventListener('resize', () => requestAnimationFrame(moveDockIndicator)
 document.fonts?.ready?.then(() => moveDockIndicator());
 
 function _doNavigate(panel) {
-  if (panel !== 'results' && S._isRetrySession) S._isRetrySession = false;
+  // «Rifai gli errori» vale per un quiz solo: si dimentica uscendo, non entrando nel quiz
+  if (panel !== 'results' && panel !== 'quiz') S._isRetrySession = false;
+  if (panel === 'quiz') toggleQuizMap(false);
   document.querySelectorAll('.bnav-btn[data-panel]').forEach(b => {
     b.classList.toggle('active', b.dataset.panel === panel);
     if (b.dataset.panel === panel) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
-  moveDockIndicator();
   // L'area dei contenuti è il contenitore che scorre: ogni pagina riparte dall'alto
   const host = el('contentHost'); if (host) host.scrollTop = 0;
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   const target = el(`panel-${panel}`);
   if (target) target.classList.add('active');
-
-  // Update topbar breadcrumb
-  const pInfo = PANEL_INFO[panel];
-  if (pInfo) {
-    const bcIcon     = el('topbarBcIcon');
-    const bcLabel    = el('topbarBcLabel');
-    const bcSublabel = el('topbarBcSublabel');
-    if (bcIcon) {
-      bcIcon.innerHTML = _si(pInfo.icon, 16);
-    }
-    if (bcLabel)    bcLabel.textContent    = pInfo.label;
-    if (bcSublabel) {
-      bcSublabel.textContent = pInfo.sublabel || '';
-      bcSublabel.hidden      = !pInfo.sublabel;
-    }
-  }
+  moveDockIndicator(); // dopo il cambio di pagina: durante il quiz la barra è nascosta e non ha misure
 
   if (panel==='stats')     renderStats();
   if (panel==='goals')     renderGoals();
@@ -310,6 +260,6 @@ function _doNavigate(panel) {
   if (panel==='flashcard')  { initFlashcardSetup(); updateFcStats(); }
   if (panel==='dashboard') refreshDashboard();
   if (panel==='setup')     { refreshSetupCounts(); if (typeof renderDecks === 'function') renderDecks(); if (typeof renderExamRules === 'function') renderExamRules(); }
-  renderRails();
+  if (panel !== 'dashboard') renderExamCountdown();
 }
 

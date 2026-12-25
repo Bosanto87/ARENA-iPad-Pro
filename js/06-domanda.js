@@ -8,33 +8,11 @@ function renderQuestion() {
   const ans = S.quiz.answers[S.quiz.idx];
   const tot = S.quiz.questions.length;
   const isLast = S.quiz.idx === tot - 1;
-  const col = SUBJ_COLOR[q.materia] || '#888';
 
-  el('qNumBadge').textContent = `${S.quiz.idx + 1} / ${tot}`;
+  el('qNumBadge').textContent = `${S.quiz.idx + 1} di ${tot}`;
 
-  // Question card — colour strip via CSS custom property
-  const card = el('questionCard');
-  card.style.setProperty('--q-col', col);
-  el('qCardSubj').textContent = q.materia || '';
-  // Badge fonte (nome file senza estensione)
-  const srcBadgeEl = el('qSourceBadge');
-  if (srcBadgeEl) {
-    // Il capitolo compare solo dopo la risposta (showDeepDive): qui sarebbe un indizio
-    const lbl = chapterOf(q._id, q.materia) ? '' : qSourceLabel(q._id);
-    srcBadgeEl.hidden = !lbl;
-    if (lbl) {
-      const col = (q.materia && SUBJ_COLOR[q.materia]) || null;
-      if (col) {
-        srcBadgeEl.style.setProperty('--qsb-col', col);
-        srcBadgeEl.style.setProperty('--qsb-rgb', _hexRgb(col));
-      } else {
-        srcBadgeEl.style.removeProperty('--qsb-col');
-        srcBadgeEl.style.removeProperty('--qsb-rgb');
-      }
-      const icon = '<svg class="lg lg-box" width="12" height="12" aria-hidden="true"></svg>';
-      srcBadgeEl.innerHTML = `<span class="qsb-icon">${icon}</span>${esc(lbl)}`;
-    }
-  }
+  // Il capitolo compare solo dopo la risposta (showDeepDive): qui sarebbe un indizio
+  el('qCardSubj').textContent = [subjName(q.materia || ''), chapterOf(q._id, q.materia) ? '' : qSourceLabel(q._id)].filter(Boolean).join(' · ');
   // Sistema espansione brani: testi > 450 char vengono contratti con pulsante
   const rawTesto = q.testo_domanda || q.domanda || '—';
   const qTextEl  = el('questionText');
@@ -48,7 +26,7 @@ function renderQuestion() {
     expandBtn.setAttribute('aria-label', 'Espandi o riduci brano');
     expandBtn.innerHTML   =
       '<span class="btn-text">Leggi tutto</span>' +
-      '<svg class="icon-chevron lg lg-expand-arrow" width="14" height="14" aria-hidden="true"></svg>';
+      '<svg class="icon-chevron ic ic-caret-down" width="14" height="14" aria-hidden="true"></svg>';
     expandBtn.addEventListener('click', () => {
       container.classList.toggle('is-expanded');
       container.classList.toggle('is-collapsed');
@@ -60,7 +38,7 @@ function renderQuestion() {
     qTextEl.textContent = rawTesto;
   }
 
-  el('flagBtn').classList.toggle('flagged', ans.flagged);
+  setFlagBtn(ans.flagged);
 
   // Opzioni: un pulsante per ogni alternativa reale (4 o 5), nessuno slot fisso.
   // La lettera nasce dall'indice; il contenitore riceve il conteggio per
@@ -75,7 +53,7 @@ function renderQuestion() {
     btn.dataset.idx = i;
     btn.dataset.letter = letter;
     // Nessun aria-label: il testo visibile (lettera + risposta) è già il nome accessibile
-    btn.innerHTML   = `<span class="opt-press-ring"></span><span class="opt-press-edge"></span><span class="option-letter" aria-hidden="true">${letter}</span><span class="option-text">${esc(opt.text)}</span><span class="option-state" aria-hidden="true">${_si('check-circle', 18)}${_si('x-circle', 18)}</span>`;
+    btn.innerHTML   = `<span class="opt-press-ring"></span><span class="opt-press-edge"></span><span class="option-letter" aria-hidden="true">${letter}</span><span class="option-text">${esc(opt.text)}</span><span class="option-state" aria-hidden="true">${_si('check-circle-fill', 22)}${_si('x-circle-fill', 22)}</span>`;
     bindOptionGesture(btn, i);
     frag.appendChild(btn);
   });
@@ -93,8 +71,6 @@ function renderQuestion() {
     showDeepDive(q);
   } else {
     el('deepDivePanel').hidden = true;
-    el('ddBody').hidden = true;
-    el('ddToggleBtn').setAttribute('aria-expanded', 'false');
     // Pulisci l'area CE note per non mostrare quella della domanda precedente
     const noteArea = el('ddNoteArea');
     if (noteArea) { ceSetHTML(noteArea, ''); noteArea.dataset.qid = ''; }
@@ -107,11 +83,7 @@ function renderQuestion() {
   el('btnNextQ').classList.toggle('hidden', isLast);
   el('btnFinish').classList.toggle('hidden', !isLast);
 
-  // Progress bar
-  const pct = (S.quiz.idx + 1) / tot * 100;
-  el('quizProgFill').style.width = pct + '%';
-  el('quizProgressBar').setAttribute('aria-valuenow', Math.round(pct));
-  el('liveSc').textContent = calcLiveScore().toFixed(1);
+  el('liveSc').textContent = fmtPoints(calcLiveScore());
 
   renderMinimap();
   updateQuizStats();
@@ -145,7 +117,7 @@ function bindOptionGesture(btn, i) {
     if (S.answered || !askConfidence()) return;
     pressed = true; pressTs = Date.now();
     edge.style.transition = 'none';
-    edge.style.background = 'var(--purple)';
+    edge.style.background = 'var(--accent)';
     raf = requestAnimationFrame(frame);
   };
   const cancelPress = () => {
@@ -182,8 +154,8 @@ function bindOptionGesture(btn, i) {
    d'accento sinistro e un bagliore diffuso, colorati in base alla fiducia
    dichiarata dal gesto. Si spegne da solo, nessun testo permanente. */
 const CONFIDENCE_STYLE = {
-  true:  { grad:'linear-gradient(180deg,#5eead4,#0891b2)', glowA:'rgba(45,212,191,.55)', glowB:'rgba(45,212,191,.30)', announce:'Colpo sicuro' },
-  false: { grad:'linear-gradient(180deg,#fda4af,#e11d48)', glowA:'rgba(244,63,94,.55)',  glowB:'rgba(244,63,94,.30)',  announce:'Il dubbio è il primo passo verso la padronanza' },
+  true:  { col:'var(--accent)', announce:'Risposta data con sicurezza' },
+  false: { col:'var(--amber)',  announce:'Risposta data con un dubbio' },
 };
 function playConfidenceFeedback(btn, confident) {
   const edge = btn.querySelector('.opt-press-edge');
@@ -193,10 +165,9 @@ function playConfidenceFeedback(btn, confident) {
   ring.style.width = '0%';
   edge.style.transition = 'height .4s cubic-bezier(.34,1.56,.64,1), background .25s ease';
   edge.style.height = 'calc(100% - 16px)';
-  edge.style.background = c.grad;
+  edge.style.background = c.col;
   btn.classList.remove('breathing'); void btn.offsetWidth;
-  btn.style.setProperty('--glowA', c.glowA);
-  btn.style.setProperty('--glowB', c.glowB);
+  btn.style.setProperty('--glow', c.col);
   btn.classList.add('breathing');
   const announce = el('confidenceAnnounce');
   if (announce) announce.textContent = c.announce;
@@ -250,7 +221,7 @@ function selectOption(optIdx, confident) {
   revealAnalysis();
   updateMapDot(S.quiz.idx);
   updateQuizStats();
-  el('liveSc').textContent = calcLiveScore().toFixed(1);
+  el('liveSc').textContent = fmtPoints(calcLiveScore());
   if (ans.correct) {
     const pill = el('liveSc').closest('.score-live-pill');
     if (pill) { pill.classList.remove('score-live-pulse'); void pill.offsetWidth; pill.classList.add('score-live-pulse'); }
@@ -284,20 +255,14 @@ function omitQuestion() {
   el('btnNextQ').classList.toggle('hidden', isLast);
   el('btnFinish').classList.toggle('hidden', !isLast);
 }
-/* Pannello "Sessione" del quiz: conteggi live con le stesse regole di endQuiz() */
+/* Conteggi sopra la mappa delle domande */
 function updateQuizStats() {
-  const a = S.quiz.answers || [];
-  const ok  = a.filter(x => x.correct).length;
-  const om  = a.filter(x => x.omitted).length;
+  const a = S.quiz.answers;
+  const ok = a.filter(x => x.correct).length, om = a.filter(x => x.omitted).length;
   const err = a.filter(x => x.chosen && !x.correct && !x.omitted).length;
-  const tot = a.length || 1;
-  const set = (id, v) => { const n = el(id); if (n) n.textContent = v; };
-  set('qsCorrect', ok); set('qsWrong', err); set('qsOmit', om);
-  set('qsAnswered', `${ok + err + om} / ${a.length}`);
-  set('qsAcc', ok + err > 0 ? Math.round(ok / (ok + err) * 100) + '\u202F%' : '—');
-  [['qsBarOk', ok], ['qsBarErr', err], ['qsBarOm', om]].forEach(([id, v]) => {
-    const n = el(id); if (n) n.style.width = (v / tot * 100) + '%';
-  });
+  el('qsCorrect').textContent = ok; el('qsWrong').textContent = err; el('qsOmit').textContent = om;
+  el('qsAcc').textContent = ok + err ? `${Math.round(ok / (ok + err) * 100)}\u202F%` : '—';
+  el('qStrip').setAttribute('aria-label', `Mappa delle domande: ${ok} giuste, ${err} sbagliate, ${om} omesse, ${a.length - ok - err - om} da fare`);
 }
 function restoreAnsweredUI(q, ans) {
   document.querySelectorAll('#optionsList .option-btn').forEach((b, i) => {
@@ -333,6 +298,12 @@ const goToQ = idx => {
   _flushCurrentNote(); S.quiz.idx=idx; S.answered=false; renderQuestion();
 };
 
+function setFlagBtn(on) {
+  const b = el('flagBtn');
+  b.classList.toggle('flagged', on);
+  b.setAttribute('aria-pressed', String(on));
+  b.innerHTML = `${_si(on ? 'bookmark-simple-fill' : 'bookmark-simple', 16)}<span>${on ? 'Segnata' : 'Segna'}</span>`;
+}
 function toggleFlag() {
   if (!S.quiz.active) return;
   const ans=S.quiz.answers[S.quiz.idx];
@@ -341,10 +312,10 @@ function toggleFlag() {
   ans.flagged=!ans.flagged;
   if(ans.flagged) S.flagged.add(id); else S.flagged.delete(id);
   lsSet(LS.flagged,[...S.flagged]);
-  el('flagBtn').classList.toggle('flagged',ans.flagged);
+  setFlagBtn(ans.flagged);
   updateMapDot(S.quiz.idx);
   updateFlagCount();
-  toast(ans.flagged?'🚩 Contrassegnata':'🚩 Rimossa','info',1400);
+  toast(ans.flagged ? 'Segnata' : 'Segno tolto', 'info', 1400);
 }
 
 
@@ -363,6 +334,24 @@ function saveNoteForQuestion(id, text) {
   lsSet(LS.notes, S.notes);
 }
 
+/* ── TEMA ────────────────────────────────────────────────────── */
+/* «auto» segue il sistema; la scelta iniziale la applica già lo script in <head> */
+const _darkMQ = matchMedia('(prefers-color-scheme: dark)');
+const themePref = () => { try { return localStorage.getItem('themePref') || 'auto'; } catch { return 'auto'; } };
+function applyTheme(pref) {
+  const dark = pref === 'dark' || (pref === 'auto' && _darkMQ.matches);
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  try { localStorage.setItem('themePref', pref); } catch {}
+  document.querySelectorAll('[data-theme-opt]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.themeOpt === pref)));
+  updateAppIcon();
+}
+function initTheme() {
+  el('btnThemeToggle').addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+  document.querySelectorAll('[data-theme-opt]').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeOpt)));
+  _darkMQ.addEventListener('change', () => { if (themePref() === 'auto') applyTheme('auto'); });
+  applyTheme(themePref());
+}
+
 /* ── PALETTE ─────────────────────────────────────────────────── */
 function setPalette(name) {
   const root = document.documentElement;
@@ -373,18 +362,15 @@ function setPalette(name) {
   requestAnimationFrame(moveDockIndicator); // i font cambiano larghezza alle voci
   updateAppIcon();
 }
-/* Favicon = icona dell'app ridisegnata con i colori della palette e del tema attivi */
+/* Favicon e barra del browser prendono i colori della palette attiva */
 function updateAppIcon() {
-  const cs = getComputedStyle(document.documentElement);
-  const v = n => cs.getPropertyValue(n).trim();
-  const a = v('--p-accent'), b = v('--p-accent-2'), bg = v('--p-surface'), rim = v('--p-line-strong');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs>`
-    + `<linearGradient id="g" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`
-    + `<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`
-    + `<rect x=".5" y=".5" width="31" height="31" rx="8" fill="${bg}" stroke="${rim}"/><rect x=".5" y=".5" width="31" height="31" rx="8" fill="${a}" fill-opacity=".16"/><rect x=".5" y=".5" width="31" height="31" rx="8" fill="url(#s)"/>`
-    + `<g transform="translate(3 3) scale(.8125)">${document.getElementById('arena-emblem').innerHTML.replace(/url\(#arenaGrad\)/g, 'url(#g)')}</g></svg>`;
+  const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
+  const mark = document.getElementById('arena-emblem').innerHTML.replace(/currentColor/g, v('--p-on-primary'));
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7.5" fill="${v('--p-primary')}"/>`
+    + `<g transform="translate(4.8 4.8) scale(.7)">${mark}</g></svg>`;
   const link = document.querySelector('link[rel="icon"]');
   if (link) link.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', v('--p-canvas'));
 }
 function initPalette() {
   const btn = el('btnPalette'), pop = el('palettePop');
@@ -394,15 +380,15 @@ function initPalette() {
   btn.addEventListener('click', e => { e.stopPropagation(); open(pop.hidden); });
   pop.addEventListener('click', e => {
     const opt = e.target.closest('[data-palette-opt]');
-    if (opt) { setPalette(opt.dataset.paletteOpt); open(false); btn.focus(); }
+    if (opt) setPalette(opt.dataset.paletteOpt); // il pannello resta aperto per confrontare le palette
   });
-  document.addEventListener('click', e => { if (!pop.hidden && !e.target.closest('.palette-wrap')) open(false); });
+  document.addEventListener('pointerdown', e => { if (!pop.hidden && !e.target.closest('.palette-wrap')) open(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { open(false); btn.focus(); } });
 }
 
 /* ── DEEP DIVE ───────────────────────────────────────────────── */
 const RECOVERY_TEXT = {
-  half: 'Era tra i tuoi errori: ne esce con un\'altra risposta giusta, in un altro giorno.',
+  half: 'Era tra i tuoi errori: ne esce con un’altra risposta giusta, in un altro giorno.',
   done: 'Seconda conferma: la domanda esce dai tuoi errori.',
 };
 function showDeepDive(q) {
@@ -412,12 +398,12 @@ function showDeepDive(q) {
   const correctTxt = resolveCorrectFormatted(q);
   const verdict = el('ddVerdict');
   const [cls, icon, title] = ans.correct
-    ? ['is-ok', 'check-circle', 'Risposta corretta']
+    ? ['is-ok', 'check-circle-fill', 'Risposta corretta']
     : ans.omitted
-      ? ['is-skip', ans.timedOut ? 'clock' : 'minus-circle', ans.timedOut ? 'Tempo scaduto' : 'Domanda omessa']
-      : ['is-ko', 'x-circle', 'Risposta errata'];
+      ? ['is-skip', ans.timedOut ? 'clock' : 'minus-circle-fill', ans.timedOut ? 'Tempo scaduto' : 'Domanda omessa']
+      : ['is-ko', 'x-circle-fill', 'Risposta errata'];
   verdict.className = `dd-verdict ${cls}`;
-  verdict.innerHTML = `<span class="dd-verdict-icon">${_si(icon, 18)}</span><span class="dd-verdict-txt"><strong>${title}</strong>${RECOVERY_TEXT[ans.recovery] ? `<span>${RECOVERY_TEXT[ans.recovery]}</span>` : ''}</span>${ans.correct ? '' : `<span class="sr-only">Risposta esatta: ${esc(correctTxt)}</span>`}`;
+  verdict.innerHTML = `<span class="dd-verdict-icon">${_si(icon, 24)}</span><span class="dd-verdict-txt"><strong>${title}</strong>${RECOVERY_TEXT[ans.recovery] ? `<span>${RECOVERY_TEXT[ans.recovery]}</span>` : ''}</span>${ans.correct ? '' : `<span class="sr-only">Risposta esatta: ${esc(correctTxt)}</span>`}`;
   // Contenuti: ogni riquadro compare solo se la domanda ha quel campo
   const fill = (block, textEl, value) => {
     const v = String(value || '').trim();
@@ -430,11 +416,9 @@ function showDeepDive(q) {
   const hasTrick = fill('ddTrickBlock', 'ddTrickText',       q.suggerimenti_trucchi || q.trucco);
   const chap = chapterOf(q._id, q.materia);
   const topic = String(q.argomento_approfondimento || q.argomento || '').trim();
-  const hasTopic = fill('ddTopicBlock', 'ddTopicText', [chap && chapterName(chap), topic].filter(Boolean).join(' — '));
+  const hasTopic = fill('ddTopicBlock', 'ddTopicText', [chap && chapterName(chap), topic].filter(Boolean).join('\n'));
   el('ddEmpty').hidden = hasExpl || hasExtra || hasTrick || hasTopic;
   // L'analisi è sempre aperta dopo la risposta; le note restano chiuse
-  el('ddBody').hidden = false;
-  el('ddToggleBtn').setAttribute('aria-expanded', 'true');
   setNotesOpen(false);
   // Note personali — popola editor CE e mostra/nascondi Elimina
   const noteArea = el('ddNoteArea');
@@ -565,8 +549,8 @@ function noteToolbarHTML() {
         ${tb('italic', 'Corsivo', 'Ctrl+I', '<span class="nc-g nc-g-i">I</span>')}
         ${tb('underline', 'Sottolineato', 'Ctrl+U', '<span class="nc-g nc-g-u">U</span>')}
         <span class="nc-tb-sep" aria-hidden="true"></span>
-        ${tb('insertUnorderedList', 'Elenco puntato', '', '<svg class="lg lg-list-bullet" width="16" height="16" aria-hidden="true"></svg>')}
-        ${tb('insertOrderedList', 'Elenco numerato', '', '<svg class="lg lg-list-number" width="16" height="16" aria-hidden="true"></svg>')}
+        ${tb('insertUnorderedList', 'Elenco puntato', '', '<svg class="ic ic-list-bullets" width="16" height="16" aria-hidden="true"></svg>')}
+        ${tb('insertOrderedList', 'Elenco numerato', '', '<svg class="ic ic-list-numbers" width="16" height="16" aria-hidden="true"></svg>')}
       </div>
       <div class="seg nc-mode" role="group" aria-label="Modalità della nota">
         <button type="button" class="seg-btn" data-nc-mode="edit" aria-pressed="true">Scrivi</button>
@@ -589,7 +573,7 @@ function noteBlockHTML(id) {
   const editor = (body, actions) => `
       <div class="nc-shell" data-note-widget="${sid}"${hasNote ? ' hidden' : ''}>
         <div class="nc-header">
-          <span class="nc-header-left"><svg class="lg lg-edit" width="13" height="13" aria-hidden="true"></svg><span class="nc-label">${hasNote ? 'Modifica nota' : 'Nota personale'}</span></span>
+          <span class="nc-header-left"><svg class="ic ic-pencil-simple" width="13" height="13" aria-hidden="true"></svg><span class="nc-label">${hasNote ? 'Modifica nota' : 'Nota personale'}</span></span>
         </div>
         ${noteToolbarHTML()}
         <div class="nc-editor" contenteditable="true" role="textbox" aria-multiline="true" data-note-id="${sid}"
@@ -599,7 +583,7 @@ function noteBlockHTML(id) {
           <span class="nc-status" data-nc-status aria-live="polite"></span>
           ${actions}
           <button type="button" class="btn btn-primary btn-sm nc-btn-save note-save-btn" data-note-id="${sid}">
-            <svg class="lg lg-checkmark" width="14" height="14" aria-hidden="true"></svg> Salva nota
+            <svg class="ic ic-check" width="14" height="14" aria-hidden="true"></svg> Salva nota
           </button>
         </div>
       </div>`;
@@ -610,23 +594,23 @@ function noteBlockHTML(id) {
     <div class="nc-read" data-note-saved="${sid}">
       <div class="nc-read-header">
         <span class="nc-header-left">
-          <svg class="lg lg-edit" width="13" height="13" aria-hidden="true"></svg>
+          <svg class="ic ic-pencil-simple" width="13" height="13" aria-hidden="true"></svg>
           <span class="nc-label">Nota personale</span>
           <span class="nc-read-wc">${wc} ${wc === 1 ? 'parola' : 'parole'}</span>
         </span>
-        <button type="button" class="btn btn-ghost btn-xs note-edit-btn" data-note-id="${sid}">
-          <svg class="lg lg-edit" width="12" height="12" aria-hidden="true"></svg> Modifica
+        <button type="button" class="btn btn-xs note-edit-btn" data-note-id="${sid}">
+          <svg class="ic ic-pencil-simple" width="12" height="12" aria-hidden="true"></svg> Modifica
         </button>
       </div>
       <div class="nc-read-body${isLong ? ' nc-clamped' : ''}" data-note-clamp="${sid}">${html}</div>
       ${isLong ? `<button type="button" class="nc-expand-btn" data-note-expand="${sid}" aria-expanded="false">
-        <svg class="lg lg-expand-arrow" width="12" height="12" aria-hidden="true"></svg> <span>Espandi nota</span>
+        <svg class="ic ic-caret-down" width="12" height="12" aria-hidden="true"></svg> <span>Espandi nota</span>
       </button>` : ''}
     </div>
     ${editor(html, `
-          <button type="button" class="btn btn-ghost btn-sm note-cancel-btn" data-note-id="${sid}">Annulla</button>
+          <button type="button" class="btn btn-sm note-cancel-btn" data-note-id="${sid}">Annulla</button>
           <button type="button" class="btn btn-danger btn-sm nc-btn-del note-delete-btn" data-note-id="${sid}">
-            <svg class="lg lg-trash" width="14" height="14" aria-hidden="true"></svg> <span>Elimina</span>
+            <svg class="ic ic-trash" width="14" height="14" aria-hidden="true"></svg> <span>Elimina</span>
           </button>`)}
   </div>`;
 }

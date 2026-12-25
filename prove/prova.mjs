@@ -151,6 +151,74 @@ await prova('unione dopo una copia: lo storico in comune non raddoppia', async (
   assert.equal((await totals(two)).stats.total, 60);
   await one.ctx.close(); await two.ctx.close();
 });
+await prova('quiz chiuso a metà: le domande mancanti contano come senza risposta', async () => {
+  const d = await device();
+  await d.run(() => startExamSimulation()); await answer(d, 12, () => 1); await d.run(() => endQuiz());
+  const r = await d.run(() => ({ omitted: S.sessions.at(-1).omitted, perfect: S.badges.has('perfect'), listed: S.omitted.size, text: el('resSub').textContent }));
+  assert.equal(r.omitted, 18); assert.equal(r.perfect, false); assert.equal(r.listed, 0, 'le domande mai lette non vanno tra le omesse');
+  assert.match(r.text, /12 giuste, 0 sbagliate, 18 senza risposta/);
+  // Obiettivo del giorno: 12 risposte, non 30; un quiz lasciato a metà conta per quelle date
+  assert.equal(await d.run(() => answersByDay().get(_ymd(new Date()))), 12);
+  await d.run(() => startExamSimulation()); await answer(d, 5, () => 1); await d.run(() => suspendQuiz());
+  assert.equal(await d.run(() => answersByDay().get(_ymd(new Date()))), 17);
+  // Chiuso senza rispondere: nessuna sessione vuota
+  await d.run(() => { dropSuspendedQuiz(); startExamSimulation(); endQuiz(); });
+  assert.equal(await d.run(() => S.sessions.length), 1);
+  await d.ctx.close();
+});
+await prova('quiz sugli errori, traguardi e contatori', async () => {
+  const d = await device();
+  await d.run(() => startExamSimulation()); await answer(d, 30, i => i >= 12); await d.run(() => endQuiz());
+  await d.page.click('.bnav-btn[data-panel="errors"]'); await d.page.click('#btnStartErrorsQuiz');
+  assert.equal(await d.run(() => S.quiz.questions.length), 12);
+  await d.run(() => { for (let i = 0; i < 10; i++) { goToQ(i); toggleFlag(); } goToQ(0); });
+  await answer(d, 12, () => 1); await d.run(() => endQuiz());
+  const r = await d.run(() => ({ type: S.sessions.at(-1).type, flags: S.sessions.at(-1).flagsCount, b: ['redemption', 'anxious'].map(x => S.badges.has(x)), wrong: Object.keys(S.wrong).length }));
+  assert.deepEqual(r, { type: 'wrong', flags: 10, b: [true, true], wrong: 12 });
+  // Stesso giorno: le conferme non valgono, il quiz non riparte. Il giorno dopo sì
+  await d.page.click('.bnav-btn[data-panel="errors"]'); await d.page.click('#btnStartErrorsQuiz');
+  assert.equal(await d.run(() => S.quiz.active), false);
+  await d.day(1); await d.page.click('#btnStartErrorsQuiz'); await answer(d, 12, () => 1); await d.run(() => endQuiz());
+  assert.deepEqual(await d.run(() => [Object.keys(S.wrong).length, S.stats.totalErrorsCleared]), [0, 12]);
+  await d.ctx.close();
+});
+await prova('finestre: Esc le chiude e i tasti non toccano il quiz sotto', async () => {
+  await pad.run(() => { startExamSimulation(); });
+  await pad.page.click('#btnTerminate');
+  assert.equal(await pad.run(() => el('modalConfirm').open), true);
+  await pad.page.keyboard.press('a'); assert.equal(await pad.run(() => S.answered), false);
+  await pad.page.keyboard.press('Escape');
+  assert.deepEqual(await pad.run(() => [el('modalConfirm').open, S.quiz.active]), [false, true]);
+  await pad.run(() => suspendQuiz());
+});
+await prova('Ripasso: ogni gesto gira la carta una volta', async () => {
+  await pad.run(() => navigateTo('flashcard')); await pad.page.click('#btnStartFlash');
+  const side = () => pad.run(() => [el('fcFlipWrap').classList.contains('flipped'), !el('fcFeedbackRow').classList.contains('hidden')]);
+  await pad.page.click('#fcFlipWrap'); assert.deepEqual(await side(), [true, true]);
+  await pad.page.keyboard.press('Space'); assert.deepEqual(await side(), [false, false]);
+  await pad.page.keyboard.press('Space'); assert.deepEqual(await side(), [true, true]);
+  assert.equal(await pad.run(() => S.stats.fcFlips), 2);
+  await pad.page.click('#btnFcExit');
+});
+await prova('dieci temi: testi e tessere leggibili', async () => {
+  const bad = await pc.run(() => {
+    const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    const lum = v => { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = v; ctx.fillRect(0, 0, 1, 1); const f = [...ctx.getImageData(0, 0, 1, 1).data].slice(0, 3).map(x => (x /= 255) <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4); return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; };
+    const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+    const out = [], probe = document.body.appendChild(document.createElement('i'));
+    for (const p of ['graphite', 'blue', 'ink', 'forest', 'terracotta']) for (const t of ['light', 'dark']) {
+      applyTheme(t); setPalette(p);
+      const v = n => { probe.style.color = `var(${n})`; return getComputedStyle(probe).color; };
+      const need = (a, b, min) => { const r = ratio(a.startsWith('--') ? v(a) : a, v(b)); if (r < min) out.push(`${p} ${t}: ${a} su ${b} ${r.toFixed(2)}`); };
+      for (const x of ['--txt-0', '--txt-1', '--txt-2', '--txt-3', '--accent', '--red', '--green', '--amber']) { need(x, '--bg-card', 4.5); need(x, '--bg-body', 4.5); }
+      need('--on-primary', '--primary', 4.5);
+      for (const x of ['blue', 'green', 'orange', 'red', 'purple', 'cyan', 'gold', 'pink', 'gray', 'ink']) need('#ffffff', `--tone-${x}`, 2.95);
+    }
+    probe.remove(); applyTheme('light'); setPalette('graphite');
+    return out;
+  });
+  assert.deepEqual(bad, []);
+});
 await prova('sessione da 10 minuti', async () => {
   await pad.run(() => { navigateTo('dashboard'); startShortSession(); });
   const n = await pad.run(() => S.quiz.questions.length); assert.ok(n >= 8 && n <= 24);

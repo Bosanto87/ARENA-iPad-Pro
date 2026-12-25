@@ -39,5 +39,7 @@
     }, 220);
   }, true);
 
+  document.addEventListener('touchstart', () => {}, { passive: true }); // senza un ascolto Safari non applica :active ai tocchi
+
   notifyResize();
 })();

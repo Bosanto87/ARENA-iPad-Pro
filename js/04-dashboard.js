@@ -1,8 +1,8 @@
-/* ARENA — 04-dashboard.js — Dashboard, proiezione voto, prontezza, tab Obiettivi.
+/* ARENA — 04-dashboard.js — Home, voto previsto, osservazioni, tab Obiettivi.
    Script classico: condivide lo scope globale con gli altri file di js/ (caricati in ordine). */
 'use strict';
 
-/* ── DASHBOARD ───────────────────────────────────────────────── */
+/* ── HOME ────────────────────────────────────────────────────── */
 function refreshDashboard() {
   // Debounce: se chiamata più volte nello stesso frame, esegue una sola volta
   if (_dashRafId) return;
@@ -12,17 +12,57 @@ function refreshDashboard() {
   });
 }
 function _refreshDashboardNow() {
-  renderOverviewCards(); renderSessions();
-  renderExamCard(); renderProntezzaCard();
-  updateUploadUI(); // la quota di domande viste cambia dopo ogni quiz
+  el('panel-dashboard').classList.toggle('is-empty', !S.db.length);
+  renderHomeHero(); renderVoteCard(); renderWeakCard(); renderHomeLinks();
+  renderCalendar(); renderAnalysis(); renderNextBadge(); renderSessions();
+  renderSubjectList(); updateUploadUI(); renderExamCountdown();
   document.querySelector('.stats-grid')?.classList.toggle('few-subjects', getDbComposition().length < 3);
-  const dueEl = el('spacedDueCount');
-  if (dueEl) {
-    const n = getSpacedDueCount();
-    dueEl.textContent = n > 0 ? `${n} da ripassare oggi` : 'Nessuna ripetizione in scadenza';
-    dueEl.className = n > 0 ? 'spaced-due-alert' : 'spaced-due-ok';
-  }
-  renderRails();
+}
+
+const fmtN = n => n.toLocaleString('it-IT');
+const _plural = (n, one, many) => `${fmtN(n)} ${n === 1 ? one : many}`;
+const voteGap = d => d > 0 ? `Sei ${_plural(d, 'punto', 'punti')} sopra la sufficienza.`
+  : d === 0 ? 'Sei alla sufficienza.' : `${d === -1 ? 'Manca un punto' : `Mancano ${-d} punti`} alla sufficienza.`;
+
+/* In alto: quanto manca all'esame, il ritmo che serve e la settimana in corso */
+function renderHomeHero() {
+  const host = el('homeHero'), week = el('homeWeek');
+  if (!host || !week) return;
+  const { left, unseen, perDay } = examPace();
+  const total = S.db.length, seen = total - unseen;
+  const today = new Date().toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+  const title = !total ? 'Carica le tue domande'
+    : left === null ? (seen ? _plural(seen, 'domanda vista', 'domande viste') : _plural(total, 'domanda pronta', 'domande pronte'))
+    : left > 1 ? `${left} giorni all’esame` : left === 1 ? 'Domani c’è l’esame' : left === 0 ? 'Oggi c’è l’esame' : 'Esame passato';
+  const sub = !total ? 'Aggiungi il file JSON di una materia per iniziare.'
+    : left === null ? `${seen ? `Su ${fmtN(total)} in tutto. ` : ''}Con la data dell’esame calcolo quante farne al giorno.`
+    : left < 0 ? 'Scegli la data del prossimo appello per avere il nuovo ritmo.'
+    : !unseen ? 'Hai già visto tutte le domande: adesso contano i ripassi.'
+    : left === 0 ? 'Ripassa gli errori e le domande segnate.'
+    : `Hai visto ${seen.toLocaleString('it-IT')} domande su ${total.toLocaleString('it-IT')}. ${perDay === 1 ? 'Con una nuova' : `Con ${perDay} nuove`} al giorno le vedi tutte in tempo.`;
+  host.innerHTML = `
+    <p class="hero-day">${today}</p>
+    <h2 class="hero-title">${title}</h2>
+    <p class="hero-sub">${sub}</p>
+    ${total ? `<button type="button" class="link-btn" data-home="exam-date" title="Cambia la data dell’esame">${_si('calendar-blank', 16)}${left === null ? 'Imposta la data' : examDateText()}</button>` : ''}`;
+
+  const start = _dayStart(Date.now()), dow = (new Date(start).getDay() + 6) % 7, target = dailyTarget();
+  const dayAt = i => { const d = new Date(start); d.setDate(d.getDate() + i - dow); return d.getTime(); };
+  const byDay = answersByDay();
+  const days = Array.from({ length: 7 }, (_, i) => ({ n: byDay.get(_ymd(new Date(dayAt(i)))) || 0, ts: dayAt(i) }));
+  const done = days[dow].n;
+  week.hidden = !total;
+  week.innerHTML = `
+    <p class="week-now"><span class="week-n">${done}</span><span class="week-lbl">${done >= target ? 'domande oggi, obiettivo raggiunto' : `domande oggi su ${target}`}</span></p>
+    <ol class="week-days">${days.map((d, i) => `
+      <li class="week-day${i === dow ? ' is-today' : ''}${d.n >= target ? ' is-full' : ''}" title="${new Date(d.ts).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric' })}: ${_plural(d.n, 'domanda', 'domande')}">
+        <span class="week-bar"><span style="height:${d.n ? Math.max(12, Math.min(100, d.n / target * 100)) : 0}%"></span></span>
+        <span class="week-d">${'LMMGVSD'[i]}</span></li>`).join('')}</ol>`;
+}
+function examDateText() {
+  const [y, m, d] = _examDate.split('-').map(Number);
+  const t = new Date(y, m - 1, d).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long' });
+  return t[0].toUpperCase() + t.slice(1);
 }
 
 /* ── PROIEZIONE VOTO IN TRENTESIMI ───────────────────────────── */
@@ -53,111 +93,85 @@ function calcExamScore30() {
   return { voto, accuracy, coverage: model.total ? model.seen / model.total : 0, units: model.units, lode: accuracy > 0.98, passed: Math.round(voto) >= PASS_GRADE, breakdown, RING_C };
 }
 
-function renderExamCard() {
-  const host = el('dashExamCard');
+/* Voto previsto: numero, fascia probabile e scala da 1 a 30 */
+function renderVoteCard() {
+  const host = el('homeVote');
   if (!host) return;
-  const hasData = SUBJECTS.some(s => (S.stats[s]?.total||0) >= 3);
   const model = S.db.length ? knowledgeModel() : null;
-  // Sotto metà del database la stima poggia su capitoli mai provati: va detto accanto al voto
-  const provisional = hasData && model && model.seen < model.total / 2;
-  const head = `
-    <div class="card-head exam-card-head">
-      <div class="card-head-icon" aria-hidden="true">${_si('grad-cap', 16)}</div>
-      <h3>Proiezione Voto</h3>
-      <span class="exam-card-tag">${provisional ? 'stima provvisoria' : `sufficienza ${PASS_GRADE}/30`}</span>
-    </div>`;
+  const hasData = SUBJECTS.some(s => (S.stats[s]?.total || 0) >= 3);
   if (!hasData || !S.db.length) {
-    host.innerHTML = head + `<div class="exam-empty">${emptyState('exam', S.db.length
-      ? 'Rispondi ad almeno 3 domande di una materia per attivare la proiezione del voto'
-      : 'Carica un database di domande per iniziare')}</div>`;
+    host.innerHTML = `<h3 class="card-title">Voto previsto</h3>${emptyState('exam', 'Rispondi ad almeno tre domande per avere una prima stima')}`;
     return;
   }
-  const r     = calcExamScore30();
-  const proj  = computeExamProjection();
-  const label = voto30Label(r.voto, r.accuracy);
-  const tone  = r.lode ? 'lode' : r.passed ? 'pass' : r.voto >= 15 ? 'near' : 'fail';
-  const verdict = r.lode ? '30 e lode' : r.passed ? 'Sufficiente' : 'Insufficiente';
-  const offset = r.RING_C * (1 - Math.min(r.voto, 30) / 30);
-  // Tacca della sufficienza sul ring (18/30 = 60% della circonferenza)
-  const a = 2 * Math.PI * (PASS_GRADE / 30);
-  const tick = [35, 49].map(rad => [50 + rad * Math.cos(a), 50 + rad * Math.sin(a)].map(v => v.toFixed(2)));
-  const gapTxt = r.passed ? `margine +${Math.max(0, r.voto - PASS_GRADE).toFixed(1)}` : `mancano ${(PASS_GRADE - r.voto).toFixed(1)} punti`;
-  const band = proj ? `${Math.round(proj.p10)}–${Math.round(proj.p90)}` : '—';
-
-  const subjRows = Object.entries(r.breakdown).sort((x, y) => y[1].weight - x[1].weight);
-  const segments = subjRows.filter(([,b]) => b.contrib > 0).map(([s, b]) =>
-    `<div class="exam-seg" style="flex:${b.contrib.toFixed(3)};background:${SUBJ_COLOR[s]}" title="${esc(s)}: +${b.contrib.toFixed(1)} punti"></div>`).join('');
-  const chips = subjRows.map(([s, b]) => `
-    <span class="exam-chip${b.hasData ? '' : ' is-idle'}" style="--chip-col:${SUBJ_COLOR[s]}" title="${esc(s)} — peso ${Math.round(b.weight*100)}\u202F% del database">
-      <span class="exam-chip-dot"></span>${esc(SUBJ_SHORT[s] || s)}
-      <b>${b.hasData ? Math.round(b.rate*100) + '\u202F%' : '—'}</b>
-    </span>`).join('');
-
-  host.innerHTML = head + `
-    <div class="exam-card-body exam-tone-${tone}">
-      <div class="exam-ring-wrap">
-        <svg class="dash-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
-          <circle class="dash-ring-track" cx="50" cy="50" r="42"/>
-          <circle class="dash-ring-fill exam-ring-fill" cx="50" cy="50" r="42"
-            stroke-dasharray="${r.RING_C.toFixed(1)}" stroke-dashoffset="${r.RING_C.toFixed(1)}" id="examRingFill"/>
-          <line class="exam-ring-tick" x1="${tick[0][0]}" y1="${tick[0][1]}" x2="${tick[1][0]}" y2="${tick[1][1]}"/>
-        </svg>
-        <div class="exam-ring-inner">
-          <span class="exam-ring-num">${label}</span>
-          <span class="exam-ring-den">/30</span>
-        </div>
-      </div>
-      <div class="exam-main">
-        <div class="exam-verdict-row">
-          <span class="exam-verdict">${verdict}</span>
-          <span class="exam-gap">${gapTxt}</span>
-        </div>
-        <div class="exam-metrics">
-          <div class="exam-metric"><span class="exam-metric-val">${Math.round(r.accuracy*100)}\u202F%</span><span class="exam-metric-lbl">Preparazione stimata</span></div>
-          <div class="exam-metric"><span class="exam-metric-val">${Math.round(r.coverage*100)}\u202F%</span><span class="exam-metric-lbl">Domande viste</span></div>
-          <div class="exam-metric"><span class="exam-metric-val">${band}</span><span class="exam-metric-lbl">Voto probabile</span></div>
-          <div class="exam-metric"><span class="exam-metric-val">${r.units.filter(u => u.seen).length}/${r.units.length}</span><span class="exam-metric-lbl">${r.units.some(u => u.chap) ? 'Capitoli iniziati' : 'Materie iniziate'}</span></div>
-        </div>
-        <div class="exam-scale" aria-hidden="true">
-          <div class="exam-scale-track">
-            ${proj ? `<div class="exam-scale-band" style="left:${(proj.p10/30*100).toFixed(1)}%;width:${Math.max(1, (proj.p90-proj.p10)/30*100).toFixed(1)}%"></div>` : ''}
-            <div class="exam-scale-segs" style="width:${(Math.min(r.voto, 30)/30*100).toFixed(1)}%">${segments}</div>
-            <div class="exam-scale-mark" style="left:${(PASS_GRADE/30*100).toFixed(1)}%"></div>
-          </div>
-          <div class="exam-scale-labels">
-            <span>0</span><span style="left:${(PASS_GRADE/30*100).toFixed(1)}%">18</span><span>30L</span>
-          </div>
-        </div>
-        <div class="exam-chips">${chips}</div>
-      </div>
-    </div>`;
-  setTimeout(() => {
-    const ring = el('examRingFill');
-    if (ring) ring.style.strokeDashoffset = offset.toFixed(1);
-  }, 350);
+  const r = calcExamScore30(), proj = computeExamProjection();
+  const voto = Math.round(Math.min(r.voto, 30));
+  const lo = proj ? Math.round(proj.p10) : voto, hi = proj ? Math.round(proj.p90) : voto;
+  const tone = voto >= PASS_GRADE ? 'ok' : voto >= 15 ? 'near' : 'ko';
+  // Sotto metà del database la stima poggia su capitoli mai provati: va detto accanto al voto
+  const provisional = model.seen < model.total / 2;
+  const started = r.units.filter(u => u.seen).length;
+  host.innerHTML = `
+    <h3 class="card-title">Voto previsto</h3>
+    <p class="vote-n">${voto30Label(r.voto, r.accuracy).replace('30L', '30 e lode')}<small>su 30</small></p>
+    <p class="vote-txt">${lo === hi ? '' : `Tra ${lo} e ${hi}. `}${provisional
+      ? `Stima provvisoria: hai visto il ${Math.round(r.coverage * 100)}\u202F% delle domande${r.units.some(u => u.chap) ? `, in ${started} capitoli su ${r.units.length}` : ''}.`
+      : voteGap(voto - PASS_GRADE)}</p>
+    <div class="vote-scale is-${tone}" role="img" aria-label="Voto previsto ${voto} su 30, tra ${lo} e ${hi}">
+      ${Array.from({ length: 30 }, (_, i) => `<i class="${i + 1 === voto ? 'is-now' : i + 1 >= lo && i + 1 <= hi ? 'is-range' : ''}"></i>`).join('')}
+    </div>
+    <div class="vote-marks" aria-hidden="true"><span>1</span><span>18</span><span>30</span></div>`;
 }
 
-/* ── INDICE DI PRONTEZZA + ANALISI GIORNALIERA ───────────────── */
-function calcProntezza() {
-  // 1. Preparazione stimata (0-50), ridotta finché il database è visto solo in parte
-  const model = knowledgeModel();
-  const coverage = model.total ? model.seen / model.total : 0;
-  const perfScore = model.seen ? modelRate() * 50 * (0.4 + 0.6 * coverage) : 0;
-  // 2. Costanza settimanale (0-20)
-  const now   = Date.now();
-  const week  = 7 * 24 * 3600 * 1000;
-  const days  = new Set(S.sessions.filter(s => now - s.ts < week).map(s => new Date(s.ts).toDateString()));
-  const consistScore = (days.size / 7) * 20;
-  // 3. Bonus trend errori in calo (0-10)
-  const totalAns  = SUBJECTS.reduce((a,s) => a + (S.stats[s]?.total||0), 0);
-  const errorRate = totalAns > 0 ? Object.keys(S.wrong).length / totalAns : 0;
-  const trendBonus= totalAns >= 20 ? Math.max(0, 10 - errorRate * 40) : 0;
-  // 4. Penalità per i ripassi scaduti (0-15): conta la quota, non il numero,
-  //    perché ora ogni risposta dei quiz entra nella ripetizione spaziata
-  const cards     = Object.keys(S.spaced).length;
-  const spacedPen = cards ? getSpacedDueCount() / cards * 15 : 0;
+/* Capitoli da ripassare: i più deboli tra quelli con abbastanza risposte */
+function renderWeakCard() {
+  const host = el('homeWeak');
+  if (!host) return;
+  const weak = weakestChapters().slice(0, 4);
+  host.innerHTML = '<h3 class="card-title">Capitoli da ripassare</h3>' + (weak.length ? `
+    <ul class="weak-list">${weak.map(({ c, pct }) => {
+      const [num, ...rest] = chapterName(c).split(' · ');
+      return `<li class="weak-row">
+        <span class="weak-num">${esc(num.replace('Cap. ', ''))}</span>
+        <span class="weak-name">${esc(rest.join(' · ') || num)}</span>
+        <span class="bar" aria-hidden="true"><span style="width:${pct}%"></span></span>
+        <span class="weak-pct">${pct}\u202F%</span>
+        <button type="button" class="btn btn-tint btn-sm" data-home="chapter" data-chapter="${esc(c.key)}" aria-label="Ripassa ${esc(chapterName(c))}">Ripassa</button>
+      </li>`; }).join('')}</ul>`
+    : emptyState('books', 'Dopo qualche risposta per capitolo trovi qui i più deboli'));
+}
 
-  return Math.round(Math.max(0, Math.min(100, perfScore + consistScore + trendBonus - spacedPen)));
+/* Tre scorciatoie con il loro conteggio */
+function renderHomeLinks() {
+  const host = el('homeLinks');
+  if (!host) return;
+  const { unseen } = examPace();
+  const link = (act, tone, icon, n, lbl) => `
+    <button type="button" class="home-link" data-home="${act}"${n ? '' : ' disabled'}>
+      <span class="tile tone-${tone}">${_si(icon, 18)}</span>
+      <span class="home-link-txt"><strong>${n.toLocaleString('it-IT')}</strong><span>${lbl}</span></span>
+      ${_si('caret-right', 14)}</button>`;
+  const errors = Object.keys(S.wrong).length;
+  host.innerHTML = link('spaced', 'orange', 'arrows-clockwise', getSpacedDueCount(), 'da ripassare oggi')
+    + link('errors', 'red', 'x', errors, errors === 1 ? 'errore da confermare' : 'errori da confermare')
+    + link('never', 'blue', 'sparkle', unseen, 'mai viste');
+}
+function initHome() {
+  el('panel-dashboard').addEventListener('click', e => {
+    const a = e.target.closest('[data-home]');
+    if (!a) return;
+    const act = a.dataset.home;
+    if (act === 'exam-date') _openExamDatePop(true);
+    else if (act === 'spaced') startSpacedReview();
+    else if (act === 'errors' || act === 'goals') navigateTo(act);
+    else if (act === 'chapter') startChapterQuiz(a.dataset.chapter);
+    else if (act === 'sessions') { _sessAll = !_sessAll; renderSessions(); }
+    else if (act === 'subject') { applyQuickSubjectToSetup(a.dataset.subj); navigateTo('setup'); }
+    else if (act === 'never') {
+      const r = document.querySelector('[name="qStatus"][value="never"]');
+      r.checked = true;
+      navigateTo('setup');
+    }
+  });
 }
 
 /* Fascia di voto probabile: prove simulate da EXAM_SIZE domande divise tra i capitoli
@@ -197,65 +211,34 @@ function computeStudyPriority() {
   }).sort((a, b) => b.delta - a.delta);
 }
 
-function generateBriefing() {
+/* Osservazioni ricavate dai dati. Ripassi, capitolo più debole e voto previsto hanno
+   già il loro spazio nella Home: qui c'è solo quello che non si vede altrove. */
+function studyInsights() {
   const lines = [];
-  // Analisi per materia
-  let weakest = null, weakestRate = Infinity;
-  let strongest = null, strongestRate = -Infinity;
-  SUBJECTS.forEach(s => {
-    const st = S.stats[s] || { total:0, correct:0 };
-    if (st.total >= 5) {
-      const r = st.correct / st.total;
-      if (r < weakestRate)  { weakestRate  = r; weakest  = s; }
-      if (r > strongestRate){ strongestRate = r; strongest = s; }
-    }
-  });
-  if (weakest && strongest && weakest !== strongest) {
-    lines.push({ icon:'chart-line-up', color:'var(--green)',
-      text:`Forte in ${SUBJ_SHORT[strongest]} (${Math.round(strongestRate*100)}\u202F%) — potenzia ${SUBJ_SHORT[weakest]} (${Math.round(weakestRate*100)}\u202F%)` });
-  } else if (!weakest) {
-    lines.push({ icon:'info', color:'var(--accent)',
-      text:'Rispondi ad almeno 5 domande per sbloccare l\'analisi' });
+  const rated = SUBJECTS.map(s => ({ s, st: S.stats[s] || { total: 0, correct: 0 } }))
+    .filter(x => x.st.total >= 5).map(x => ({ ...x, r: Math.round(x.st.correct / x.st.total * 100) })).sort((a, b) => a.r - b.r);
+  if (rated.length > 1) {
+    const lo = rated[0], hi = rated.at(-1);
+    lines.push({ icon:'chart-line-up', tone:'green', text:`Vai meglio in ${SUBJ_SHORT[hi.s]} (${hi.r}\u202F%) che in ${SUBJ_SHORT[lo.s]} (${lo.r}\u202F%).` });
   }
-  const chap = weakestChapters()[0];
-  if (chap) {
-    lines.push({ icon:'chart-line-up', color:'var(--accent)',
-      text:`Capitolo più debole: ${chapterName(chap.c)} (${chap.pct}\u202F% giuste)` });
-  }
-  // Ripetizione spaziata
-  const due = getSpacedDueCount();
-  lines.push(due > 0
-    ? { icon:'brain', color:'var(--amber)', text:`${due === 1 ? '1 domanda da ripassare oggi: falla' : `${due} domande da ripassare oggi: falle`} prima di un nuovo quiz` }
-    : { icon:'check-circle', color:'var(--green)', text:'Ripetizione spaziata in pari — nessuna domanda in scadenza' }
-  );
-  // Costanza settimanale
-  const now = Date.now();
-  const week = 7 * 24 * 3600 * 1000;
-  const rec  = S.sessions.filter(s => now - s.ts < week).length;
-  if (!rec)       lines.push({ icon:'clock', color:'var(--red)', text:'Nessuna sessione questa settimana — mantieni la costanza' });
-  else if (rec>=5) lines.push({ icon:'fire', color:'var(--amber)', text:`${rec} sessioni questa settimana — ritmo eccellente, vai avanti così` });
-  else             lines.push({ icon:'lightning', color:'var(--accent)', text:`${rec === 1 ? '1 sessione' : `${rec} sessioni`} questa settimana — prova ad aggiungerne qualcuna` });
-  // Proiezione punteggio esame (Monte Carlo su accuratezza reale per materia)
-  const proj = computeExamProjection();
-  if (proj) {
-    lines.push({ icon:'exam', color:'var(--accent-2)',
-      text:`Proiezione esame: tra ${Math.round(proj.p10)} e ${Math.round(proj.p90)}/30 (mediana ${proj.p50.toFixed(1)}/30)` });
-  }
-  // Su quale materia un'ora di studio oggi sposta di più il punteggio atteso
   const priority = computeStudyPriority();
   if (priority && priority.length > 1 && priority[0].delta > 1) {
-    const top = priority[0];
-    lines.push({ icon:'chart-line-up', color:'var(--green)',
-      text:`Oggi conviene puntare su ${top.subj} (${top.accuracy}%) — è dove restano più punti da guadagnare` });
+    lines.push({ icon:'target', tone:'blue', text:`Oggi conviene ${subjName(priority[0].subj)}: è la materia con più punti ancora da guadagnare.` });
   }
-  // Rendimento sotto pressione: simulazione a tempo vs pratica libera
-  const pressure = computePressurePerformance();
-  if (pressure && pressure.gap >= 6) {
-    lines.push({ icon:'exam', color:'var(--amber)',
-      text:`In Simulazione d'Esame il tuo rendimento scende: ${pressure.officialAcc.toFixed(0)}\u202F% contro ${pressure.practiceAcc.toFixed(0)}\u202F% in pratica libera — non è quanto sai, è come reagisci al tempo` });
-  } else if (pressure && pressure.gap <= -6) {
-    lines.push({ icon:'chart-line-up', color:'var(--green)',
-      text:`Rendi meglio sotto pressione: ${pressure.officialAcc.toFixed(0)}\u202F% in Simulazione d'Esame contro ${pressure.practiceAcc.toFixed(0)}\u202F% in pratica libera` });
+  const recall = examRecallLine();
+  if (recall) lines.push(recall);
+  const weekAgo = Date.now() - 7 * 864e5;
+  const rec = S.sessions.filter(s => s.ts > weekAgo).length;
+  if (S.sessions.length) lines.push(rec
+    ? { icon:'calendar-check', tone:'purple', text:`${_plural(rec, 'sessione', 'sessioni')} negli ultimi sette giorni.` }
+    : { icon:'calendar-check', tone:'orange', text:'Nessuna sessione negli ultimi sette giorni.' });
+  // Rendimento sotto pressione: simulazione a tempo contro pratica libera
+  const p = computePressurePerformance();
+  if (p && Math.abs(p.gap) >= 6) {
+    const a = p.officialAcc.toFixed(0), b = p.practiceAcc.toFixed(0);
+    lines.push(p.gap > 0
+      ? { icon:'timer', tone:'orange', text:`Con il tempo che scorre rendi meno: ${a}\u202F% nelle simulazioni, ${b}\u202F% nei quiz liberi.` }
+      : { icon:'timer', tone:'green', text:`Con il tempo che scorre rendi di più: ${a}\u202F% nelle simulazioni, ${b}\u202F% nei quiz liberi.` });
   }
   return lines;
 }
@@ -265,159 +248,84 @@ function generateBriefing() {
    incrociati finora — le statistiche generali li mediano insieme, nascondendo
    un eventuale calo di rendimento specifico sotto il vincolo del tempo. */
 function computePressurePerformance() {
-  const official = S.sessions.filter(s => s.official && s.total > 0);
-  const practice = S.sessions.filter(s => !s.official && s.total > 0);
+  const official = S.sessions.filter(s => s.official && sessFaced(s) > 0);
+  const practice = S.sessions.filter(s => !s.official && sessFaced(s) > 0);
   if (official.length < 3 || practice.length < 3) return null;
-  const acc = arr => arr.reduce((a,s) => a + s.correct, 0) / arr.reduce((a,s) => a + s.total, 0) * 100;
+  const acc = arr => arr.reduce((a,s) => a + s.correct, 0) / arr.reduce((a,s) => a + sessFaced(s), 0) * 100;
   const officialAcc = acc(official), practiceAcc = acc(practice);
   return { officialAcc, practiceAcc, gap: practiceAcc - officialAcc };
 }
 
-function renderProntezzaCard() {
-  const host = el('dashProntezzaCard');
+function renderAnalysis() {
+  const host = el('homeAnalysis');
   if (!host) return;
-  const score    = calcProntezza();
-  const briefing = generateBriefing();
-  // Ricordo previsto alla data d'esame (definita in 11-colonne-calendario.js)
-  const recallLine = typeof examRecallBriefingLine === 'function' ? examRecallBriefingLine() : null;
-  if (recallLine) briefing.unshift(recallLine);
-  const RING_C   = 2 * Math.PI * 42;
-  const offset   = RING_C * (1 - score / 100);
-  const sCol     = score >= 70 ? 'var(--green)' : score >= 40 ? 'var(--amber)' : 'var(--red)';
-  host.innerHTML = `
-    <div class="card-head">
-      <div class="card-head-icon" aria-hidden="true">${_si('pulse', 16)}</div>
-      <h3>Analisi Giornaliera</h3>
-    </div>
-    <div class="pront-body">
-      <div class="pront-ring-wrap">
-        <svg class="dash-ring-svg" viewBox="0 0 100 100" aria-hidden="true">
-          <circle class="dash-ring-track" cx="50" cy="50" r="42"/>
-          <circle class="dash-ring-fill" cx="50" cy="50" r="42"
-            stroke="${sCol}"
-            stroke-dasharray="${RING_C.toFixed(1)}"
-            stroke-dashoffset="${RING_C.toFixed(1)}"
-            id="prontRingFill"/>
-        </svg>
-        <div class="pront-ring-inner">
-          <span class="pront-num" style="color:${sCol}" id="prontScoreNum">${score}</span>
-          <span class="pront-label">/100</span>
-        </div>
-      </div>
-      <div class="briefing-lines">
-        ${briefing.map(l => `
-          <div class="briefing-line">
-            <div class="briefing-icon" style="color:${l.color}">${_si(l.icon, 13)}</div>
-            <span class="briefing-text">${esc(l.text)}</span>
-          </div>`).join('')}
-      </div>
-    </div>`;
-  setTimeout(() => {
-    const ring = el('prontRingFill');
-    if (ring) ring.style.strokeDashoffset = offset.toFixed(1);
-  }, 350);
+  const lines = studyInsights();
+  host.hidden = !lines.length;
+  host.innerHTML = `<h3 class="card-title">Come stai andando</h3>
+    <ul class="insight-list">${lines.map(l => `<li><span class="tile tile-sm tone-${l.tone}">${_si(l.icon, 15)}</span><span>${esc(l.text)}</span></li>`).join('')}</ul>`;
 }
-function renderOverviewCards() {
-  const host = el('dashOverviewRow');
-  host.innerHTML = '';
-  if (!S.db.length) { host.innerHTML = emptyState('folder-open', 'Carica il JSON di una materia per vederla qui'); return; }
-  const loaded = SUBJECTS.filter(isCurriculumSubject);
-  if (!loaded.length) {
-    host.innerHTML = emptyState('subj-grid', "Nessuna materia del piano di studi nel database caricato. Le card compaiono quando carichi il JSON di una materia.");
-    return;
-  }
-  // Un solo passaggio sul DB: domande totali e già viste per materia
+
+/* Il traguardo più vicino tra quelli non ancora sbloccati */
+function renderNextBadge() {
+  const host = el('homeBadge');
+  if (!host) return;
+  const earned = BADGES.filter(b => S.badges.has(b.id)).length;
+  const best = BADGES.filter(b => !S.badges.has(b.id))
+    .map(b => ({ b, p: getBadgeProgress(b.id) }))
+    .filter(x => x.p && x.p[1] && x.p[0] < x.p[1])
+    .sort((x, y) => y.p[0] / y.p[1] - x.p[0] / x.p[1])[0];
+  host.innerHTML = `<div class="card-row"><h3 class="card-title">Prossimo traguardo</h3>
+      <button type="button" class="link-btn" data-home="goals">${earned} di ${BADGES.length}${_si('caret-right', 12)}</button></div>` + (best ? `
+    <div class="next-badge">${badgeMedal(best.b)}
+      <div class="next-badge-txt"><strong>${esc(best.b.name)}</strong><span>${esc(best.b.desc)}</span>
+        <span class="next-badge-prog"><span class="bar"><span style="width:${Math.max(4, best.p[0] / best.p[1] * 100).toFixed(1)}%"></span></span>${fmtN(best.p[0])} di ${fmtN(best.p[1])}</span></div>
+    </div>` : '<p class="card-text">Completa un quiz per sbloccare i primi traguardi.</p>');
+}
+
+/* Materie caricate, in righe: toccandone una si apre «Avvia Quiz» già filtrato */
+function renderSubjectList() {
+  const host = el('subjectList');
+  if (!host) return;
+  const loaded = getDbComposition().map(([s]) => s);
   const cnt = {}, seen = {};
   S.db.forEach(q => {
     cnt[q.materia] = (cnt[q.materia] || 0) + 1;
     if (S.seen.has(String(q.id_domanda))) seen[q.materia] = (seen[q.materia] || 0) + 1;
   });
-  // Build all cards as a single HTML string — one DOM write, no per-card reflow
-  const card = s => {
-    const st   = S.stats[s] || {total:0, correct:0};
-    const n    = cnt[s] || 0;
-    const pct  = st.total > 0 ? Math.round(st.correct / st.total * 100) : 0;
-    const done = n > 0 ? Math.round((seen[s] || 0) / n * 100) : 0;
-    const share = Math.round(n / S.db.length * 100);
-    const col  = SUBJ_COLOR[s];
-    const icon = SUBJ_ICON[s] || 'subj-book';
-    const tone = !st.total ? 'idle' : pct >= 70 ? 'good' : pct >= 50 ? 'mid' : 'low';
-    return `<div class="ov-card" data-subj="${esc(s)}" role="button" tabindex="0"
-              style="--ov-col:${col};--ov-mix-pct:${Math.round(6 + pct * 0.1)}%">
-      <div class="ov-card-header">
-        <div class="ov-card-icon">${_si(icon, 20)}</div>
-        <div class="ov-card-titles">
-          <div class="ov-card-subj" title="${esc(s)}">${esc(SUBJ_SHORT[s] || s)}</div>
-          <div class="ov-card-full">${esc(s)}</div>
-          <div class="ov-card-share">${share}\u202F% del database</div>
-        </div>
-      </div>
-      <div class="ov-card-main">
-        <div class="ov-card-pct" data-target="${pct}" data-suffix="\u202F%">0\u202F%</div>
-        <div class="ov-card-correct">${st.total ? `${st.correct}/${st.total} corrette` : 'Non ancora affrontata'}</div>
-      </div>
-      <div class="ov-bar" title="Completamento ${done}\u202F%"><div class="ov-bar-fill" style="width:${done}%"></div></div>
-      <div class="ov-badges">
-        <span class="ov-badge">${_si('stack', 11)}${n} dom.</span>
-        <span class="ov-badge">${_si('eye', 11)}${done}\u202F%</span>
-        <span class="ov-badge ov-badge-${tone}">${_si('check-circle', 11)}${st.total ? pct + '\u202F%' : '—'}</span>
-      </div>
-    </div>`;
-  };
-  // Conteggio unico su tutto il piano di studi (tutti gli anni), non per anno
   const planTotal = CURRICULUM.reduce((n, y) => n + y.subjects.length, 0);
-  const summary = `<div class="ov-summary">
-      <span class="ov-summary-txt"><strong>${loaded.length}</strong> di ${planTotal} materie caricate</span>
-      <span class="ov-summary-bar" role="img" aria-label="${loaded.length} materie caricate su ${planTotal}"><span style="width:${Math.round(loaded.length / planTotal * 100)}%"></span></span>
-    </div>`;
-  const html = summary + CURRICULUM.map(({ year, subjects }) => {
-    const inYear = subjects.map(([name]) => name).filter(n => loaded.includes(n));
-    if (!inYear.length) return '';
-    return `<section class="year-group" aria-label="${year}° anno">
-      <header class="year-head">
-        <span class="year-num">${year}°</span>
-        <span class="year-label">Anno</span>
-      </header>
-      <div class="year-grid">${inYear.map(card).join('')}</div>
-    </section>`;
-  }).join('');
-  host.innerHTML = html;
-  // Wire click handlers + animate counters after single DOM injection
-  host.querySelectorAll('.ov-card').forEach(card => {
-    const s = card.dataset.subj;
-    const open = () => { applyQuickSubjectToSetup(s); navigateTo('setup'); };
-    card.addEventListener('click', open);
-    card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
-    const pctEl = card.querySelector('.ov-card-pct');
-    if (pctEl) {
-      const target = parseInt(pctEl.dataset.target, 10);
-      setTimeout(() => animateCounter(pctEl, target), 60);
-    }
-  });
+  host.innerHTML = loaded.map(s => {
+    const st = S.stats[s] || { total: 0, correct: 0 }, n = cnt[s] || 0;
+    const done = n ? Math.round((seen[s] || 0) / n * 100) : 0;
+    const year = CURRICULUM_INFO[s]?.year;
+    return `<button type="button" class="subj-row" data-home="subject" data-subj="${esc(s)}">
+      <span class="tile" style="--c:${SUBJ_COLOR[s]}">${_si(SUBJ_ICON[s] || 'book-open', 18)}</span>
+      <span class="subj-row-main"><strong>${esc(subjName(s))}</strong>
+        <span>${year ? `${year}° anno · ` : ''}${(seen[s] || 0).toLocaleString('it-IT')} di ${_plural(n, 'domanda vista', 'domande viste')}</span></span>
+      <span class="bar" aria-hidden="true"><span style="width:${done}%"></span></span>
+      <span class="subj-row-pct">${st.total ? `${Math.round(st.correct / st.total * 100)}\u202F%<small>giuste</small>` : '<small>da iniziare</small>'}</span>
+      ${_si('caret-right', 14)}</button>`;
+  }).join('') + `<p class="card-note">${_plural(loaded.length, 'materia caricata', 'materie caricate')} su ${planTotal} del piano di studi, ${S.db.length.toLocaleString('it-IT')} domande in tutto.</p>`;
 }
+const SESSIONS_SHOWN = 5;
+let _sessAll = false;
 function renderSessions() {
   const host=el('sessionsList');
+  const more=el('btnSessionsAll');
+  more.hidden=S.sessions.length<=SESSIONS_SHOWN;
+  more.textContent=_sessAll?'Mostra meno':'Mostra tutte';
+  more.setAttribute('aria-expanded',String(_sessAll));
   if (!S.sessions.length){ host.innerHTML=emptyState('calendar-blank', 'Nessuna sessione ancora'); return; }
-  host.innerHTML=[...S.sessions].reverse().slice(0,12).map(sess=>{
+  host.innerHTML=[...S.sessions].reverse().slice(0,_sessAll?50:SESSIONS_SHOWN).map(sess=>{
     const pct=sess.total>0?Math.round(sess.correct/sess.total*100):0;
     const cls=pct>=70?'s-good':pct>=50?'s-ok':'s-bad';
     const subjs=(sess.subjects||[]).map(s=>SUBJ_SHORT[s]||s).join(', ');
-    const timeStr = sess.elapsed ? fmtTime(sess.elapsed) : '--:--';
-    // Colore del tempo: verde fino a 25 min, poi verso ambra e rosso oltre 100 min
-    const mins = sess.elapsed ? sess.elapsed / 60 : 0;
-    const tCol = !mins ? 'var(--txt-2)'
-      : mins <= 25 ? 'var(--green)'
-      : mins <= 50 ? 'color-mix(in srgb, var(--green) 50%, var(--amber))'
-      : mins <= 75 ? 'var(--amber)'
-      : mins <= 100 ? 'color-mix(in srgb, var(--amber) 50%, var(--red))'
-      : 'var(--red)';
+    const time = sess.elapsed ? ` in ${fmtTime(sess.elapsed)}` : '';
     const score = sess.official ? fmtSessVoto(sess) : Number(sess.score).toFixed(1) + ' pt';
     return `<div class="session-row">
       <span class="sess-score ${cls}">${score}</span>
-      <span class="sess-body">
-        <span class="sess-top"><span class="sess-subj">${esc(subjs || 'Quiz')}</span><span class="sess-date">${fmtDate(sess.ts)}</span></span>
-        <span class="sess-meta">${_si('check-circle', 12)}${sess.correct}/${sess.total}<span class="sess-time" style="--tc:${tCol}">${_si('clock', 12)}${timeStr}</span></span>
-      </span>
+      <span class="sess-body"><strong>${sess.official ? 'Simulazione' : 'Quiz'}${subjs ? ` · ${esc(subjs)}` : ''}</strong>
+        <span>${sess.official ? `${pct}\u202F% giuste` : `${sess.correct} giuste su ${sess.total}`}${time}</span></span>
+      <span class="sess-date">${fmtDay(sess.ts)}</span>
     </div>`;
   }).join('');
 }
@@ -454,11 +362,10 @@ function computeCalibration() {
 
 /* Giorni consecutivi di studio fino a oggi (o fino a ieri, se oggi non hai ancora studiato) */
 function consecutiveStudyDays() {
-  const days = new Set(S.sessions.map(s => new Date(s.ts).toDateString()));
-  const d = new Date();
-  if (!days.has(d.toDateString())) d.setDate(d.getDate() - 1);
+  const days = answersByDay(), d = new Date();
+  if (!days.get(_ymd(d))) d.setDate(d.getDate() - 1);
   let n = 0;
-  while (days.has(d.toDateString())) { n++; d.setDate(d.getDate() - 1); }
+  while (days.get(_ymd(d))) { n++; d.setDate(d.getDate() - 1); }
   return n;
 }
 /* Miglior accuratezza (%) tra le materie con almeno 30 risposte */
@@ -531,13 +438,14 @@ function renderGoals() {
 
   // Oggi
   const target = dailyTarget();
-  const doneToday = answeredBetween(today, dayAt(today, 1));
+  const byDay = answersByDay(), doneOn = ts => byDay.get(_ymd(new Date(ts))) || 0;
+  const doneToday = doneOn(today);
   const todayLeft = Math.max(0, target - doneToday);
 
   // Settimana corrente (lunedì → domenica)
   const monday = dayAt(today, -((now.getDay() + 6) % 7));
   const week = Array.from({ length: 7 }, (_, i) => {
-    const from = dayAt(monday, i), n = answeredBetween(from, dayAt(monday, i + 1));
+    const from = dayAt(monday, i), n = doneOn(from);
     return { from, n, isToday: from === today, future: from > today };
   });
   const weekDone = week.reduce((x, d) => x + d.n, 0);
@@ -549,9 +457,9 @@ function renderGoals() {
   const { left, unseen, perDay } = examPace();
   const total = S.db.length, seenPct = total ? Math.round((total - unseen) / total * 100) : 0;
   const examBody = left === null
-    ? `<p class="g-text">Imposta la data dell'esame per calcolare il ritmo giusto di domande al giorno.</p>
-       <button type="button" class="btn btn-primary g-cta" data-goal-action="exam-date">${_si('calendar-blank', 16)} Imposta data dell'esame</button>`
-    : `<div class="g-big"><span class="g-big-num">${left > 0 ? left : left === 0 ? 'Oggi' : '—'}</span><span class="g-big-lbl">${left > 0 ? (left === 1 ? 'giorno all\'esame' : 'giorni all\'esame') : left === 0 ? 'esame oggi' : 'esame passato'}</span></div>
+    ? `<p class="g-text">Imposta la data dell’esame per calcolare il ritmo giusto di domande al giorno.</p>
+       <button type="button" class="btn btn-primary g-cta" data-goal-action="exam-date">${_si('calendar-blank', 16)} Imposta data dell’esame</button>`
+    : `<div class="g-big"><span class="g-big-num">${left > 0 ? left : left === 0 ? 'Oggi' : '—'}</span><span class="g-big-lbl">${left > 0 ? (left === 1 ? 'giorno all’esame' : 'giorni all’esame') : left === 0 ? 'esame oggi' : 'esame passato'}</span></div>
        <div class="g-bar"><span style="width:${seenPct}%"></span></div>
        <p class="g-text">${seenPct}\u202F% del database già visto${perDay ? ` · servono <strong>${perDay}</strong> domande nuove al giorno` : ''}.</p>`;
 
@@ -561,9 +469,9 @@ function renderGoals() {
       <div class="g-ring-row">
         <div class="g-ring-wrap">${_ringSVG(doneToday / target)}<span class="g-ring-num">${Math.min(100, Math.round(doneToday / target * 100))}\u202F%</span></div>
         <div><span class="g-big-num g-sm">${doneToday}<small>/${target}</small></span><span class="g-big-lbl">domande oggi</span>
-        <p class="g-text">${perDay ? 'Obiettivo calcolato sulla data d\'esame.' : 'Obiettivo standard: 30 domande al giorno.'}</p></div>
+        <p class="g-text">${perDay ? 'Obiettivo calcolato sulla data d’esame.' : 'Obiettivo standard: 30 domande al giorno.'}</p></div>
       </div>
-      ${todayLeft ? `<button type="button" class="btn btn-soft g-cta" data-goal-action="quiz">${_si('play-circle', 16)}<span>Fai un quiz</span>${_si('chevron-right', 14)}</button>` : ''}
+      ${todayLeft ? `<button type="button" class="btn btn-tint g-cta" data-goal-action="quiz">${_si('play-circle', 16)}<span>Fai un quiz</span>${_si('caret-right', 14)}</button>` : ''}
     </article>
     <article class="card g-card">
       <header class="g-head"><span class="g-head-icon">${_si('calendar-check', 15)}</span><h3>Questa settimana</h3><span class="g-tag">${activeDays}/${WEEK_DAYS_TARGET} giorni</span></header>
@@ -575,7 +483,7 @@ function renderGoals() {
       <p class="g-text"><strong>${weekDone}</strong> di ${weekTarget} domande (${WEEK_DAYS_TARGET} giorni × ${target}).</p>
     </article>
     <article class="card g-card">
-      <header class="g-head"><span class="g-head-icon">${_si('calendar-blank', 15)}</span><h3>Esame</h3>${left !== null ? `<button type="button" class="btn btn-ghost btn-xs g-head-act" data-goal-action="exam-date" aria-label="Cambia la data dell'esame">${_si('edit', 12)} Cambia</button>` : ''}</header>
+      <header class="g-head"><span class="g-head-icon">${_si('calendar-blank', 15)}</span><h3>Esame</h3>${left !== null ? `<button type="button" class="btn btn-xs g-head-act" data-goal-action="exam-date" aria-label="Cambia la data dell’esame">${_si('pencil-simple', 12)} Cambia</button>` : ''}</header>
       ${examBody}
     </article>`;
 
@@ -584,7 +492,7 @@ function renderGoals() {
   const totC = SUBJECTS.reduce((x, s) => x + (S.stats[s]?.correct || 0), 0);
   const metric = (val, lbl) => `<div class="g-metric"><span class="g-metric-val">${val}</span><span class="g-metric-lbl">${lbl}</span></div>`;
   el('goalsPath').innerHTML = `
-    <div class="card-head"><div class="card-head-icon" aria-hidden="true">${_si('chart-line-up', 16)}</div><h3>Il tuo percorso</h3></div>
+    <div class="card-head"><h3>Il tuo percorso</h3></div>
     <div class="g-metrics">
       ${metric(totQ.toLocaleString('it-IT'), 'domande risposte')}
       ${metric(totQ ? Math.round(totC / totQ * 100) + '\u202F%' : '—', 'precisione complessiva')}
@@ -608,10 +516,10 @@ function renderGoals() {
   el('goalsBadgesSummary').innerHTML = `
     <div class="g-bar g-bar-lg"><span style="width:${(earnedN / BADGES.length * 100).toFixed(1)}%"></span></div>
     ${near.length ? `<div class="g-near"><span class="g-sub">I più vicini</span>${near.map(x => `
-      <div class="g-near-item" style="--c:${x.b.color}">
-        <span class="g-badge-emoji">${x.b.emoji}</span>
+      <div class="g-near-item">
+        ${badgeMedal(x.b)}
         <span class="g-near-txt"><strong>${esc(x.b.name)}</strong><span>${esc(x.b.desc)}</span></span>
-        <span class="g-near-val">${x.p[0]}/${x.p[1]}</span>
+        <span class="g-near-val">${fmtN(x.p[0])}/${fmtN(x.p[1])}</span>
       </div>`).join('')}</div>` : ''}`;
   const visible = items.filter(x => _goalsFilter === 'all' || (_goalsFilter === 'earned' ? x.earned : !x.earned));
   el('goalsBadges').innerHTML = BADGE_GROUP_ORDER.map(g => {
@@ -621,13 +529,13 @@ function renderGoals() {
     return `<section class="g-group" aria-label="${g}">
       <header class="g-group-head"><h4>${g}</h4><span>${all.filter(x => x.earned).length}/${all.length}</span></header>
       <div class="g-badges">${list.map(x => `
-        <div class="g-badge${x.earned ? ' is-earned' : ''}" style="--c:${x.b.color}">
-          <span class="g-badge-emoji">${x.b.emoji}</span>
+        <div class="g-badge${x.earned ? ' is-earned' : ''}">
+          ${badgeMedal(x.b)}
           <div class="g-badge-body">
             <strong>${esc(x.b.name)}</strong>
             <span class="g-badge-desc">${esc(x.b.desc)}</span>
             ${x.earned ? `<span class="g-badge-state">${_si('check-circle', 12)} Sbloccato</span>`
-              : x.p ? `<span class="g-badge-prog"><span class="g-bar g-bar-sm"><span style="width:${Math.max(3, x.ratio * 100).toFixed(1)}%"></span></span><span>${x.p[0]}/${x.p[1]}</span></span>`
+              : x.p ? `<span class="g-badge-prog"><span class="g-bar g-bar-sm"><span style="width:${Math.max(3, x.ratio * 100).toFixed(1)}%"></span></span><span>${fmtN(x.p[0])}/${fmtN(x.p[1])}</span></span>`
               : `<span class="g-badge-state is-locked">Da sbloccare</span>`}
           </div>
         </div>`).join('')}</div>

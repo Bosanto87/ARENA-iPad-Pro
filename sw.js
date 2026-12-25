@@ -4,10 +4,10 @@
    installato può caricare il pool anche senza una successiva connessione. */
 'use strict';
 
-const V = '7'; // stesso numero di ?v= in index.html
+const V = '8'; // stesso numero di ?v= in index.html
 const CACHE = `arena-v${V}`;
 const SHELL = [
-  './', './index.html', `./style.css?v=${V}`, './manifest.webmanifest',
+  './', './index.html', `./style.css?v=${V}`, `./icone.css?v=${V}`, './manifest.webmanifest',
   './icone/arena.svg', './icone/arena-180.png', './icone/arena-192.png', './icone/arena-512.png',
   './database_domande/indice.json', './database_domande/BIOLOGIA_APPLICATA_GENETICA.json',
   './database_domande/AGGIUNTE_BIOLOGIA_PIPITONE_v16.json', './database_domande/AGGIUNTE_BIOLOGIA_PIPITONE_v17.json',
@@ -18,8 +18,7 @@ const SHELL = [
   `./js/16-capitoli.js?v=${V}`, `./js/17-sessione.js?v=${V}`, `./js/18-font.js?v=${V}`, `./js/19-registro.js?v=${V}`, './capitoli.json',
   './fonts/encode-sans.woff2', './fonts/commissioner-greco.woff2', './fonts/source-serif-4.woff2', './fonts/source-serif-4-greco.woff2',
   './fonts/bricolage-grotesque.woff2', './fonts/geist.woff2', './fonts/instrument-serif.woff2',
-  './fonts/inter.woff2', './fonts/manrope.woff2', './fonts/sora.woff2',
-  './fonts/mono/geist-mono-400.woff2', './fonts/mono/geist-mono-500.woff2', './fonts/mono/geist-mono-600.woff2', './fonts/mono/ibm-plex-mono-400.woff2', './fonts/mono/ibm-plex-mono-500.woff2', './fonts/mono/ibm-plex-mono-600.woff2', './fonts/mono/jetbrains-mono-400.woff2', './fonts/mono/jetbrains-mono-500.woff2', './fonts/mono/jetbrains-mono-600.woff2', './fonts/mono/jetbrains-mono-700.woff2'
+  './fonts/inter.woff2', './fonts/manrope.woff2', './fonts/sora.woff2'
 ];
 
 self.addEventListener('install', e => {

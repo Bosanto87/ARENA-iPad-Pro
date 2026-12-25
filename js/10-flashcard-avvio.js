@@ -73,37 +73,42 @@ function startFlashcard() {
 
   const dueCount = ordered.filter(q => { const c = S.spaced[String(q.id_domanda)]; return c && c.nextReview <= now; }).length;
   if (dueCount > 0 && orderMode === 'random')
-    toast(`🧠 ${dueCount} card da ripassare oggi in cima al mazzo`, 'info', 3000);
+    toast(`${_plural(dueCount, 'carta', 'carte')} da ripassare oggi in cima al mazzo`, 'info', 3000);
   else
-    toast(`Ripasso Avviato — ${ordered.length} domande`, 'info', 2200);
+    toast(`${_plural(ordered.length, 'carta', 'carte')} nel mazzo`, 'info', 2200);
   renderFlashcard();
 }
 function renderFlashcard() {
   const q = S.fc.list[S.fc.idx];
-  const col = SUBJ_COLOR[q.materia] || '#888';
   el('fcQText').textContent    = q.testo_domanda || q.domanda || '—';
   el('fcAnsText').textContent  = resolveCorrectFormatted(q);
   el('fcExpText').textContent  = q.spiegazione_esatta || q.spiegazione || '';
   el('fcExtraText').textContent = q.spiegazione_integrativa || '';
   el('fcExtraText').hidden = !q.spiegazione_integrativa;
-  el('fcSubjTag').textContent  = q.materia || '';
-  el('fcSubjTag').style.background   = hexRgba(col, .13);
-  el('fcSubjTag').style.borderColor  = hexRgba(col, .3);
-  el('fcSubjTag').style.color        = col;
+  el('fcSubjTag').textContent  = subjName(q.materia || '');
   el('fcCounter').textContent = `${S.fc.idx + 1} / ${S.fc.list.length}`;
   el('fcFlipWrap').classList.remove('flipped');
   // Nascondi feedback finché non si gira la card
   const fbRow = el('fcFeedbackRow');
   if (fbRow) fbRow.classList.add('hidden');
 }
-/* Avanza alla prossima flashcard dopo il feedback */
+/* Gira la carta; con la risposta in vista compaiono i due pulsanti */
+function flipCard() {
+  const answer = el('fcFlipWrap').classList.toggle('flipped');
+  el('fcFeedbackRow').classList.toggle('hidden', !answer);
+  if (!answer) return;
+  S.stats.fcFlips = (S.stats.fcFlips || 0) + 1;
+  lsSet(LS.stats, S.stats);
+  checkBadge('fcMaster', S.stats.fcFlips >= 50);
+}
+/* Avanza alla prossima carta dopo il giudizio */
 function _fcAdvance() {
   if (S.fc.idx < S.fc.list.length - 1) {
     S.fc.idx++;
     renderFlashcard();
   } else {
     // Fine mazzo — torna al setup
-    toast('🎉 Mazzo completato!', 'success', 2800);
+    toast('Mazzo completato!', 'success', 2800);
     el('fcArena').classList.add('hidden');
     el('fcSetup').classList.remove('hidden');
   }
@@ -111,29 +116,23 @@ function _fcAdvance() {
 /* ── KEYBOARD ────────────────────────────────────────────────── */
 function setupKeyboard() {
   document.addEventListener('keydown',e=>{
+    // Finestra aperta: i tasti sono suoi, non del quiz che sta sotto
+    const dlg = document.querySelector('dialog[open]');
+    if (dlg) { if (e.key === '?' && dlg.id === 'modalShortcuts') dlg.close(); return; }
     // Ctrl+K / Cmd+K — ricerca globale (prima di qualsiasi altro check)
     if ((e.ctrlKey||e.metaKey) && e.key==='k') { e.preventDefault(); openGlobalSearch(); return; }
-    // Escape — chiude qualsiasi modale aperta o sfoca contenteditable
     if (e.key === 'Escape') {
       // Prima: esci da focus mode se attivo
       if (_focusActive) { toggleFocusMode(false); return; }
       if (document.activeElement?.classList.contains('nc-editor')) {
         document.activeElement.blur(); return;
       }
-      const openModals = [
-        'modalNote', 'modalGlobalSearch', 'modalShortcuts', 'modalConfirm', 'modalTerminate'
-      ];
-      for (const id of openModals) {
-        const m = el(id);
-        if (m && !m.classList.contains('hidden')) { m.classList.add('hidden'); return; }
-      }
     }
     const tag = document.activeElement?.tagName;
     const inField = tag==='INPUT' || tag==='TEXTAREA' || tag==='SELECT'
                  || document.activeElement?.closest('.nc-editor') !== null
                  || document.activeElement?.getAttribute('contenteditable') === 'true';
-    // Fix #4: ? apre shortcuts anche da fuori campo (ma non da dentro)
-    if (!inField && e.key==='?') { el('modalShortcuts').classList.toggle('hidden'); return; }
+    if (!inField && e.key==='?') { openDialog('modalShortcuts'); return; }
     if (inField) return;
     const quizActive=el('panel-quiz')?.classList.contains('active');
     if(quizActive){
@@ -144,7 +143,7 @@ function setupKeyboard() {
       if(li>=0&&li<btns.length){ btns[li].click(); return; }
       if(e.key===' '){ e.preventDefault(); el('btnNextQ').classList.contains('hidden')?el('btnFinish').click():el('btnNextQ').click(); return; }
       if(e.key==='f'||e.key==='F'){ toggleFlag(); return; }
-      if(e.key==='s'||e.key==='S'){ toggleDeepDive(); return; }
+      if(e.key==='m'||e.key==='M'){ toggleQuizMap(); return; }
       if(e.key==='o'||e.key==='O'){ omitQuestion(); return; }
       if(e.key==='z'||e.key==='Z'){ toggleFocusMode(); return; }
       if(e.key==='ArrowLeft'){ prevQuestion(); return; }
@@ -152,7 +151,7 @@ function setupKeyboard() {
     }
     const fcActive=el('panel-flashcard')?.classList.contains('active')&&!el('fcArena').classList.contains('hidden');
     if(fcActive){
-      if(e.key===' '){ e.preventDefault(); el('fcFlipWrap').classList.toggle('flipped'); return; }
+      if(e.key===' '){ e.preventDefault(); flipCard(); return; }
       if(e.key==='ArrowLeft'&&S.fc.idx>0){ S.fc.idx--; renderFlashcard(); return; }
       if(e.key==='ArrowRight'&&S.fc.idx<S.fc.list.length-1){ S.fc.idx++; renderFlashcard(); return; }
     }
@@ -217,13 +216,14 @@ function initStaticDelegation() {
   _a('btnStartFlash', 'click', startFlashcard);
 
   // Errors panel — static action buttons (filter/search bound separately via _errBound)
+  _a('btnStartErrorsQuiz', 'click', startErrorsQuiz);
   _a('btnExportErrors', 'click', exportErrors);
   _a('btnPrintErrors',  'click', () => printPanel('errors'));
   _a('btnClearErrors',  'click', () => showConfirm({
-    heading: 'Svuotare la banca errori?',
-    body: 'Tutti gli errori registrati e i relativi dati verranno eliminati.',
-    okLabel: 'Svuota', okIcon: 'ph-trash', danger: true,
-    onOk: () => { S.wrong = {}; lsSet(LS.wrong, {}); filterErrors(0); toast('Banca errori svuotata', 'info'); }
+    heading: 'Svuotare la lista degli errori?',
+    body: 'Le domande sbagliate escono dall’elenco. Le statistiche restano.',
+    okLabel: 'Svuota', okIcon: 'trash', danger: true,
+    onOk: () => { S.wrong = {}; lsSet(LS.wrong, {}); filterErrors(0); updateErrorCount(); toast('Lista degli errori svuotata', 'info'); }
   }));
 
   // Setup subject buttons

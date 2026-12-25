@@ -5,73 +5,10 @@
 'use strict';
 
 /* ── Libreria icone SVG inline (nessuna dipendenza esterna) ── */
-const _SVG = {
-  'check-circle': '<svg class="lg lg-checked" width="16" height="16" aria-hidden="true"></svg>',
-  'x-circle': '<svg class="lg lg-cancel" width="16" height="16" aria-hidden="true"></svg>',
-  'warning-circle': '<svg class="lg lg-close-window" width="16" height="16" aria-hidden="true"></svg>',
-  'info': '<svg class="lg lg-info" width="16" height="16" aria-hidden="true"></svg>',
-  'warning': '<svg class="lg lg-info" width="16" height="16" aria-hidden="true"></svg>',
-  'question': '<svg class="lg lg-about" width="16" height="16" aria-hidden="true"></svg>',
-  'stack': '<svg class="lg lg-folder-invoices" width="16" height="16" aria-hidden="true"></svg>',
-  'chart-bar': '<svg class="lg lg-combo-chart" width="16" height="16" aria-hidden="true"></svg>',
-  'fire': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
-  'exam': '<svg class="lg lg-document" width="16" height="16" aria-hidden="true"></svg>',
-  'pulse': '<svg class="lg lg-combo-chart" width="16" height="16" aria-hidden="true"></svg>',
-  'chart-line-up': '<svg class="lg lg-combo-chart" width="16" height="16" aria-hidden="true"></svg>',
-  'lightning': '<svg class="lg lg-gemini-ai" width="16" height="16" aria-hidden="true"></svg>',
-  'brain': '<svg class="lg lg-idea" width="16" height="16" aria-hidden="true"></svg>',
-  'clock': '<svg class="lg lg-clock" width="16" height="16" aria-hidden="true"></svg>',
-  'infinity': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4m0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4"/></svg>',
-  'arrow-counter-clockwise': '<svg class="lg lg-restart" width="16" height="16" aria-hidden="true"></svg>',
-  'check-circle-fill': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--green)" stroke="none"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="#fff"/></svg>',
-  'timer-fill': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="14" r="8" fill="var(--accent)" stroke="none"/><path d="M12 14l3-3" stroke="var(--on-accent,#fff)"/><path d="M10 2h4" stroke="var(--accent)"/></svg>',
-  'books': '<svg class="lg lg-bookmark" width="16" height="16" aria-hidden="true"></svg>',
-  'calendar-check': '<svg class="lg lg-calendar" width="16" height="16" aria-hidden="true"></svg>',
-  'trophy': '<svg class="lg lg-star" width="16" height="16" aria-hidden="true"></svg>',
-  'download-simple': '<svg class="lg lg-download" width="16" height="16" aria-hidden="true"></svg>',
-  'flag-pennant-slash': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.53"/><path d="M7.66 2.08A6 6 0 0 1 8 2c3 0 5 2 7.33 2q2 0 3.07-.8A1 1 0 0 1 20 4v8.34"/><path d="m2 2 20 20"/><path d="M4 22V4"/></svg>',
-  'minus-circle': '<svg class="lg lg-cancel-2" width="16" height="16" aria-hidden="true"></svg>',
-  'trash': '<svg class="lg lg-trash" width="16" height="16" aria-hidden="true"></svg>',
-  'eye-slash': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="m2 2 20 20"/></svg>',
-  'eye': '<svg class="lg lg-visible" width="16" height="16" aria-hidden="true"></svg>',
-  'calendar-blank': '<svg class="lg lg-calendar" width="16" height="16" aria-hidden="true"></svg>',
-  'list-dashes': '<svg class="lg lg-menu" width="16" height="16" aria-hidden="true"></svg>',
-  'flag-pennant': '<svg class="lg lg-bookmark-ribbon" width="16" height="16" aria-hidden="true"></svg>',
-  'funnel': '<svg class="lg lg-menu" width="16" height="16" aria-hidden="true"></svg>',
-  'play-circle': '<svg class="lg lg-youtube-play" width="16" height="16" aria-hidden="true"></svg>',
-  'warning-diamond': '<svg class="lg lg-close-window" width="16" height="16" aria-hidden="true"></svg>',
-  'cards': '<svg class="lg lg-bookmark" width="16" height="16" aria-hidden="true"></svg>',
-  'x': '<svg class="lg lg-cancel" width="16" height="16" aria-hidden="true"></svg>',
-  'arena': '<svg class="lg lg-checked-2" width="16" height="16" aria-hidden="true"></svg>',
-};
-/* Icone materia: griglia 24px, stroke uniforme 1.75, terminali arrotondati */
-const _subjSvg = body => `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
-Object.assign(_SVG, {
-  'subj-pulse':   _subjSvg('<path d="M3 12h4l2.5-6 5 12 2.5-6h4"/>'),
-  'subj-scale':   _subjSvg('<path d="M12 3v18M8 21h8M5 7h14"/><path d="M5 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/><path d="M19 7l-2.5 6a2.5 2.5 0 0 0 5 0z"/>'),
-  'subj-brain':   _subjSvg('<path d="M9.5 4A2.5 2.5 0 0 0 7 6.5 3 3 0 0 0 4.5 11a3 3 0 0 0 1 5.3A3 3 0 0 0 9.5 20a2.5 2.5 0 0 0 2.5-2V6.5A2.5 2.5 0 0 0 9.5 4z"/><path d="M14.5 4A2.5 2.5 0 0 1 17 6.5a3 3 0 0 1 2.5 4.5 3 3 0 0 1-1 5.3A3 3 0 0 1 14.5 20a2.5 2.5 0 0 1-2.5-2"/>'),
-  'subj-dna':     _subjSvg('<path d="M7 3c0 5 10 4 10 9s-10 4-10 9"/><path d="M17 3c0 5-10 4-10 9s10 4 10 9"/><path d="M8.5 7h7M8.5 17h7"/>'),
-  'subj-heart':   _subjSvg('<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>'),
-  'subj-pill':    _subjSvg('<rect x="2.8" y="8.5" width="18.4" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>'),
-  'subj-code':    _subjSvg('<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'),
-  'subj-chart':   _subjSvg('<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>'),
-  'subj-stetho':  _subjSvg('<path d="M5 3v5a4 4 0 0 0 8 0V3"/><path d="M9 12v2.5a5 5 0 0 0 10 0V13"/><circle cx="19" cy="11" r="2"/>'),
-  'subj-chat':    _subjSvg('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>'),
-  'subj-micro':   _subjSvg('<path d="M9 3h4M11 3v7"/><path d="M8.5 10h5v3h-5z"/><path d="M14 17a5 5 0 0 0-3.5-4.7"/><path d="M5 21h14M8 17.5h7"/>'),
-  'subj-shield':  _subjSvg('<path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>'),
-  'subj-home':    _subjSvg('<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>'),
-  'subj-siren':   _subjSvg('<path d="M7 17v-5a5 5 0 0 1 10 0v5"/><path d="M5 17h14v3H5zM12 3v2M4.2 6.2l1.4 1.4M19.8 6.2l-1.4 1.4"/>'),
-  'subj-baby':    _subjSvg('<circle cx="12" cy="12" r="8.5"/><path d="M9.5 11h.01M14.5 11h.01"/><path d="M9.8 15a3 3 0 0 0 4.4 0"/><path d="M12 3.5c1.5 1 1.5 2.5 0 3"/>'),
-  'subj-ribbon':  _subjSvg('<path d="M12 3.5c2.2 0 3.5 1.7 3.5 3.6 0 2.3-1.8 4.6-3.5 7-1.7-2.4-3.5-4.7-3.5-7 0-1.9 1.3-3.6 3.5-3.6z"/><path d="M10.2 11.6L6 20.5l3-.8 1.2 2.6 3.2-7.4M13.8 11.6L18 20.5l-3-.8-1.2 2.6"/>'),
-  'subj-grid':    _subjSvg('<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>'),
-  'grad-cap':     _subjSvg('<path d="M2.5 9L12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.5c0 1.4 2.5 3 5.5 3s5.5-1.6 5.5-3V11M21.5 9v5"/>'),
-});
-const _si = (name, size=14) => {
-  const s = _SVG[name.replace(/^ph-/i, '')];
-  if (!s) return '';
-  // size override: replace width/height attrs
-  return s.replace(/width="\d+"/, `width="${size}"`).replace(/height="\d+"/, `height="${size}"`);
-};
+/* Icone Phosphor (MIT), disegnate da icone.css: il nome è quello di Phosphor, con «-fill»
+   per la versione piena. Per aggiungerne una: usarla nel codice, poi strumenti/icone.mjs. */
+const _si = (name, size = 14) =>
+  `<svg class="ic ic-${name}" width="${size}" height="${size}" aria-hidden="true"></svg>`;
 
 /* ── CONSTANTS ───────────────────────────────────────────────── */
 /* Materie dinamiche: estratte dal campo "materia" delle domande caricate
@@ -82,36 +19,34 @@ const SUBJ_COLOR = {};
 const SUBJ_SHORT = {};
 const SUBJ_ICON  = {};
 const DEFAULT_SUBJECT = 'Generale';
-const PALETTE_COLORS = [
-  '#4F7BFF', '#14B8A6', '#F59E0B', '#EC4899', '#8B5CF6', '#22C55E', '#F97316',
-  '#06B6D4', '#EF4444', '#A855F7', '#84CC16', '#0EA5E9', '#E11D48', '#D97706',
-  '#10B981', '#6366F1',
-];
+/* Tinte delle materie: definite in style.css per ogni palette, in chiaro e in scuro.
+   Verde, rosso e ambra restano riservati a giusto, sbagliato e attenzione. */
+const PALETTE_COLORS = Array.from({ length: 8 }, (_, i) => `var(--s${i + 1})`);
 /* Piano di studi supportato: SOLO queste materie hanno una card in dashboard,
    e solo quando il loro database JSON è stato caricato. [nome ufficiale, etichetta breve, icona] */
 const CURRICULUM = [
   { year: 1, subjects: [
-    ['ANATOMIA UMANA CON ELEMENTI DI ISTOLOGIA',      'Anatomia',             'subj-heart'],
-    ['BIOLOGIA APPLICATA E GENETICA',                 'Biologia',             'subj-dna'],
-    ['FISIOLOGIA UMANA E BIOCHIMICA',                 'Fisiologia',           'subj-pulse'],
-    ['INFERMIERISTICA GENERALE E CLINICA',            'Inf. generale',        'subj-stetho'],
-    ['MICROBIOLOGIA CLINICA E PATOLOGIA GENERALE',    'Microbiologia',        'subj-micro'],
-    ['PSICOLOGIA GENERALE',                           'Psicologia',           'subj-chat'],
-    ['INFORMATIZZAZIONE DELLA DOCUMENTAZIONE SANITARIA', 'Informatizzazione',  'subj-code'],
+    ['ANATOMIA UMANA CON ELEMENTI DI ISTOLOGIA',      'Anatomia',             'bone'],
+    ['BIOLOGIA APPLICATA E GENETICA',                 'Biologia',             'dna'],
+    ['FISIOLOGIA UMANA E BIOCHIMICA',                 'Fisiologia',           'heartbeat'],
+    ['INFERMIERISTICA GENERALE E CLINICA',            'Inf. generale',        'stethoscope'],
+    ['MICROBIOLOGIA CLINICA E PATOLOGIA GENERALE',    'Microbiologia',        'microscope'],
+    ['PSICOLOGIA GENERALE',                           'Psicologia',           'chat-circle-dots'],
+    ['INFORMATIZZAZIONE DELLA DOCUMENTAZIONE SANITARIA', 'Informatizzazione',  'laptop'],
   ]},
   { year: 2, subjects: [
-    ['INFERMIERISTICA DELLA PREVENZIONE E DELLE EVIDENZE', 'Inf. prevenzione', 'subj-shield'],
-    ["INFERMIERISTICA MEDICA, DI FAMIGLIA E PROSSIMITA'",  'Inf. medica',      'subj-home'],
-    ['MEDICINA INTERNA, GASTROENTEROLOGIA E FARMACOLOGIA', 'Medicina interna', 'subj-pill'],
-    ['MEDICINA PERIOPERATORIA ED EMERGENZE MEDICO-CHIRURGICHE', 'Perioperatoria', 'subj-siren'],
-    ['NEUROLOGIA, CARDIOLOGIA E RADIOLOGIA',          'Neuro-cardio',         'subj-brain'],
+    ['INFERMIERISTICA DELLA PREVENZIONE E DELLE EVIDENZE', 'Inf. prevenzione', 'shield-check'],
+    ["INFERMIERISTICA MEDICA, DI FAMIGLIA E PROSSIMITA'",  'Inf. medica',      'house-line'],
+    ['MEDICINA INTERNA, GASTROENTEROLOGIA E FARMACOLOGIA', 'Medicina interna', 'pill'],
+    ['MEDICINA PERIOPERATORIA ED EMERGENZE MEDICO-CHIRURGICHE', 'Perioperatoria', 'first-aid-kit'],
+    ['NEUROLOGIA, CARDIOLOGIA E RADIOLOGIA',          'Neuro-cardio',         'brain'],
   ]},
   { year: 3, subjects: [
-    ['ECONOMIA AZIENDALE E PSICOLOGIA CLINICA',       'Economia',             'subj-chart'],
-    ['INFERMIERISTICA IN AREA MATERNO-INFANTILE',     'Materno-infantile',    'subj-baby'],
-    ["INFERMIERISTICA IN ONCOLOGIA, NELLA CRONICITA' E CURE PALLIATIVE", 'Oncologia', 'subj-ribbon'],
-    ['INFERMIERISTICA PEDIATRICA E IN AREA CRITICA',  'Pediatria e critica',  'subj-pulse'],
-    ['MEDICINA LEGALE ED ESERCIZIO PROFESSIONALE',    'Medicina legale',      'subj-scale'],
+    ['ECONOMIA AZIENDALE E PSICOLOGIA CLINICA',       'Economia',             'chart-line-up'],
+    ['INFERMIERISTICA IN AREA MATERNO-INFANTILE',     'Materno-infantile',    'baby'],
+    ["INFERMIERISTICA IN ONCOLOGIA, NELLA CRONICITA' E CURE PALLIATIVE", 'Oncologia', 'hand-heart'],
+    ['INFERMIERISTICA PEDIATRICA E IN AREA CRITICA',  'Pediatria e critica',  'first-aid'],
+    ['MEDICINA LEGALE ED ESERCIZIO PROFESSIONALE',    'Medicina legale',      'scales'],
   ]},
 ];
 /* Chiave di confronto tollerante: ignora maiuscole, accenti, apostrofi, trattini
@@ -124,19 +59,10 @@ CURRICULUM.forEach(({ year, subjects }) => subjects.forEach(([name, short, icon]
   CURRICULUM_BY_KEY[subjKey(name)] = name;
 }));
 const isCurriculumSubject = s => s in CURRICULUM_INFO;
+/* I JSON scrivono le materie in maiuscolo: a schermo si leggono meglio così */
+const subjName = s => s !== s.toUpperCase() ? s
+  : s[0] + s.slice(1).toLowerCase().replace(/([aeiou])'(?=\s|$|,)/g, (_, v) => ({ a:'à', e:'è', i:'ì', o:'ò', u:'ù' }[v]));
 
-const PANEL_INFO = {
-  dashboard: { label:'Home', icon:'subj-grid' },
-  goals:     { label:'Obiettivi',      icon:'target'          },
-  setup:     { label:'Avvia Quiz',     icon:'play-circle'     },
-  quiz:      { label:'Quiz Arena',     icon:'arena'           },
-  results:   { label:'Risultati',      icon:'chart-bar'       },
-  stats:     { label:'Statistiche',    icon:'chart-line-up'   },
-  errors:    { label:'Banca Errori',   icon:'warning-diamond' },
-  flagged:   { label:'Contrassegnate', icon:'flag-pennant'    },
-  omitted:   { label:'Domande Omesse', icon:'minus-circle'    },
-  flashcard: { label:'Ripasso',        icon:'cards'           },
-};
 const SCORE   = { correct: 1, wrong: 0, omit: 0 };
 const EXAM_SIZE  = 30;   // domande della Simulazione d'Esame
 const PASS_GRADE = 18;   // sufficienza in trentesimi
@@ -176,68 +102,72 @@ const LS = {
 /* Traguardi: ogni voce ha una categoria (group) usata dal tab Obiettivi */
 const BADGE_GROUP_ORDER = ['Esami','Costanza','Volume','Serie','Precisione','Padronanza','Strumenti','Ritmo e orari','Leggendari'];
 const BADGES =[
-  {id:'first', emoji:'🎯', name:'Prima Volta', desc:'Completa il tuo primo quiz', color:'#F04F5E', group:'Costanza'},
-  {id:'sessions5', emoji:'📅', name:'Costante', desc:'Completa 5 sessioni', color:'#F472B6', group:'Costanza'},
-  {id:'sessions20', emoji:'🗓️', name:'Disciplinato', desc:'Completa 20 sessioni', color:'#C026D3', group:'Costanza'},
-  {id:'sessions50', emoji:'🏛️', name:'Veterano', desc:'Completa 50 sessioni', color:'#7C3AED', group:'Costanza'},
-  {id:'weekFire', emoji:'🔥', name:'Settimana di Fuoco', desc:'7 giorni di quiz di fila', color:'#FF4500', group:'Costanza'},
-  {id:'sundayNerd', emoji:'🤓', name:'Secchione Domenicale', desc:'3 sessioni di Domenica', color:'#8B5CF6', group:'Costanza'},
-  {id:'q100', emoji:'📖', name:'Studioso', desc:'100 domande risposte', color:'#60A5FA', group:'Volume'},
-  {id:'q500', emoji:'🏃', name:'Maratoneta', desc:'500 domande risposte', color:'#3B82F6', group:'Volume'},
-  {id:'q1000', emoji:'🎓', name:'Laureando', desc:'1000 domande risposte', color:'#2563EB', group:'Volume'},
-  {id:'q2500', emoji:'🔬', name:'Ricercatore', desc:'2500 domande risposte', color:'#60A5FA', group:'Volume'},
-  {id:'q5000', emoji:'📜', name:'Accademico', desc:'5000 domande risposte', color:'#1E40AF', group:'Volume'},
-  {id:'q10000', emoji:'🚀', name:'Astronauta', desc:'10.000 domande risposte', color:'#818CF8', group:'Volume'},
-  {id:'marathon100',emoji:'🏅', name:'Centesimo', desc:'Sessione da 100 domande', color:'#C084FC', group:'Volume'},
-  {id:'seen500', emoji:'👁️', name:'Esploratore', desc:'Viste 500 domande distinte', color:'#8B5CF6', group:'Volume'},
-  {id:'seen2000', emoji:'🔭', name:'Enciclopedico', desc:'Viste 2000 domande distinte', color:'#F59E0B', group:'Volume'},
-  {id:'halfway', emoji:'🌓', name:'A Metà dell\'Opera', desc:'Visto il 50\u202F% del database', color:'#10B981', group:'Volume'},
-  {id:'completionist',emoji:'🏆', name:'Completista', desc:'Visto il 100\u202F% del database', color:'#FFD700', group:'Volume'},
-  {id:'dayMarathon',emoji:'⚡', name:'Maratona Giornaliera', desc:'100+ domande in 24h', color:'#EF4444', group:'Volume'},
-  {id:'streak5', emoji:'5️⃣', name:'5 di Fila', desc:'5 corrette consecutive', color:'#FB923C', group:'Serie'},
-  {id:'streak10', emoji:'🔥', name:'Fuoco Sacro', desc:'10 corrette consecutive', color:'#F97316', group:'Serie'},
-  {id:'streak20', emoji:'🌋', name:'Vulcano', desc:'20 corrette consecutive', color:'#EA580C', group:'Serie'},
-  {id:'streak30', emoji:'🧨', name:'Leggenda', desc:'30 corrette consecutive', color:'#FBBD23', group:'Serie'},
-  {id:'streak50', emoji:'☄️', name:'Invincibile', desc:'50 corrette consecutive', color:'#EAB308', group:'Serie'},
-  {id:'perfect', emoji:'💯', name:'Perfezione', desc:'Quiz (10+ dom.) senza errori', color:'#00FFA3', group:'Precisione'},
-  {id:'perfect3', emoji:'✨', name:'Triplice Grazia', desc:'3 sessioni perfette', color:'#10B981', group:'Precisione'},
-  {id:'perfect10', emoji:'🌟', name:'10 Perfezioni', desc:'10 sessioni perfette', color:'#06B6D4', group:'Precisione'},
-  {id:'bestScore', emoji:'👑', name:'Eccellenza', desc:'90\u202F%+ in sessione (20+ dom.)', color:'#059669', group:'Precisione'},
-  {id:'noOmit', emoji:'🎯', name:'Deciso', desc:'Sessione 20+ senza omettere', color:'#34D399', group:'Precisione'},
-  {id:'noOmit3', emoji:'🎯', name:'Determinato×3', desc:'3 sessioni 20+ senza omettere', color:'#10B981', group:'Precisione'},
-  {id:'redemption', emoji:'🩹', name:'Redenzione', desc:'0 errori rifacendo "Solo Errori"', color:'#FF69B4', group:'Precisione'},
-  {id:'resilient', emoji:'🌱', name:'Resiliente', desc:'Dal 30\u202F% al 70\u202F%+ nel quiz dopo', color:'#4ADE80', group:'Precisione'},
-  {id:'cleaner', emoji:'🧹', name:'Spazzino', desc:'Svuota la Banca Errori', color:'#22D3EE', group:'Precisione'},
-  {id:'sniper', emoji:'🏹', name:'Cecchino', desc:'0 errori ma con omesse (20+ dom.)', color:'#A855F7', group:'Precisione'},
-  {id:'amnesia', emoji:'🧠', name:'Amnesia', desc:'Sbaglia stessa domanda 5 volte', color:'#FCA5A5', group:'Precisione'},
-  {id:'flagmaster', emoji:'🚩', name:'Esigente', desc:'Segnala 30 domande', color:'#F43F5E', group:'Strumenti'},
-  {id:'anxious', emoji:'😰', name:'Ansia da Test', desc:'Segnala 10 domande in una sessione', color:'#FB7185', group:'Strumenti'},
-  {id:'scholar', emoji:'📝', name:'Saggio', desc:'Scrivi 5 Note Personali', color:'#0EA5E9', group:'Strumenti'},
-  {id:'archivist', emoji:'🗄️', name:'Archivista', desc:'Scrivi 20 Note Personali', color:'#3B82F6', group:'Strumenti'},
-  {id:'adaptive', emoji:'🧩', name:'Mente Elastica', desc:'Fai 5 quiz Adattivi', color:'#8B5CF6', group:'Strumenti'},
-  {id:'spacedHero', emoji:'🕰️', name:'Memoria di Ferro', desc:'Quiz Ripetizione Spaziata', color:'#6366F1', group:'Strumenti'},
-  {id:'fcMaster', emoji:'🃏', name:'Flashcard Master', desc:'Gira 50 Flashcard', color:'#EC4899', group:'Strumenti'},
-  {id:'chameleon', emoji:'🦎', name:'Camaleonte', desc:'Quiz con 3 materie', color:'#14B8A6', group:'Strumenti'},
-  {id:'speed', emoji:'💨', name:'Fulmine', desc:'20+ dom. in < 8 min', color:'#22D3EE', group:'Ritmo e orari'},
-  {id:'speedster', emoji:'⚡', name:'Saetta', desc:'< 15 sec/domanda', color:'#38BDF8', group:'Ritmo e orari'},
-  {id:'earlybird', emoji:'🌅', name:'Mattiniero', desc:'Sessione prima 8:00', color:'#FCD34D', group:'Ritmo e orari'},
-  {id:'nightowl', emoji:'🦉', name:'Nottambulo', desc:'Sessione dopo 23:00', color:'#6366F1', group:'Ritmo e orari'},
-  {id:'nightCreature',emoji:'🦇', name:'Creatura della Notte', desc:'Sessione 02:00-04:00', color:'#4C1D95', group:'Ritmo e orari'},
-  {id:'lode30', emoji:'🎓', name:'30 e Lode', desc:"Punteggio perfetto in una Simulazione d'Esame", color:'#FFD700', group:'Esami'},
-  {id:'passExam', emoji:'✅', name:'Superamento Appello', desc:'Simulazione chiusa con almeno 18/30', color:'#22C55E', group:'Esami'},
-  {id:'official3', emoji:'📋', name:'Tre Appelli', desc:'3 Simulazioni superate (≥ 18/30)', color:'#8B5CF6', group:'Esami'},
-  {id:'official5', emoji:'🏛️', name:'Sessione Perfetta', desc:'5 Simulazioni superate (≥ 18/30)', color:'#7C3AED', group:'Esami'},
-  {id:'moduleMastery', emoji:'🧭', name:'Padronanza Modulo', desc:'85\u202F%+ in una materia (30+ domande)', color:'#14B8A6', group:'Esami'},
-  {id:'studySystematic', emoji:'🗓️', name:'Studio Sistematico', desc:'Studia 5 giorni consecutivi', color:'#F59E0B', group:'Esami'},
-  {id:'memoryVault', emoji:'🔐', name:'Memoria Blindata', desc:'Recupera 15 domande dalla ripetizione spaziata', color:'#6366F1', group:'Esami'},
-  {id:'allSubjects',emoji:'🗺️', name:'Poliedrico', desc:'10+ dom. ogni materia', color:'#F04F5E', group:'Padronanza'},
-  {id:'tuttologo', emoji:'👑', name:'Tuttologo', desc:'90\u202F% in TUTTE le materie', color:'#FFD700', group:'Padronanza'},
-  {id:'librarian', emoji:'📚', name:'Il Bibliotecario', desc:'Nota per ogni materia', color:'#34D399', group:'Leggendari'},
-  {id:'allHourHero',emoji:'🌍', name:'Studente 24/7', desc:'Sessione in ogni ora del giorno', color:'#60A5FA', group:'Leggendari'},
-  {id:'ironLegion', emoji:'🛡️', name:'Legione di Ferro', desc:'100 corrette consecutive', color:'#94A3B8', group:'Leggendari'},
-  {id:'skullHunter',emoji:'💀', name:'Cacciatore di Teschi', desc:'Recupera 10 dom. croniche', color:'#B91C1C', group:'Leggendari'},
-  {id:'founder', emoji:'🏗️', name:'Fondatore', desc:'Banca errori vuota per 5gg', color:'#F59E0B', group:'Leggendari'}
+  {id:'first', icon:'flag-checkered', name:'Prima volta', desc:'Completa il tuo primo quiz', group:'Costanza'},
+  {id:'sessions5', icon:'calendar-check', name:'Costante', desc:'Completa 5 sessioni', group:'Costanza'},
+  {id:'sessions20', icon:'calendar-star', name:'Disciplinato', desc:'Completa 20 sessioni', group:'Costanza'},
+  {id:'sessions50', icon:'bank', name:'Veterano', desc:'Completa 50 sessioni', group:'Costanza'},
+  {id:'weekFire', icon:'fire', name:'Settimana di fuoco', desc:'7 giorni di quiz di fila', group:'Costanza'},
+  {id:'sundayNerd', icon:'eyeglasses', name:'Secchione domenicale', desc:'3 sessioni in una domenica', group:'Costanza'},
+  {id:'q100', icon:'book-open', name:'Studioso', desc:'100 domande risposte', group:'Volume'},
+  {id:'q500', icon:'person-simple-run', name:'Maratoneta', desc:'500 domande risposte', group:'Volume'},
+  {id:'q1000', icon:'graduation-cap', name:'Laureando', desc:'1000 domande risposte', group:'Volume'},
+  {id:'q2500', icon:'microscope', name:'Ricercatore', desc:'2500 domande risposte', group:'Volume'},
+  {id:'q5000', icon:'scroll', name:'Accademico', desc:'5000 domande risposte', group:'Volume'},
+  {id:'q10000', icon:'rocket-launch', name:'Astronauta', desc:'10.000 domande risposte', group:'Volume'},
+  {id:'marathon100', icon:'medal', name:'Centesimo', desc:'Una sessione da 100 domande', group:'Volume'},
+  {id:'seen500', icon:'eye', name:'Esploratore', desc:'500 domande diverse viste', group:'Volume'},
+  {id:'seen2000', icon:'binoculars', name:'Enciclopedico', desc:'2000 domande diverse viste', group:'Volume'},
+  {id:'halfway', icon:'circle-half', name:'A metà dell’opera', desc:'Vista metà del database', group:'Volume'},
+  {id:'completionist', icon:'trophy', name:'Completista', desc:'Visto tutto il database', group:'Volume'},
+  {id:'dayMarathon', icon:'lightning', name:'Maratona giornaliera', desc:'100 domande in un giorno', group:'Volume'},
+  {id:'streak5', icon:'number-circle-five', name:'5 di fila', desc:'5 risposte giuste di fila', group:'Serie'},
+  {id:'streak10', icon:'fire-simple', name:'Fuoco sacro', desc:'10 risposte giuste di fila', group:'Serie'},
+  {id:'streak20', icon:'mountains', name:'Vulcano', desc:'20 risposte giuste di fila', group:'Serie'},
+  {id:'streak30', icon:'crown-simple', name:'Leggenda', desc:'30 risposte giuste di fila', group:'Serie'},
+  {id:'streak50', icon:'meteor', name:'Invincibile', desc:'50 risposte giuste di fila', group:'Serie'},
+  {id:'perfect', icon:'seal-check', name:'Perfezione', desc:'Nessun errore in un quiz da almeno 10', group:'Precisione'},
+  {id:'perfect3', icon:'sparkle', name:'Triplice grazia', desc:'3 quiz senza errori', group:'Precisione'},
+  {id:'perfect10', icon:'star', name:'Dieci perfezioni', desc:'10 quiz senza errori', group:'Precisione'},
+  {id:'bestScore', icon:'crown', name:'Eccellenza', desc:'Almeno 90\u202F% in un quiz da 20', group:'Precisione'},
+  {id:'noOmit', icon:'target', name:'Deciso', desc:'Nessuna omessa in un quiz da 20', group:'Precisione'},
+  {id:'noOmit3', icon:'crosshair', name:'Determinato', desc:'3 quiz da 20 senza omesse', group:'Precisione'},
+  {id:'redemption', icon:'bandaids', name:'Redenzione', desc:'Tutte giuste in un quiz sugli errori', group:'Precisione'},
+  {id:'resilient', icon:'plant', name:'Resiliente', desc:'Da meno di 30\u202F% ad almeno 70\u202F% nel quiz dopo', group:'Precisione'},
+  {id:'cleaner', icon:'broom', name:'Spazzino', desc:'Svuota la lista dopo 20 errori recuperati', group:'Precisione'},
+  {id:'sniper', icon:'crosshair-simple', name:'Cecchino', desc:'Nessun errore ma qualche omessa, su almeno 20', group:'Precisione'},
+  {id:'amnesia', icon:'brain', name:'Amnesia', desc:'5 domande sbagliate cinque volte', group:'Precisione'},
+  {id:'flagmaster', icon:'flag', name:'Esigente', desc:'30 domande segnate', group:'Strumenti'},
+  {id:'anxious', icon:'smiley-nervous', name:'Ansia da test', desc:'10 domande segnate in un quiz', group:'Strumenti'},
+  {id:'scholar', icon:'note-pencil', name:'Saggio', desc:'5 note personali', group:'Strumenti'},
+  {id:'archivist', icon:'archive', name:'Archivista', desc:'20 note personali', group:'Strumenti'},
+  {id:'adaptive', icon:'puzzle-piece', name:'Mente elastica', desc:'5 quiz adattivi', group:'Strumenti'},
+  {id:'spacedHero', icon:'hourglass-medium', name:'Memoria di ferro', desc:'Un quiz di ripetizione spaziata da almeno 10', group:'Strumenti'},
+  {id:'fcMaster', icon:'cards', name:'Maestro di carte', desc:'50 carte girate', group:'Strumenti'},
+  {id:'chameleon', icon:'palette', name:'Camaleonte', desc:'Un quiz su 3 materie', group:'Strumenti'},
+  {id:'speed', icon:'wind', name:'Fulmine', desc:'20 domande in meno di 8 minuti', group:'Ritmo e orari'},
+  {id:'speedster', icon:'timer', name:'Saetta', desc:'Meno di 15 secondi a domanda', group:'Ritmo e orari'},
+  {id:'earlybird', icon:'sun-horizon', name:'Mattiniero', desc:'Una sessione prima delle 8', group:'Ritmo e orari'},
+  {id:'nightowl', icon:'moon-stars', name:'Nottambulo', desc:'Una sessione dopo le 23', group:'Ritmo e orari'},
+  {id:'nightCreature', icon:'ghost', name:'Creatura della notte', desc:'Una sessione tra le 2 e le 5', group:'Ritmo e orari'},
+  {id:'lode30', icon:'student', name:'30 e lode', desc:'Tutte giuste in una simulazione d’esame', group:'Esami'},
+  {id:'passExam', icon:'check-circle', name:'Appello superato', desc:'Una simulazione con almeno 18', group:'Esami'},
+  {id:'official3', icon:'clipboard-text', name:'Tre appelli', desc:'3 simulazioni superate', group:'Esami'},
+  {id:'official5', icon:'exam', name:'Sessione perfetta', desc:'5 simulazioni superate', group:'Esami'},
+  {id:'moduleMastery', icon:'compass', name:'Padronanza', desc:'Almeno 85\u202F% in una materia, da 30 domande in su', group:'Esami'},
+  {id:'studySystematic', icon:'calendar-dots', name:'Studio sistematico', desc:'5 giorni di studio di fila', group:'Esami'},
+  {id:'memoryVault', icon:'vault', name:'Memoria blindata', desc:'15 domande recuperate con la ripetizione spaziata', group:'Esami'},
+  {id:'allSubjects', icon:'map-trifold', name:'Poliedrico', desc:'10 domande in ogni materia', group:'Padronanza'},
+  {id:'tuttologo', icon:'diamond', name:'Tuttologo', desc:'90\u202F% in tutte le materie', group:'Padronanza'},
+  {id:'librarian', icon:'books', name:'Il bibliotecario', desc:'Una nota in ogni materia', group:'Leggendari'},
+  {id:'allHourHero', icon:'globe-hemisphere-west', name:'Studente 24 ore', desc:'Una sessione in ogni ora del giorno', group:'Leggendari'},
+  {id:'ironLegion', icon:'shield-check', name:'Legione di ferro', desc:'100 risposte giuste di fila', group:'Leggendari'},
+  {id:'skullHunter', icon:'skull', name:'Cacciatore di teschi', desc:'10 errori cronici recuperati', group:'Leggendari'},
+  {id:'founder', icon:'hard-hat', name:'Fondatore', desc:'Lista errori vuota e 5 sessioni in 5 giorni', group:'Leggendari'}
 ];
+
+/* Medaglia di un traguardo: icona piena sulla tinta del suo gruppo */
+const BADGE_TONE = { Costanza:'orange', Volume:'blue', Serie:'red', Precisione:'green', Strumenti:'purple', 'Ritmo e orari':'cyan', Esami:'gold', Padronanza:'pink', Leggendari:'ink' };
+const badgeMedal = b => `<span class="tile medal tone-${BADGE_TONE[b.group] || 'ink'}">${_si(b.icon, 20)}</span>`;
 
 /* ── STATE ───────────────────────────────────────────────────── */
 const S = {
@@ -342,7 +272,7 @@ async function loadState() {
   const pruned = pruneNonCurriculum();
   if (pruned) {
     saveState();
-    setTimeout(() => toast(`🧹 Rimosse ${pruned.count} domande fuori dal piano di studi (${pruned.names.slice(0, 3).join(', ')}${pruned.names.length > 3 ? '…' : ''})`, 'info', 6000), 900);
+    setTimeout(() => toast(`Rimosse ${pruned.count} domande fuori dal piano di studi (${pruned.names.slice(0, 3).join(', ')}${pruned.names.length > 3 ? '…' : ''})`, 'info', 6000), 900);
   }
   syncDynamicSubjects();
 
@@ -412,7 +342,7 @@ function syncDynamicSubjects() {
   [...names, ...Object.keys(S.subjMeta).filter(s => !counts[s])].forEach(s => {
     const i = S.subjMeta[s];
     SUBJ_COLOR[s] = PALETTE_COLORS[i % PALETTE_COLORS.length];
-    SUBJ_ICON[s]  = 'subj-grid';
+    SUBJ_ICON[s]  = 'squares-four';
     const cur = CURRICULUM_INFO[s];
     // Materie del piano: colore/icona/etichetta fissi, indipendenti dall'ordine di caricamento
     if (cur) {

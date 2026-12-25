@@ -64,7 +64,7 @@ async function autoLoadQuestionFiles() {
       const arr = Array.isArray(json) ? json : json.domande || json.questions || Object.values(json).find(v => Array.isArray(v)) || [];
       if (arr.length) results.push({ name, stem: name.replace(/\.json$/i, ''), data: arr });
       known[name] = fp;
-    } catch { toast(`❌ ${esc(name)}: JSON non valido nella cartella`, 'error', 5000); }
+    } catch { toast(`${name}: JSON non valido nella cartella`, 'error', 5000); }
   }
   lsSet(AUTOLOAD_KEY, known);
   if (results.length) mergeDb(results);

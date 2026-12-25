@@ -15,7 +15,7 @@ function _snapshotQuiz() {
   const z = S.quiz;
   return {
     ts: Date.now(), idx: z.idx, official: !!z.official, timer: !!S.timer.enabled,
-    elapsed: Date.now() - z.startTs, goal: S.sessionGoal ?? null, retry: !!S._isRetrySession,
+    elapsed: Date.now() - z.startTs, kind: z.kind || '', adaptive: !!z.adaptive, goal: S.sessionGoal ?? null, retry: !!S._isRetrySession,
     items: z.questions.map((q, i) => ({ id: q._id, opts: q._opts.map(o => o.text), a: { ...z.answers[i] } })),
   };
 }
@@ -61,7 +61,7 @@ function resumeQuiz() {
   if (!questions.length) { dropSuspendedQuiz(); toast('Le domande di questo quiz non ci sono più', 'warning'); return; }
 
   Object.assign(S.quiz, {
-    active: true, official: snap.official, questions, answers, idx,
+    active: true, official: snap.official, kind: snap.kind || '', adaptive: !!snap.adaptive, questions, answers, idx,
     startTs: Date.now() - (snap.elapsed || 0), pauseMs: 0, pauseTs: 0,
   });
   S.sessionGoal = snap.goal;
@@ -82,11 +82,11 @@ function renderResumeCard() {
   const when = new Date(_suspended.ts).toLocaleString('it-IT', { weekday: 'long', hour: '2-digit', minute: '2-digit' });
   host.innerHTML = `
     <div class="resume-main">
-      <strong class="resume-title">${_suspended.official ? "Simulazione d'esame in sospeso" : 'Quiz in sospeso'}</strong>
+      <strong class="resume-title">${_suspended.official ? "Simulazione d’esame in sospeso" : 'Quiz in sospeso'}</strong>
       <span class="resume-sub">${done} risposte su ${tot} · ${esc(when)}</span>
       <div class="resume-bar" aria-hidden="true"><span style="width:${Math.round(done / tot * 100)}%"></span></div>
     </div>
-    <button type="button" class="btn btn-ghost" data-resume="drop">Chiudi</button>
+    <button type="button" class="btn" data-resume="drop">Chiudi</button>
     <button type="button" class="btn btn-primary" data-resume="go">Riprendi</button>`;
 }
 
@@ -97,7 +97,7 @@ launchQuiz = function (...args) {
   showConfirm({
     heading: 'Hai un quiz in sospeso',
     body: `Hai risposto a ${done} domande su ${_suspended.items.length}. Se ne inizi un altro, quello in sospeso si chiude.\nLe risposte già date restano nelle statistiche.`,
-    okLabel: 'Inizia il nuovo', okIcon: 'check-circle', danger: false,
+    okLabel: 'Inizia il nuovo', okIcon: 'play-circle', danger: false,
     onOk: () => { dropSuspendedQuiz(); _launchQuizOrig(...args); }
   });
 };
@@ -156,7 +156,7 @@ async function initSessione() {
     if (act === 'drop') showConfirm({
       heading: 'Chiudere il quiz in sospeso?',
       body: 'Le risposte già date restano nelle statistiche.',
-      okLabel: 'Chiudi quiz', okIcon: 'check-circle', danger: false, onOk: dropSuspendedQuiz
+      okLabel: 'Chiudi quiz', okIcon: 'play-circle', danger: false, onOk: dropSuspendedQuiz
     });
   });
   el('btnShortSession')?.addEventListener('click', startShortSession);
