@@ -10,8 +10,10 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(process.argv[2] || path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
+let guasto = null; // { file, volte }: file che il server finge di perdere
 const server = http.createServer((req, res) => {
   const name = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  if (guasto?.volte > 0 && name.endsWith(guasto.file)) { guasto.volte--; res.writeHead(503); res.end(); return; }
   const file = path.join(root, name === '/' ? 'index.html' : name);
   if (!file.startsWith(root) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
   res.writeHead(200, { 'content-type': TYPES[path.extname(file)] || 'application/octet-stream' });
@@ -349,6 +351,20 @@ await prova('funziona senza rete', async () => {
   await pad.ctx.setOffline(true); await pad.reload();
   assert.equal(await pad.run(() => S.db.length), total); assert.ok(await pad.run(() => Object.keys(_chapters).length > 0));
   await pad.ctx.setOffline(false);
+});
+await prova('un file perso dalla rete non blocca l’app', async () => {
+  const ctx = await browser.newContext({ serviceWorkers: 'block' }), page = await ctx.newPage();
+  const url = `http://localhost:${server.address().port}/`;
+  guasto = { file: '16-capitoli.js', volte: 1 };
+  await page.goto(url);
+  await page.waitForFunction(() => typeof S !== 'undefined' && S.db.length && typeof chapterOf === 'function' && Object.keys(_chapters).length);
+  assert.equal(guasto.volte, 0);
+  assert.equal(await page.evaluate(() => sessionStorage.getItem('arenaRicarica')), null);
+  // Se il file manca sempre, si ferma dopo due tentativi
+  guasto = { file: '16-capitoli.js', volte: 99 };
+  await page.reload(); await page.waitForTimeout(4500);
+  assert.equal(99 - guasto.volte, 3); guasto = null;
+  await ctx.close();
 });
 await prova('nessun errore nella console', async () => {
   const real = problems.filter(p => !/Failed to load resource|ERR_INTERNET_DISCONNECTED/.test(p));
