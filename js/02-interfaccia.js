@@ -236,7 +236,7 @@ function showConfirm({ heading, body, okLabel = 'Conferma', okIcon = 'question',
   el('modalConfirmIcon').innerHTML = _si(okIcon, 26);
   const ok = el('btnConfirmOk');
   ok.textContent = okLabel;
-  ok.className = `btn ${danger ? 'btn-danger' : 'btn-primary'}`;
+  ok.className = `btn ${danger ? 'btn-danger is-solid' : 'btn-primary'}`;
   ok.onclick = () => { closeDialog('modalConfirm'); onOk?.(); };
   openDialog('modalConfirm');
   (danger ? el('btnConfirmCancel') : ok).focus();

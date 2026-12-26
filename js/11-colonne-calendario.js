@@ -305,7 +305,7 @@ async function init() {
       <h2>I dati salvati non si aprono</h2>
       <p>Chiudi le altre schede di ARENA e riprova. Progressi e note sono ancora sul dispositivo.</p>
       <div class="init-error-act"><button type="button" class="btn btn-primary" data-init="retry">Riprova</button>
-      <button type="button" class="btn btn-danger" data-init="wipe">Cancella tutto e riparti</button></div>`;
+      <button type="button" class="btn btn-danger is-solid" data-init="wipe">Cancella tutto e riparti</button></div>`;
     box.addEventListener('click', e => {
       const act = e.target.closest('[data-init]')?.dataset.init;
       if (act === 'retry') location.reload();

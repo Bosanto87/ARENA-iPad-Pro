@@ -313,8 +313,12 @@ html[data-theme="dark"] .theme-icon-moon{display:inline-block}
 .btn-success:hover:not(:disabled){background:color-mix(in srgb,var(--green) 88%,var(--txt-0))}
 .btn-tint{color:var(--accent);background:var(--accent-dim)}
 .btn-tint:hover:not(:disabled){background:color-mix(in srgb,var(--p-accent) 18%,transparent)}
-.btn-danger{color:var(--red-ink);background:var(--red-dim)}
-.btn-danger:hover:not(:disabled){background:color-mix(in srgb,var(--p-danger) 20%,transparent)}
+.btn-danger{color:var(--red-ink);background:color-mix(in srgb,var(--p-danger) var(--danger-fill,15%),transparent)}
+.btn-danger:hover:not(:disabled){background:color-mix(in srgb,var(--p-danger) calc(var(--danger-fill,15%) + 9%),transparent)}
+html[data-theme="dark"] .btn-danger{--danger-fill:27%;color:color-mix(in srgb,var(--p-danger) 42%,var(--p-ink))}
+/* Nelle finestre di conferma l'azione che cancella è piena: si legge bene quanto «Annulla» */
+html .btn-danger.is-solid{color:var(--on-solid);background:var(--red)}
+html .btn-danger.is-solid:hover:not(:disabled){background:color-mix(in srgb,var(--red) 88%,var(--txt-0))}
 .btn-xs{height:32px;padding:0 13px;font-size:var(--fs-xs)}
 .btn-sm{height:36px;padding:0 15px;font-size:var(--fs-xs)}
 .btn-lg{height:46px;padding:0 22px}
@@ -1423,7 +1427,8 @@ html.kb-note .nc-shell:focus-within .nc-editor{min-height:min(110px,var(--ed-max
   .btn:hover:not(:disabled){background:var(--fill)}
   .btn-primary:hover:not(:disabled),.quiz-nav .btn:is(.btn-next,.btn-finish):hover:not(:disabled){background:var(--primary)}
   .btn-tint:hover:not(:disabled){background:var(--accent-dim)}
-  .btn-danger:hover:not(:disabled){background:var(--red-dim)}
+  .btn-danger:hover:not(:disabled){background:color-mix(in srgb,var(--p-danger) var(--danger-fill,15%),transparent)}
+  html .btn-danger.is-solid:hover:not(:disabled){background:var(--red)}
   .btn-success:hover:not(:disabled){background:var(--green)}
   .quiz-nav .btn:not(.btn-next,.btn-finish):hover:not(:disabled),.flag-btn:not(.flagged):hover{background:none}
   .option-btn:hover:not(:disabled){box-shadow:var(--sh-card),inset 0 0 0 1px var(--border-0)}
