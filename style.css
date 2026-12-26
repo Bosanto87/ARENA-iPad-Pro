@@ -967,7 +967,8 @@ body.focus-mode :is(.quiz-strip-wrap,.score-live-pill){display:none}
 .nc-mode{margin-left:auto}
 .nc-editor,.nc-preview,.nc-read-body{padding:10px 16px 14px;line-height:1.65;color:var(--txt-0)}
 .nc-editor,.nc-preview{display:block;min-height:110px;outline:none}
-.nc-editor{cursor:text}
+/* La nota lunga scorre al suo interno: comandi e «Salva nota» restano sempre in vista */
+.nc-editor{cursor:text;max-height:max(160px,calc(100dvh - 400px));overflow-y:auto;overscroll-behavior:contain}
 .nc-editor:empty::before{content:attr(data-placeholder);color:var(--txt-3);pointer-events:none}
 .nc-preview-empty{color:var(--txt-2)}
 :is(.nc-editor,.nc-preview,.nc-read-body) :is(ul,ol){padding-left:22px;margin:4px 0}

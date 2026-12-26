@@ -494,7 +494,7 @@ function ceSetHTML(el, html) { if (el) el.innerHTML = html || ''; }
 /* ── HTML salvato → testo puro per il length check ── */
 function ceHTMLtoText(html) {
   const d = document.createElement('div');
-  d.innerHTML = String(html || '').replace(/<(br|\/p|\/li|\/div)\b[^>]*>/gi, ' $&'); // le righe non si attaccano tra loro
+  d.innerHTML = String(html || '').replace(/<(br|\/?(p|li|div))\b[^>]*>/gi, ' $&'); // le righe non si attaccano tra loro
   return (d.textContent || '').replace(/[ \t]+/g, ' ');
 }
 

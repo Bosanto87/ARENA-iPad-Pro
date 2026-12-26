@@ -304,7 +304,18 @@ await prova('tastiera: «Salva nota» resta visibile e le barre si mettono via',
   await d.page.locator('#btnSaveNote').tap(); await d.run(() => __keyboard(false)); await d.page.waitForTimeout(150);
   const after = await d.run(() => ({ open: document.documentElement.classList.contains('kb-open'), bar: getComputedStyle(document.querySelector('.quiz-nav')).display, note: Object.values(S.notes)[0] }));
   assert.equal(after.open, false); assert.equal(after.bar, 'flex');
+  assert.match(await d.run(() => el('ddNotesPreview').textContent), /^prima riga riga 0 riga 1 /);
   assert.match(after.note, /prima riga<p>riga 0<\/p><p>riga 1<\/p>/, 'gli «a capo» della nota si perdono');
+  await d.ctx.close();
+});
+await prova('nota lunga sul PC: testo e «Salva nota» restano sopra la barra', async () => {
+  const d = await device({ touch: false });
+  await d.run(() => { startExamSimulation(); }); await answer(d, 1, () => 0);
+  await d.run(() => setNotesOpen(true)); await d.page.locator('#ddNotes .nc-editor').click();
+  for (let i = 0; i < 40; i++) { await d.page.keyboard.type('riga ' + i); await d.page.keyboard.press('Enter'); }
+  const r = await d.run(() => ({ save: el('btnSaveNote').getBoundingClientRect().bottom, bar: document.querySelector('.quiz-nav').getBoundingClientRect().top,
+    caret: getSelection().getRangeAt(0).startContainer.getBoundingClientRect?.().bottom ?? 0 }));
+  assert.ok(r.save <= r.bar && r.caret <= r.bar, JSON.stringify(r));
   await d.ctx.close();
 });
 await prova('nota salvata in Segnate: la scheda resta aperta anche se la domanda è tra gli Errori', async () => {

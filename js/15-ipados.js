@@ -3,6 +3,29 @@
    aggiornamento del layout quando cambiano orientamento o tastiera virtuale. */
 'use strict';
 (function () {
+  const scrollerOf = node => {
+    for (let n = node.parentElement; n && n !== document.body; n = n.parentElement) {
+      if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return n;
+    }
+    return null;
+  };
+  /* Di una nota si mostra tutto il riquadro, fino a «Salva nota»; degli altri campi basta il campo */
+  function revealField(field) {
+    const note = field.closest('.nc-shell'), node = note || field, box = scrollerOf(node);
+    if (!box) return;
+    const gap = 10, r = node.getBoundingClientRect(), area = box.getBoundingClientRect();
+    // Le barre in basso stanno sopra la pagina: la parte utile finisce dove cominciano
+    const bars = [...document.querySelectorAll('nav')].filter(n => getComputedStyle(n).visibility !== 'hidden').map(n => n.getBoundingClientRect()).filter(b => b.height && b.top > innerHeight / 2);
+    const view = { top: area.top, bottom: Math.min(area.bottom, ...bars.map(b => b.top)) };
+    view.height = view.bottom - view.top;
+    if (r.top >= view.top + gap && r.bottom <= view.bottom - gap) return;
+    const toBottom = r.bottom - view.bottom + gap, toTop = r.top - view.top - gap;
+    const delta = note ? toBottom : r.top + r.height / 2 - (view.top + view.height / 2);
+    box.scrollTop += r.height > view.height - 2 * gap ? toBottom : Math.min(delta, toTop);
+  }
+  // La nota cresce mentre si scrive: testo e «Salva nota» restano sopra le barre o la tastiera
+  document.addEventListener('input', e => { if (e.target.matches?.('.nc-editor')) revealField(e.target); });
+
   const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
   if (!coarse) return;
 
@@ -32,22 +55,6 @@
   const activeField = () => document.activeElement?.matches?.(FIELD) ? document.activeElement : null;
   let revealed = null; // campo già portato in vista: dopo, lo scorrimento resta all'utente
 
-  const scrollerOf = node => {
-    for (let n = node.parentElement; n && n !== document.body; n = n.parentElement) {
-      if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return n;
-    }
-    return null;
-  };
-  /* Di una nota si mostra tutto il riquadro, fino a «Salva nota»; degli altri campi basta il campo */
-  function revealField(field) {
-    const note = field.closest('.nc-shell'), node = note || field, box = scrollerOf(node);
-    if (!box) return;
-    const gap = 10, r = node.getBoundingClientRect(), view = box.getBoundingClientRect();
-    if (r.top >= view.top + gap && r.bottom <= view.bottom - gap) return;
-    const toBottom = r.bottom - view.bottom + gap, toTop = r.top - view.top - gap;
-    const delta = note ? toBottom : r.top + r.height / 2 - (view.top + view.height / 2);
-    box.scrollTop += r.height > view.height - 2 * gap ? toBottom : Math.min(delta, toTop);
-  }
   function syncKeyboard() {
     const field = activeField();
     const open = !!field && vv.scale < 1.05 && root.clientHeight - vv.height > KEYBOARD_MIN;
@@ -64,8 +71,6 @@
     // Passando da un campo all'altro la tastiera resta aperta e non arriva nessun «resize»
     document.addEventListener('focusin', () => setTimeout(syncKeyboard, 0));
     document.addEventListener('focusout', () => setTimeout(syncKeyboard, 0));
-    // La nota cresce mentre si scrive: «Salva nota» deve restare sopra la tastiera
-    document.addEventListener('input', e => { if (root.classList.contains('kb-note') && e.target.matches?.('.nc-editor')) revealField(e.target); });
   }
 
   document.addEventListener('touchstart', () => {}, { passive: true }); // senza un ascolto Safari non applica :active ai tocchi
