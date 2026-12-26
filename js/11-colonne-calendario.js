@@ -488,6 +488,7 @@ async function init() {
     if (!area.dataset.qid) return;
     saveNoteForQuestion(area.dataset.qid, ceGetHTML(area));
     ddAfterSave();
+    document.activeElement?.blur(); // chiude la tastiera: tornano i comandi del quiz
     toast('Nota salvata', 'success', 1800);
   });
   el('btnDeleteNote').addEventListener('click', e => {

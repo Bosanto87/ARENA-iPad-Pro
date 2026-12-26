@@ -29,8 +29,8 @@
   <meta name="theme-color" content="#f4f3ef" />
   <link rel="apple-touch-icon" sizes="180x180" href="icone/arena-180.png" />
   <link rel="apple-touch-icon" sizes="192x192" href="icone/arena-192.png" />
-  <link rel="stylesheet" href="icone.css?v=12" />
-  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="icone.css?v=13" />
+  <link rel="stylesheet" href="style.css?v=13" />
 </head>
 <body>
   <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false">
@@ -485,7 +485,7 @@
             <label class="sr-only" for="deckName">Nome del mazzo</label>
             <input type="text" id="deckName" class="deck-input" maxlength="80" placeholder="Nome, es. Ciclo cellulare" />
             <label class="sr-only" for="deckWords">Parole chiave</label>
-            <input type="text" id="deckWords" class="deck-input deck-input-wide" placeholder="Parole chiave, es. mitosi, meiosi, ciclo cellulare" />
+            <input type="text" id="deckWords" class="deck-input deck-input-wide" placeholder="Parole chiave, es. mitosi, meiosi" />
             <button type="button" class="btn btn-primary btn-sm" id="btnDeckCreate">Crea mazzo</button>
           </div>
           <div class="deck-list" id="deckList" aria-live="polite"></div>
@@ -572,6 +572,8 @@
                   <div class="dd-block-label">Approfondimento</div>
                   <p class="dd-block-text" id="ddExtraText">—</p>
                 </div>
+                <!-- Paragrafo e pagina della dispensa (js/16-capitoli.js) -->
+                <div class="dd-block" id="ddRefBlock"></div>
                 <div class="dd-block dd-trick-block" id="ddTrickBlock">
                   <div class="dd-block-label">Trucco rapido</div>
                   <p class="dd-block-text" id="ddTrickText">—</p>
@@ -1155,6 +1157,7 @@
                 <p class="fc-ans-text" id="fcAnsText">—</p>
                 <p class="fc-exp-text" id="fcExpText"></p>
                 <p class="fc-extra-text" id="fcExtraText" hidden></p>
+                <div class="fc-ref" id="fcRef"></div>
                 <span class="fc-hint">
                   <svg class="ic ic-arrows-clockwise" width="14" height="14" aria-hidden="true"></svg> gira di nuovo
                 </span>
@@ -1259,7 +1262,7 @@
       <div class="search-modal-head">
         <span class="search-modal-icon"><svg class="ic ic-magnifying-glass" width="20" height="20" aria-hidden="true"></svg></span>
         <input type="text" id="globalSearchInput" class="search-modal-input"
-               placeholder="Cerca domande, risposte, argomenti…" aria-label="Cerca domande, risposte, argomenti"
+               placeholder="Cerca una parola…" aria-label="Cerca domande, risposte, argomenti"
                autocomplete="off" enterkeyhint="search" />
         <button type="button" class="icon-btn" data-close aria-label="Chiudi"><svg class="ic ic-x" width="18" height="18" aria-hidden="true"></svg></button>
       </div>
@@ -1287,6 +1290,7 @@
         </div>
       </div>
       <p class="misconception-explain hidden" id="misconceptionExplain"></p>
+      <div id="misconceptionRef"></div>
       <div class="misconception-footer">
         <button type="button" class="btn" id="btnMisconceptionPrev">Precedente</button>
         <button type="button" class="btn btn-primary" id="btnMisconceptionNext">Successiva</button>
@@ -1313,25 +1317,25 @@
 
   <!-- Logica divisa per area; ordine di caricamento obbligatorio (scope globale condiviso). -->
   <!-- ?v= cambia a ogni pubblicazione (stesso numero in sw.js): evita che il browser mescoli file vecchi e nuovi -->
-  <script src="js/01-base.js?v=12"></script>
-  <script src="js/02-interfaccia.js?v=12"></script>
-  <script src="js/03-dati.js?v=12"></script>
-  <script src="js/04-dashboard.js?v=12"></script>
-  <script src="js/05-avvio-quiz.js?v=12"></script>
-  <script src="js/06-domanda.js?v=12"></script>
-  <script src="js/07-motore-quiz.js?v=12"></script>
-  <script src="js/08-risultati.js?v=12"></script>
-  <script src="js/09-pannelli.js?v=12"></script>
-  <script src="js/10-flashcard-avvio.js?v=12"></script>
-  <script src="js/11-colonne-calendario.js?v=12"></script>
-  <script src="js/12-sincronizzazione.js?v=12"></script>
-  <script src="js/13-mazzi.js?v=12"></script>
-  <script src="js/14-extra.js?v=12"></script>
-  <script src="js/16-capitoli.js?v=12"></script>
-  <script src="js/17-sessione.js?v=12"></script>
-  <script src="js/18-font.js?v=12"></script>
-  <script src="js/19-registro.js?v=12"></script>
-  <script src="js/20-gesti.js?v=12"></script>
-  <script src="js/15-ipados.js?v=12"></script>
+  <script src="js/01-base.js?v=13"></script>
+  <script src="js/02-interfaccia.js?v=13"></script>
+  <script src="js/03-dati.js?v=13"></script>
+  <script src="js/04-dashboard.js?v=13"></script>
+  <script src="js/05-avvio-quiz.js?v=13"></script>
+  <script src="js/06-domanda.js?v=13"></script>
+  <script src="js/07-motore-quiz.js?v=13"></script>
+  <script src="js/08-risultati.js?v=13"></script>
+  <script src="js/09-pannelli.js?v=13"></script>
+  <script src="js/10-flashcard-avvio.js?v=13"></script>
+  <script src="js/11-colonne-calendario.js?v=13"></script>
+  <script src="js/12-sincronizzazione.js?v=13"></script>
+  <script src="js/13-mazzi.js?v=13"></script>
+  <script src="js/14-extra.js?v=13"></script>
+  <script src="js/16-capitoli.js?v=13"></script>
+  <script src="js/17-sessione.js?v=13"></script>
+  <script src="js/18-font.js?v=13"></script>
+  <script src="js/19-registro.js?v=13"></script>
+  <script src="js/20-gesti.js?v=13"></script>
+  <script src="js/15-ipados.js?v=13"></script>
 </body>
 </html>

@@ -6,8 +6,11 @@
 
 const CHAPTERS_URL = 'capitoli.json';
 const CHAPTERS_KEY = 'sim_capitoli'; // ultima copia valida, per l'uso senza rete
+const HANDOUT_URL = 'dispense.json'; // paragrafo e pagina della dispensa per ogni domanda
+const HANDOUT_KEY = 'sim_dispense';
 
 let _chapters = {};                                   // materia -> [{ key, label, title, ids:Set }]
+let _handouts = {};                                   // materia -> { paragrafi, domande, affini:Set, assenti:Set }
 const _chapSel = { setup: new Set(), fc: new Set() }; // vuoto = tutti i capitoli
 
 /* ── DATI ────────────────────────────────────────────────────── */
@@ -35,15 +38,27 @@ function _buildChapters(raw) {
   });
   return out;
 }
-async function initChapters() {
-  let raw = null;
+async function _loadJson(url, key) {
   if (/^https?:$/.test(location.protocol)) {
     try {
-      const r = await fetch(CHAPTERS_URL, { cache: 'no-store' });
-      if (r.ok) { raw = await r.json(); lsSet(CHAPTERS_KEY, raw); }
+      const r = await fetch(url, { cache: 'no-store' });
+      if (r.ok) { const raw = await r.json(); lsSet(key, raw); return raw; }
     } catch { /* senza rete vale la copia salvata */ }
   }
-  _chapters = _buildChapters(raw || await IDB.get(CHAPTERS_KEY));
+  return IDB.get(key);
+}
+function _buildHandouts(raw) {
+  const out = {};
+  Object.entries(raw || {}).forEach(([name, h]) => {
+    const subj = CURRICULUM_BY_KEY[subjKey(name)];
+    if (subj && h?.paragrafi && h?.domande) out[subj] = { ...h, affini: _parseIdRanges(h.affini), assenti: _parseIdRanges(h.assenti) };
+  });
+  return out;
+}
+async function initChapters() {
+  const [chapters, handouts] = await Promise.all([_loadJson(CHAPTERS_URL, CHAPTERS_KEY), _loadJson(HANDOUT_URL, HANDOUT_KEY)]);
+  _chapters = _buildChapters(chapters);
+  _handouts = _buildHandouts(handouts);
   renderChapterBox('setup');
   renderChapterBox('fc');
   refreshSetupCounts();
@@ -57,6 +72,29 @@ function chapterOf(id, subj) {
   return _chapters[subj]?.find(c => c.ids.has(raw)) || null;
 }
 const chapterName = c => `${c.label} · ${c.title}`;
+
+/* ── PARAGRAFO DELLA DISPENSA ────────────────────────────────── */
+/* "5.2@70, 1.10@11" → il paragrafo da rileggere, poi gli eventuali collegati. La pagina
+   è quella del passo, non l'inizio del paragrafo. */
+function handoutRefs(id, subj) {
+  const h = _handouts[subj];
+  return String(h?.domande[_rawId(id)] || '').split(',').map(x => x.trim().split('@')).filter(([n]) => h?.paragrafi[n])
+    .map(([n, page]) => ({ n, page: Number(page), title: h.paragrafi[n][0] }));
+}
+function handoutRefHTML(id, subj) {
+  const h = _handouts[subj];
+  if (!h) return '';
+  const wrap = (cls, body) => `<div class="hand-ref${cls}"><span class="hand-ref-icon">${_si('book-open', 20)}</span>${body}</div>`;
+  if (h.assenti.has(_rawId(id))) return wrap(' is-none', '<span class="hand-ref-main"><span class="hand-ref-lbl">Argomento non trattato nella dispensa</span></span>');
+  const [main, ...also] = handoutRefs(id, subj);
+  if (!main) return '';
+  const near = h.affini.has(_rawId(id));
+  return wrap(near ? ' is-near' : '', `<span class="hand-ref-main">
+      <span class="hand-ref-lbl">${near ? 'Non trattato nella dispensa. Il paragrafo più vicino:' : 'Da rileggere nella dispensa'}</span>
+      <span class="hand-ref-title"><b>Par. ${main.n}</b> ${esc(main.title)}</span>
+      ${also.map(r => `<span class="hand-ref-also">Vedi anche Par. ${r.n}, pag. ${r.page}: ${esc(r.title)}</span>`).join('')}
+    </span><span class="hand-ref-page"><small>pag.</small> ${main.page}</span>`);
+}
 
 /* Il filtro agisce materia per materia: scegliere un capitolo di Biologia
    non esclude le altre materie selezionate. */

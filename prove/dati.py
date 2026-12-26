@@ -42,6 +42,36 @@ for subject, items in chapters.items():
     assert not missing, f"{subject}: domande senza capitolo {sorted(missing, key=int)}"
     print(f"{subject}: {len(items)} gruppi, {len(used)} domande")
 
+# Ogni domanda rimanda a un paragrafo della dispensa, nel suo stesso capitolo e alla pagina giusta
+order = lambda n: tuple(map(int, n.split(".")))
+def numbers(text):
+    out = set()
+    for part in filter(None, (p.strip() for p in text.split(","))):
+        first, _, last = part.partition("-")
+        out |= {str(n) for n in range(int(first), int(last or first) + 1)}
+    return out
+handouts = json.loads((app / "dispense.json").read_text(encoding="utf-8"))
+for subject, h in handouts.items():
+    pars, refs, absent = h["paragrafi"], h["domande"], numbers(h["assenti"])
+    known = {i for s, i in ids if s == subject}
+    assert not refs.keys() & absent and refs.keys() | absent == known, \
+        f"{subject}: domande senza paragrafo o inesistenti {sorted((refs.keys() | absent) ^ known, key=int)}"
+    assert numbers(h["affini"]) <= refs.keys()
+    chapter = {n: str(c["numero"]) for c in chapters.get(subject, []) for n in numbers(c["domande"])}
+    names = sorted(pars, key=order)
+    following = dict(zip(names, names[1:]))
+    for i, text in refs.items():
+        for k, ref in enumerate(text.split(", ")):
+            par, _, page_no = ref.partition("@")
+            assert par in pars, f"{subject}, domanda {i}: il paragrafo {par} non esiste"
+            first = pars[par][1]
+            nxt = following.get(par)
+            last = pars[nxt][1] if nxt else first + 4
+            assert first <= int(page_no) <= last, f"{subject}, domanda {i}: pagina {page_no} fuori dal paragrafo {par}"
+            if k == 0 and i in chapter:
+                assert par.split(".")[0] == chapter[i], f"{subject}, domanda {i}: paragrafo {par}, ma capitolo {chapter[i]}"
+    print(f"{subject}: {len(refs)} domande collegate a {len(pars)} paragrafi, {len(absent)} non trattate nelle dispense")
+
 page = (app / "index.html").read_text(encoding="utf-8")
 worker = (app / "sw.js").read_text(encoding="utf-8")
 versions = set(re.findall(r"\?v=(\d+)", page)) | set(re.findall(r"const V = '(\d+)'", worker))
@@ -49,7 +79,7 @@ assert len(versions) == 1, f"Versioni diverse tra index.html e sw.js: {sorted(ve
 for script in re.findall(r'src="(js/[\w-]+\.js)', page):
     assert (app / script).exists(), f"Manca {script}"
     assert f"./{script}" in worker, f"{script} non è tra i file per l'uso senza rete (sw.js)"
-for name in ("style.css", "icone.css", "capitoli.json"):
+for name in ("style.css", "icone.css", "capitoli.json", "dispense.json"):
     assert f"./{name}" in worker, f"{name} non è tra i file per l'uso senza rete (sw.js)"
 
 # Un'icona usata ma assente da icone.css resta un quadratino vuoto: va rigenerata con strumenti/icone.mjs

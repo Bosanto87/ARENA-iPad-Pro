@@ -20,7 +20,10 @@ function toggleFocusMode(force) {
   _focusActive = (force !== undefined) ? force : !_focusActive;
   document.body.classList.toggle('focus-mode', _focusActive);
   const btn = el('btnFocusMode');
-  if (btn) btn.innerHTML = _si(_focusActive ? 'corners-in' : 'corners-out', 18);
+  if (btn) {
+    btn.innerHTML = _si(_focusActive ? 'corners-in' : 'corners-out', 18);
+    btn.setAttribute('aria-pressed', String(_focusActive));
+  }
 
   // Floating exit pill — always reachable on mobile (no keyboard needed)
   _ensureFocusExitBtn();

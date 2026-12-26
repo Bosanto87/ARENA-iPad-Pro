@@ -4,7 +4,7 @@
    installato può caricare il pool anche senza una successiva connessione. */
 'use strict';
 
-const V = '12'; // stesso numero di ?v= in index.html
+const V = '13'; // stesso numero di ?v= in index.html
 const CACHE = `arena-v${V}`;
 const SHELL = [
   './', './index.html', `./style.css?v=${V}`, `./icone.css?v=${V}`, './manifest.webmanifest',
@@ -15,7 +15,7 @@ const SHELL = [
   `./js/05-avvio-quiz.js?v=${V}`, `./js/06-domanda.js?v=${V}`, `./js/07-motore-quiz.js?v=${V}`, `./js/08-risultati.js?v=${V}`,
   `./js/09-pannelli.js?v=${V}`, `./js/10-flashcard-avvio.js?v=${V}`, `./js/11-colonne-calendario.js?v=${V}`,
   `./js/12-sincronizzazione.js?v=${V}`, `./js/13-mazzi.js?v=${V}`, `./js/14-extra.js?v=${V}`, `./js/15-ipados.js?v=${V}`,
-  `./js/16-capitoli.js?v=${V}`, `./js/17-sessione.js?v=${V}`, `./js/18-font.js?v=${V}`, `./js/19-registro.js?v=${V}`, `./js/20-gesti.js?v=${V}`, './capitoli.json',
+  `./js/16-capitoli.js?v=${V}`, `./js/17-sessione.js?v=${V}`, `./js/18-font.js?v=${V}`, `./js/19-registro.js?v=${V}`, `./js/20-gesti.js?v=${V}`, './capitoli.json', './dispense.json',
   './fonts/encode-sans.woff2', './fonts/commissioner-greco.woff2', './fonts/source-serif-4.woff2', './fonts/source-serif-4-greco.woff2',
   './fonts/bricolage-grotesque.woff2', './fonts/geist.woff2', './fonts/instrument-serif.woff2',
   './fonts/inter.woff2', './fonts/manrope.woff2', './fonts/sora.woff2'
@@ -49,7 +49,8 @@ self.addEventListener('fetch', e => {
         caches.open(CACHE).then(c => c.put(req, copy));
       }
       return res;
-    }).catch(() => caches.match(req, { ignoreSearch: true })
+    }).catch(() => caches.match(req) // prima la versione esatta: senza rete non si mescolano file vecchi e nuovi
+      .then(hit => hit || caches.match(req, { ignoreSearch: true }))
       .then(hit => hit || (req.mode === 'navigate' ? caches.match('./index.html') : Response.error())))
   );
 });

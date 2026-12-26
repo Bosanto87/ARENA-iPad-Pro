@@ -85,6 +85,7 @@ function renderFlashcard() {
   el('fcExpText').textContent  = q.spiegazione_esatta || q.spiegazione || '';
   el('fcExtraText').textContent = q.spiegazione_integrativa || '';
   el('fcExtraText').hidden = !q.spiegazione_integrativa;
+  el('fcRef').innerHTML = handoutRefHTML(q.id_domanda, q.materia);
   el('fcSubjTag').textContent  = subjName(q.materia || '');
   el('fcCounter').textContent = `${S.fc.idx + 1} / ${S.fc.list.length}`;
   el('fcFlipWrap').classList.remove('flipped');

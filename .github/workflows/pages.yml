@@ -45,7 +45,7 @@ jobs:
       - name: Prepara il sito
         run: |
           mkdir _site
-          cp -R index.html style.css icone.css sw.js manifest.webmanifest capitoli.json js fonts icone database_domande _site/
+          cp -R index.html style.css icone.css sw.js manifest.webmanifest capitoli.json dispense.json js fonts icone database_domande _site/
       - uses: actions/configure-pages@v6
         with:
           enablement: true

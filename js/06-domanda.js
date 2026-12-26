@@ -425,6 +425,7 @@ function showDeepDive(q) {
   const chap = chapterOf(q._id, q.materia);
   const topic = String(q.argomento_approfondimento || q.argomento || '').trim();
   const hasTopic = fill('ddTopicBlock', 'ddTopicText', [chap && chapterName(chap), topic].filter(Boolean).join('\n'));
+  el('ddRefBlock').innerHTML = handoutRefHTML(q._id, q.materia);
   el('ddEmpty').hidden = hasExpl || hasExtra || hasTrick || hasTopic;
   // L'analisi è sempre aperta dopo la risposta; le note restano chiuse
   setNotesOpen(false);
@@ -493,8 +494,8 @@ function ceSetHTML(el, html) { if (el) el.innerHTML = html || ''; }
 /* ── HTML salvato → testo puro per il length check ── */
 function ceHTMLtoText(html) {
   const d = document.createElement('div');
-  d.innerHTML = html;
-  return d.textContent || '';
+  d.innerHTML = String(html || '').replace(/<(br|\/p|\/li|\/div)\b[^>]*>/gi, ' $&'); // le righe non si attaccano tra loro
+  return (d.textContent || '').replace(/[ \t]+/g, ' ');
 }
 
 /* ── Converti shortcode $\simbolo$ → carattere Unicode in tempo reale ── */
@@ -633,9 +634,11 @@ function handleNoteClick(e, rerender) {
   // Ridisegna la lista lasciando aperta la card della nota
   const redraw = () => {
     const card = wrap.closest('.error-card, .flagged-card');
+    const panel = wrap.closest('.panel');
     const open = ['err-open', 'fl-open'].filter(c => card?.classList.contains(c));
     rerender();
-    const again = document.querySelector(`[data-note-wrap="${CSS.escape(btn.dataset.noteId)}"]`);
+    // La stessa domanda può stare anche in un'altra pagina nascosta: si cerca solo in questa
+    const again = (panel || document).querySelector(`[data-note-wrap="${CSS.escape(btn.dataset.noteId)}"]`);
     again?.closest('.error-card, .flagged-card')?.classList.add(...open);
   };
   if (btn.classList.contains('note-save-btn')) {
@@ -667,7 +670,6 @@ function handleNoteClick(e, rerender) {
     const open = body.classList.toggle('nc-expanded');
     body.classList.toggle('nc-clamped', !open);
     btn.setAttribute('aria-expanded', String(open));
-    btn.querySelector('.lg')?.classList.toggle('lg-flip', open);
     btn.querySelector('span').textContent = open ? 'Chiudi nota' : 'Espandi nota';
   }
   return true;
@@ -747,6 +749,13 @@ function sanitizeNoteHTML(html) {
     node = walker.nextNode();
   }
   toRemove.forEach(n => {
+    // Ogni «a capo» dell'editor è un <div>: diventa un paragrafo, altrimenti le righe si uniscono
+    if (/^(DIV|H[1-6]|BLOCKQUOTE|PRE)$/.test(n.tagName) && !n.querySelector('div,p,ul,ol')) {
+      const line = doc.createElement('p');
+      line.append(...n.childNodes);
+      n.replaceWith(line);
+      return;
+    }
     const frag = doc.createDocumentFragment();
     while (n.firstChild) frag.appendChild(n.firstChild);
     n.parentNode?.replaceChild(frag, n);
@@ -842,7 +851,7 @@ function initGlobalToolbarDelegation() {
     const ed = e.target.closest?.('.nc-editor');
     if (!ed) return;
     const shell = ed.closest('.nc-shell');
-    if (shell && shell.contains(e.relatedTarget)) return;
+    if (e.relatedTarget?.closest?.('.nc-toolbar') && shell?.contains(e.relatedTarget)) return;
     shell?.querySelectorAll('.nc-tb-btn').forEach(b => b.setAttribute('aria-pressed', 'false'));
   });
 

@@ -1,12 +1,12 @@
 {
   "BIOLOGIA APPLICATA E GENETICA": [
-    {"numero": 1, "titolo": "La chimica della materia vivente e i carboidrati", "domande": "29-38, 184-187, 191, 226-229, 510-518"},
-    {"numero": 2, "titolo": "Lipidi, proteine ed enzimi", "domande": "2-5, 39-46, 188-190, 230-232, 313-314, 519-528"},
+    {"numero": 1, "titolo": "La chimica della materia vivente e i carboidrati", "domande": "2, 29-38, 184-187, 191, 226-229, 510-518"},
+    {"numero": 2, "titolo": "Lipidi, proteine ed enzimi", "domande": "3-5, 39-46, 188-190, 230-232, 313-314, 519-528"},
     {"numero": 3, "titolo": "La cellula e le membrane biologiche", "domande": "6-8, 47-58, 233, 529-537"},
-    {"numero": 4, "titolo": "Procarioti, eucarioti e organuli", "domande": "9, 59-67, 133-135, 192-199, 234-235, 315-323, 334-340, 538-545, 547-549"},
+    {"numero": 4, "titolo": "Procarioti, eucarioti e organuli", "domande": "9, 59-67, 116, 133-135, 192-199, 234-235, 315-323, 334-340, 538-545, 547-549"},
     {"numero": 5, "titolo": "Acidi nucleici e cromatina", "domande": "1, 10-12, 68-81, 84, 236-237, 550-556"},
     {"numero": 6, "titolo": "La replicazione del DNA", "domande": "13-17, 83, 85-95, 238-239, 558-564"},
-    {"numero": 7, "titolo": "La trascrizione e la maturazione dell'RNA", "domande": "18-20, 96-109, 116, 200-203, 240-242, 324-325, 565-573"},
+    {"numero": 7, "titolo": "La trascrizione e la maturazione dell'RNA", "domande": "18-20, 96-109, 200-203, 240-242, 324-325, 565-573"},
     {"numero": 8, "titolo": "Codice genetico, traduzione e destino delle proteine", "domande": "21-22, 110-115, 117-127, 204-211, 224-225, 546, 574-585"},
     {"numero": 9, "titolo": "Le mutazioni geniche", "domande": "23-24, 128-132, 326, 345-349, 359-360, 441, 586-588"},
     {"numero": 10, "titolo": "Ciclo cellulare e mitosi", "domande": "25-26, 136-141, 143-145, 243, 490-500"},

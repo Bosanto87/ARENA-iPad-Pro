@@ -101,6 +101,7 @@ function filterErrors(page = 0) {
           <p class="err-correct">Risposta esatta: ${esc(correctText)}</p>
           ${w.explanation ? `<p class="err-exp">${esc(w.explanation)}</p>` : ''}
           ${extraById.has(id) ? `<p class="err-extra">${esc(extraById.get(id))}</p>` : ''}
+          ${handoutRefHTML(id, w.subject)}
           ${w.trick       ? `<p class="err-trick">${esc(w.trick)}</p>` : ''}
           ${w.topic       ? `<p class="err-topic">${esc(w.topic)}</p>` : ''}
           ${noteBlockHTML(id)}
@@ -122,7 +123,7 @@ function filterErrors(page = 0) {
   }
 
   host.onclick = e => {
-    if (handleNoteClick(e, () => filterErrors())) return;
+    if (handleNoteClick(e, () => filterErrors(page))) return;
     // Cestino: toglie una domanda dagli errori
     const delBtn = e.target.closest('[data-del-err]');
     if (delBtn) {
@@ -246,6 +247,7 @@ function filterOmitted() {
         <p class="err-correct">Risposta esatta: ${esc(stripLetter(q.risposta_esatta||'—'))}</p>
         ${q.spiegazione_esatta||q.spiegazione ? `<p class="err-exp">${esc(q.spiegazione_esatta||q.spiegazione)}</p>` : ''}
         ${q.spiegazione_integrativa ? `<p class="err-extra">${esc(q.spiegazione_integrativa)}</p>` : ''}
+        ${handoutRefHTML(id, q.materia)}
         ${q.suggerimenti_trucchi||q.trucco ? `<p class="err-trick">${esc(q.suggerimenti_trucchi||q.trucco)}</p>` : ''}
         ${noteBlockHTML(id)}
       </div>
@@ -359,6 +361,7 @@ function filterFlagged() {
         <p class="err-correct">Risposta esatta: ${esc(stripLetter(q.risposta_esatta||'—'))}</p>
         ${q.spiegazione_esatta||q.spiegazione ? `<p class="err-exp">${esc(q.spiegazione_esatta||q.spiegazione)}</p>` : ''}
         ${q.spiegazione_integrativa ? `<p class="err-extra">${esc(q.spiegazione_integrativa)}</p>` : ''}
+        ${handoutRefHTML(id, q.materia)}
         ${q.suggerimenti_trucchi||q.trucco ? `<p class="err-trick">${esc(q.suggerimenti_trucchi||q.trucco)}</p>` : ''}
         ${q.argomento_approfondimento||q.argomento ? `<p class="err-topic">${esc(q.argomento_approfondimento||q.argomento)}</p>` : ''}
         ${noteBlockHTML(id)}
@@ -448,6 +451,7 @@ function renderMisconceptionCard() {
   const explainTxt = w.explanation || w.trick || '';
   explainEl.textContent = explainTxt;
   explainEl.classList.toggle('hidden', !explainTxt);
+  el('misconceptionRef').innerHTML = handoutRefHTML(w.id, w.subject);
   el('btnMisconceptionPrev').disabled = _misconceptionIdx === 0;
   const isLast = _misconceptionIdx === _misconceptionList.length - 1;
   el('btnMisconceptionNext').textContent = isLast ? 'Fine' : 'Successiva';

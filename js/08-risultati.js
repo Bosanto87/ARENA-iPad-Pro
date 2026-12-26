@@ -111,19 +111,25 @@ function renderResultAreas() {
     if (a.chosen === null && !a.omitted) return; // mai arrivati a leggerla: non dice nulla sul capitolo
     const q = S.quiz.questions[i], c = chapterOf(q._id, q.materia);
     const key = c ? c.key : q.materia;
-    if (!areas.has(key)) areas.set(key, { key, c, subj: q.materia, total: 0, ok: 0 });
-    const r = areas.get(key); r.total++; if (a.correct) r.ok++;
+    if (!areas.has(key)) areas.set(key, { key, c, subj: q.materia, total: 0, ok: 0, pars: new Map() });
+    const r = areas.get(key); r.total++;
+    if (a.correct) { r.ok++; return; }
+    const [ref] = handoutRefs(q._id, q.materia);
+    if (ref) r.pars.set(ref.n, (r.pars.get(ref.n) || new Set()).add(ref.page));
   });
   const all = [...areas.values()];
   const short = r => r.c ? r.c.label : SUBJ_SHORT[r.subj] || r.subj;
   const bad = all.filter(r => r.ok < r.total).sort((x, y) => (y.total - y.ok) - (x.total - x.ok) || x.ok / x.total - y.ok / y.total);
   const order = new Map(Object.values(_chapters).flat().map((c, i) => [c.key, i]));
   const good = all.filter(r => r.ok === r.total).sort((x, y) => (order.get(x.key) ?? 99) - (order.get(y.key) ?? 99));
+  // Paragrafi da rileggere, in ordine di dispensa: «Par. 8.3 (pag. 108) · Par. 8.8 (pag. 113, 114)»
+  const parList = r => [...r.pars].sort((a, b) => a[0].localeCompare(b[0], 'it', { numeric: true }))
+    .map(([n, pages]) => `Par. ${n} (pag. ${[...pages].sort((a, b) => a - b).join(', ')})`).join(' · ');
   el('resAreasTitle').textContent = bad.length ? 'Dove ripassare' : 'Nessun errore';
   el('resSubjects').innerHTML = bad.map(r => {
     const p = Math.round(r.ok / r.total * 100), name = r.c ? chapterName(r.c) : subjName(r.subj);
     return `<div class="res-subj">
-      <span class="res-subj-name">${esc(name)}</span>
+      <span class="res-subj-name">${esc(name)}${parList(r) ? `<small>${parList(r)}</small>` : ''}</span>
       <span class="res-subj-bar"><span style="width:${p}%"></span></span>
       <span class="res-subj-val">${r.ok}/${r.total}</span>
       ${r.c ? `<button type="button" class="btn btn-tint btn-sm" data-chapter="${esc(r.key)}" aria-label="Ripassa ${esc(name)}">Ripassa</button>` : `<span class="res-subj-pct">${p}\u202F%</span>`}
@@ -159,6 +165,7 @@ function renderReviewList(filter) {
         ${a.chosen === null ? `<p class="review-none">${a.timedOut ? 'Tempo scaduto' : a.omitted ? 'Domanda omessa' : 'Senza risposta'}</p>` : ''}
         <p class="review-exp">${esc(q.spiegazione_esatta||q.spiegazione||'')}</p>
         ${q.spiegazione_integrativa ? `<p class="review-extra">${esc(q.spiegazione_integrativa)}</p>` : ''}
+        ${handoutRefHTML(q._id, q.materia)}
       </div>
     </div>`;
   }).join('');

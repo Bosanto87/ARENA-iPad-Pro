@@ -122,7 +122,7 @@ async function openRestoreDialog() {
       <p class="restore-hint">ARENA salva una copia completa al giorno e tiene le ultime ${BACKUPS_MAX}.</p>
       ${list.length ? `<ul class="restore-list">${list.map(b => `
         <li><span>${new Date(b.ts).toLocaleString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}
-          <small>${(b.data.db || []).length} domande · ${(b.data.sessions || []).length} sessioni</small></span>
+          <small>${(b.data.db || []).length} domande · ${_plural((b.data.sessions || []).length, 'sessione', 'sessioni')}</small></span>
           <button type="button" class="btn btn-sm" data-restore-ts="${b.ts}">Ripristina</button></li>`).join('')}</ul>`
         : '<p class="restore-hint">Ancora nessuna copia: la prima si crea alla prossima apertura.</p>'}
     </div>`;
@@ -242,7 +242,7 @@ function renderExamRules() {
   el('ruleTimer').checked = r ? r.timer : true;
   const entries = Object.entries(_examRules);
   host.innerHTML = entries.length
-    ? entries.map(([s, v]) => `<li><strong>${esc(SUBJ_SHORT[s] || s)}</strong>: ${v.n} domande, ${v.timer ? 'con' : 'senza'} timer
+    ? entries.map(([s, v]) => `<li><span><strong>${esc(SUBJ_SHORT[s] || s)}</strong>: ${v.n} domande, ${v.timer ? 'con' : 'senza'} timer</span>
         <button type="button" class="btn btn-sm" data-rule-del="${esc(s)}" aria-label="Elimina la regola di ${esc(SUBJ_SHORT[s] || s)}">Elimina</button></li>`).join('')
     : '<li class="rule-empty">Nessuna regola: vale la simulazione standard da 30 domande.</li>';
 }

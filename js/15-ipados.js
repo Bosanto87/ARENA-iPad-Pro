@@ -22,22 +22,51 @@
   window.addEventListener('pageshow', notifyResize, { passive: true });
   window.visualViewport?.addEventListener('resize', notifyResize, { passive: true });
 
-  // Quando compare la tastiera, porta nel campo visibile senza bloccare lo
-  // scroll nativo della pagina o del pannello che contiene il controllo.
-  document.addEventListener('focusin', event => {
-    const target = event.target;
-    if (!(target instanceof HTMLElement) || !target.matches('input:not([type="hidden"]), textarea, select, [contenteditable="true"]')) return;
-    window.setTimeout(() => {
-      if (!target.isConnected || document.activeElement !== target) return;
-      const vv = window.visualViewport;
-      const top = vv ? vv.offsetTop : 0;
-      const bottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
-      const rect = target.getBoundingClientRect();
-      if (rect.bottom > bottom - 18 || rect.top < top + 8) {
-        target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'smooth' });
-      }
-    }, 220);
-  }, true);
+  /* ── TASTIERA VIRTUALE ──
+     Safari e Chrome non restringono la pagina: la tastiera ci si appoggia sopra e copre
+     barra dei comandi e pulsanti. Qui la pagina prende le misure della parte visibile
+     (--vvh altezza, --vvt spostamento) e la classe kb-open mette via le barre (style.css, §22). */
+  const root = document.documentElement, vv = window.visualViewport;
+  const FIELD = 'input:not([type="hidden"],[type="checkbox"],[type="radio"],[type="range"],[type="file"]), textarea, [contenteditable="true"]';
+  const KEYBOARD_MIN = 120; // px: sotto è la barretta di una tastiera fisica, non la tastiera
+  const activeField = () => document.activeElement?.matches?.(FIELD) ? document.activeElement : null;
+  let revealed = null; // campo già portato in vista: dopo, lo scorrimento resta all'utente
+
+  const scrollerOf = node => {
+    for (let n = node.parentElement; n && n !== document.body; n = n.parentElement) {
+      if (n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)) return n;
+    }
+    return null;
+  };
+  /* Di una nota si mostra tutto il riquadro, fino a «Salva nota»; degli altri campi basta il campo */
+  function revealField(field) {
+    const note = field.closest('.nc-shell'), node = note || field, box = scrollerOf(node);
+    if (!box) return;
+    const gap = 10, r = node.getBoundingClientRect(), view = box.getBoundingClientRect();
+    if (r.top >= view.top + gap && r.bottom <= view.bottom - gap) return;
+    const toBottom = r.bottom - view.bottom + gap, toTop = r.top - view.top - gap;
+    const delta = note ? toBottom : r.top + r.height / 2 - (view.top + view.height / 2);
+    box.scrollTop += r.height > view.height - 2 * gap ? toBottom : Math.min(delta, toTop);
+  }
+  function syncKeyboard() {
+    const field = activeField();
+    const open = !!field && vv.scale < 1.05 && root.clientHeight - vv.height > KEYBOARD_MIN;
+    root.classList.toggle('kb-open', open);
+    root.classList.toggle('kb-note', open && field.matches('.nc-editor'));
+    if (!open) { revealed = null; root.style.removeProperty('--vvh'); root.style.removeProperty('--vvt'); return; }
+    root.style.setProperty('--vvh', `${Math.round(vv.height)}px`);
+    root.style.setProperty('--vvt', `${Math.max(0, Math.round(vv.offsetTop))}px`);
+    if (revealed !== field) { revealed = field; revealField(field); }
+  }
+  if (vv) {
+    vv.addEventListener('resize', () => { revealed = null; syncKeyboard(); }, { passive: true });
+    vv.addEventListener('scroll', syncKeyboard, { passive: true });
+    // Passando da un campo all'altro la tastiera resta aperta e non arriva nessun «resize»
+    document.addEventListener('focusin', () => setTimeout(syncKeyboard, 0));
+    document.addEventListener('focusout', () => setTimeout(syncKeyboard, 0));
+    // La nota cresce mentre si scrive: «Salva nota» deve restare sopra la tastiera
+    document.addEventListener('input', e => { if (root.classList.contains('kb-note') && e.target.matches?.('.nc-editor')) revealField(e.target); });
+  }
 
   document.addEventListener('touchstart', () => {}, { passive: true }); // senza un ascolto Safari non applica :active ai tocchi
 

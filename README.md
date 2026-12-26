@@ -15,7 +15,8 @@ Quiz e simulazioni d'esame per Infermieristica. Una sola versione per PC, iPad, 
 
 1. Mettere il file JSON in `database_domande/` e aggiungerne il nome a `indice.json` e all'elenco in `sw.js`.
 2. Assegnare le domande ai capitoli in `capitoli.json`, se la materia li usa.
-3. Non cambiare ID e nomi dei file già pubblicati: i progressi sono legati a quelli.
+3. Collegare le domande al paragrafo della dispensa in `dispense.json`: `"ID": "paragrafo@pagina"`, con gli eventuali collegati dopo una virgola.
+4. Non cambiare ID e nomi dei file già pubblicati: i progressi sono legati a quelli.
 
 ## Prove sul computer
 

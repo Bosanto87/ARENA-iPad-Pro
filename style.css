@@ -293,7 +293,7 @@ html[data-theme="dark"] .theme-icon-moon{display:inline-block}
 .bnav-label{line-height:1;white-space:nowrap}
 .nav-badge{
   position:absolute;top:-6px;left:calc(100% - 9px);min-width:19px;height:19px;padding:0 5px;display:none;align-items:center;justify-content:center;
-  font-size:.72rem;font-weight:700;line-height:1;color:var(--on-solid);background:var(--txt-2);border-radius:var(--r-full);box-shadow:0 0 0 2px var(--p-surface);
+  font-size:.75rem;font-weight:700;line-height:1;color:var(--on-solid);background:var(--txt-2);border-radius:var(--r-full);box-shadow:0 0 0 2px var(--p-surface);
 }
 .nav-badge-err{background:var(--red)}
 
@@ -619,6 +619,7 @@ html[data-theme="dark"] .week-day.is-full .week-bar span{background:var(--accent
 .rule-form{align-items:flex-end}
 .rule-field{display:flex;flex-direction:column;gap:6px;flex:2 1 200px;font-size:var(--fs-xs);font-weight:600;color:var(--txt-2)}
 .rule-field .deck-input{flex:none;width:100%} /* in colonna flex-basis varrebbe come altezza */
+select.deck-input{-webkit-appearance:none;appearance:none;padding-right:38px;font-weight:600;text-overflow:ellipsis;background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%238a8a90'%3E%3Cpath d='M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z'/%3E%3C/svg%3E") no-repeat right 14px center/14px}
 .rule-field-num{flex:0 1 110px}
 .rule-check{display:flex;align-items:center;gap:8px;height:40px;font-size:var(--fs-sm);cursor:pointer}
 .rule-list{list-style:none;padding:0 24px;display:grid;gap:6px}
@@ -757,6 +758,23 @@ html[data-font="palette"][data-palette="ink"] .question-text{font-weight:400;fon
 .dd-notes-chev{color:var(--txt-3);transition:transform .25s var(--ease)}
 .dd-notes.is-open .dd-notes-chev{transform:rotate(180deg)}
 .dd-notes-body{padding:0 16px 16px;animation:fadeIn .2s ease}
+
+/* paragrafo della dispensa: titolo a sinistra, pagina a destra */
+.hand-ref{display:flex;align-items:center;gap:14px;width:100%;max-width:72ch;padding:14px 18px 14px 14px;border-radius:var(--r-lg);text-align:left;background:var(--accent-dim)}
+.hand-ref-icon{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;color:var(--on-primary);background:var(--primary)}
+.hand-ref-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hand-ref-lbl,.hand-ref-also{font-size:var(--fs-xs);line-height:1.4;color:var(--txt-1)}
+.hand-ref-title{font-size:var(--fs-base);line-height:1.35;color:var(--txt-0);text-wrap:pretty}
+.hand-ref-also{margin-top:4px}
+.hand-ref-page{flex:none;font-size:var(--fs-lg);font-weight:700;letter-spacing:-.02em;color:var(--txt-0);text-align:right}
+.hand-ref-page small{display:block;font-weight:550;letter-spacing:0;line-height:1.2;color:var(--txt-1)}
+.hand-ref:is(.is-near,.is-none){background:var(--fill)}
+.hand-ref:is(.is-near,.is-none) .hand-ref-icon{color:var(--txt-1);background:var(--fill)}
+.dd-block:empty{display:none}.dd-block .hand-ref{max-width:none}
+#misconceptionRef:not(:empty){margin-bottom:14px}
+.fc-ref{width:100%;display:flex;justify-content:center}
+.review-body .hand-ref{margin-top:14px}
+.res-subj-name small{display:block;margin-top:3px;font-weight:450;line-height:1.45;color:var(--txt-1)}
 
 /* comandi: barra di vetro sospesa, allineata alla domanda */
 .quiz-nav{position:fixed;left:0;right:0;bottom:0;z-index:160;height:var(--dock-area);pointer-events:none;display:flex;align-items:center;justify-content:center;padding:0 16px env(safe-area-inset-bottom,0px)}
@@ -921,7 +939,7 @@ body.focus-mode :is(.quiz-strip-wrap,.score-live-pill){display:none}
 .card-del-btn,.flag-remove-btn,.error-toggle{color:var(--txt-3)}
 .error-toggle .ic{transition:transform .25s var(--ease)}
 .error-card.err-open .error-toggle .ic,.flagged-card.fl-open .error-toggle .ic{transform:rotate(180deg)}
-.error-card-body,.flagged-card-body{display:none;padding:4px 24px 24px 20px}
+.error-card-body,.flagged-card-body{display:none;padding:14px 24px 24px 20px}
 .error-card.err-open .error-card-body,.flagged-card.fl-open .flagged-card-body{display:flex;flex-direction:column;gap:14px;animation:fadeIn .2s ease}
 .err-chosen,.err-correct,.err-chosen-unknown{font-weight:600}
 .err-chosen{color:var(--red)}.err-chosen-unknown{color:var(--amber)}.err-correct{margin-top:-10px;color:var(--green)}
@@ -935,6 +953,7 @@ body.focus-mode :is(.quiz-strip-wrap,.score-live-pill){display:none}
 .nc-shell:focus-within{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--p-accent) 45%,transparent)}
 .nc-header,.nc-read-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 4px 16px}
 .nc-header-left{display:flex;align-items:center;gap:8px;min-width:0;color:var(--txt-2)}
+.nc-label,.nc-read-wc{white-space:nowrap}
 .nc-label{font-size:var(--fs-sm);font-weight:600;color:var(--txt-0)}
 .nc-read-wc{font-size:var(--fs-xs);color:var(--txt-2)}
 .nc-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px}
@@ -942,7 +961,7 @@ body.focus-mode :is(.quiz-strip-wrap,.score-live-pill){display:none}
 .nc-tb-sep{width:1px;height:18px;margin:0 4px;background:var(--border-2)}
 .nc-tb-btn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--txt-1);line-height:1;transition:background-color var(--t),color var(--t)}
 .nc-tb-btn:hover:not(:disabled){background:var(--fill)}
-.nc-tb-btn[aria-pressed="true"]{color:var(--on-primary);background:var(--primary)}
+.nc-tb-btn[aria-pressed="true"],.nc-tb-btn[aria-pressed="true"]:hover:not(:disabled){color:var(--on-primary);background:var(--primary)}
 .nc-tb-btn:disabled{opacity:.35;cursor:default}
 .nc-g{font-size:16px}.nc-g-b{font-weight:800}.nc-g-i{font-style:italic;font-weight:600}.nc-g-u{font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .nc-mode{margin-left:auto}
@@ -954,6 +973,7 @@ body.focus-mode :is(.quiz-strip-wrap,.score-live-pill){display:none}
 :is(.nc-editor,.nc-preview,.nc-read-body) :is(ul,ol){padding-left:22px;margin:4px 0}
 .nc-clamped{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .nc-expanded{display:block;overflow:visible}
+.nc-expand-btn[aria-expanded="true"] .ic{transform:rotate(180deg)}
 .nc-expand-btn{display:inline-flex;align-items:center;gap:6px;margin:0 16px 12px;font-size:var(--fs-xs);font-weight:600;color:var(--accent)}
 .nc-footer{display:flex;align-items:center;gap:8px;padding:10px 12px 12px 16px}
 .nc-status{margin-right:auto;display:inline-flex;align-items:center;gap:8px;min-width:0;font-size:var(--fs-xs);color:var(--txt-2);white-space:nowrap}
@@ -961,6 +981,9 @@ body.focus-mode :is(.quiz-strip-wrap,.score-live-pill){display:none}
 .nc-status[data-state="saved"]::before{background:var(--green)}.nc-status[data-state="dirty"]::before{background:var(--amber)}.nc-status:is(:empty,[data-state="empty"])::before{display:none}
 .nc-shell{container-type:inline-size;container-name:note}
 @container note (max-width:440px){
+  .nc-tools,.nc-mode{flex:1 1 100%}
+  .nc-tools{justify-content:space-between}
+  .nc-mode .seg-btn{flex:1}
   .nc-footer{flex-wrap:wrap;justify-content:flex-end;row-gap:8px}
   .nc-status{flex:1 1 100%}
   .nc-footer .btn{flex:1 1 0;padding:0 8px}
@@ -996,7 +1019,10 @@ body.focus-mode :is(.quiz-strip-wrap,.score-live-pill){display:none}
 .fc-card-inner{display:grid;min-height:clamp(340px,50vh,480px);transform-style:preserve-3d;transition:transform .6s var(--ease)}
 .fc-flipper.flipped .fc-card-inner{transform:rotateY(180deg)}
 .fc-face{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:56px 44px 48px;text-align:center;border-radius:var(--r-2xl);box-shadow:var(--sh-float);-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.fc-back{transform:rotateY(180deg)}
+.fc-back{transform:rotateY(180deg);visibility:hidden}
+/* la faccia nascosta sparisce a metà giro: dove manca il 3D non si vede la risposta allo specchio */
+.fc-face{transition:visibility 0s .3s}
+.fc-flipper.flipped .fc-front{visibility:hidden}.fc-flipper.flipped .fc-back{visibility:visible}
 .fc-side-pill{position:absolute;top:22px;left:26px;font-size:var(--fs-sm);font-weight:600;color:var(--txt-2)}
 .fc-q-text{font-family:var(--font-display);font-size:clamp(1.25rem,2.2vw,1.65rem);font-weight:650;line-height:1.35;letter-spacing:-.018em;color:var(--txt-0);max-width:34ch;text-wrap:balance}
 .fc-ans-text{font-size:var(--fs-lg);font-weight:700;letter-spacing:-.015em;color:var(--green)}
@@ -1330,7 +1356,12 @@ html[data-theme="dark"] .cal-type:has(input:checked) span{background:color-mix(i
   .exam-cd-val{display:none}
   .exam-date-pop{position:fixed;top:calc(var(--topbar-h) + 4px);left:12px;right:12px;width:auto;max-height:calc(100dvh - var(--topbar-h) - 16px);overflow-y:auto;overscroll-behavior:contain}
   .palette-pop{position:fixed;top:calc(var(--topbar-h) + 4px);right:12px;left:12px;width:auto;max-height:calc(100dvh - var(--topbar-h) - var(--dock-area) - 24px)} /* sotto resta spazio per toccare fuori */
+  #focusModeExitBtn.visible{display:none} /* coprirebbe il timer: per uscire c'è già il pulsante in alto a destra */
   body.focus-mode .quiz-body{padding-top:46px} /* gli avvisi stanno sopra il testo, non davanti */
+}
+@media (max-width:389px){
+  .quiz-nav .btn,.flag-btn{padding:0 11px}
+  .quiz-nav .btn:is(.btn-next,.btn-finish){padding:0 16px}
 }
 @media (max-width:430px){
   /* otto voci non entrano con il testo: resta l'icona, l'etichetta la leggono i lettori di schermo */
@@ -1345,9 +1376,34 @@ html[data-theme="dark"] .cal-type:has(input:checked) span{background:color-mix(i
   .btn,.chip,.link-btn,.seg-btn,.fc-order-chip,.cs-option{min-height:44px}
   .icon-btn,.topbar-icon-btn,.timer-ctl,.timer-btn-sm,.cal-arrow,.card-del-btn,.flag-remove-btn,.error-toggle,.subj-section-toggle,.cal-submit{width:44px;height:44px}
   .exam-cd,.palette-opt{min-height:44px}
+  .goal-input,.deck-input,.cal-input,.cal-time-input,#focusModeExitBtn{height:44px}
+  .cal-check,.cal-del{position:relative}
+  .cal-check::after,.cal-del::after{content:'';position:absolute;inset:50% auto auto 50%;width:44px;height:44px;translate:-50% -50%}
   .cal-type span{height:38px;line-height:38px}
-  .nc-tb-btn{width:40px;height:40px}
+  .nc-tb-btn{width:44px;height:44px}
   input[type="text"],input[type="search"],input[type="number"],input[type="time"],select,textarea,.nc-editor{font-size:max(16px,1em)}
+}
+/* Tastiera virtuale aperta (js/15-ipados.js): la pagina occupa solo la parte visibile.
+   Le barre dei comandi si mettono via; scrivendo una nota resta solo la nota, con «Salva nota» in vista */
+html.kb-open body{height:var(--vvh);margin-top:var(--vvt)}
+html.kb-open{--dock-area:0px}
+html.kb-open :is(.bottom-nav,.quiz-nav){display:none}
+html.kb-open .content-host{padding-bottom:16px}
+html.kb-open .quiz-body{padding-bottom:16px}
+html.kb-open .toast-host{top:calc(12px + var(--vvt) + env(safe-area-inset-top,0px))}
+html.kb-open dialog.dialog-top{margin-top:calc(8px + var(--vvt) + env(safe-area-inset-top,0px))}
+html.kb-open .modal-search-box{max-height:calc(var(--vvh) - 20px - env(safe-area-inset-top,0px))}
+html.kb-note :is(.topbar,.quiz-topbar,.quiz-strip-wrap,#focusModeExitBtn){display:none}
+html.kb-note .nc-shell:focus-within{--ed-max:max(48px,calc(var(--vvh) - 156px - env(safe-area-inset-top,0px)))}
+html.kb-note .note-card-wrap .nc-shell:focus-within{--ed-max:max(48px,calc(var(--vvh) - 196px - env(safe-area-inset-top,0px)))}
+html.kb-note .nc-shell:focus-within .nc-editor{min-height:min(110px,var(--ed-max));max-height:var(--ed-max);overflow-y:auto;overscroll-behavior:contain}
+@media (max-height:500px){ /* telefono in orizzontale: resta poco più di una riga di testo */
+  html.kb-note .nc-shell:focus-within .nc-toolbar{padding:2px 8px}
+  html.kb-note .nc-shell:focus-within .nc-footer{padding:2px 8px 4px}
+  html.kb-note .nc-shell:focus-within .nc-header{display:none}
+}
+@container note (max-width:440px){
+  html.kb-note .nc-shell:focus-within :is(.nc-mode,.nc-status){display:none}
 }
 /* finestre basse (Stage Manager, telefono in orizzontale): meno cornice, più domanda */
 @media (max-height:700px){
@@ -1358,6 +1414,8 @@ html[data-theme="dark"] .cal-type:has(input:checked) span{background:color-mix(i
   .quiz-topbar{min-height:54px}
   .q-strip{height:34px}
   .quiz-body{padding-top:12px}
+  .exam-date-pop{max-height:calc(100dvh - var(--topbar-h) - 16px);overflow-y:auto;overscroll-behavior:contain}
+  .quiz-map{max-height:calc(100dvh - var(--dock-area) - 100px)}
 }
 /* dopo il tocco Safari lascia attivo :hover: si annullano gli stati che resterebbero accesi */
 @media (hover:none){
@@ -1461,6 +1519,10 @@ html[data-theme="dark"] .cal-type:has(input:checked) span{background:color-mix(i
   .err-exp::before,.review-exp::before{content:"Spiegazione: ";font-weight:700}
   .err-extra::before,.review-extra::before{content:"Approfondimento: ";font-weight:700}
   .err-trick::before{content:"Trucco: ";font-weight:700}
+  .hand-ref{display:block!important;max-width:none!important;margin:0 0 1mm!important;padding:0!important;font-size:9.5pt;line-height:1.35}
+  .hand-ref-main{display:inline!important}
+  .hand-ref :is(.hand-ref-lbl,.hand-ref-title,.hand-ref-also,.hand-ref-page,small){display:inline!important;font-size:9.5pt!important}
+  .hand-ref-lbl::after{content:" "}.hand-ref-also::before{content:" · "}.hand-ref-page::before{content:", "}
   .err-topic::before{content:"Argomento: ";font-weight:700}
 
   /* note personali */

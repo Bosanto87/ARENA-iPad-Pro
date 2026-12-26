@@ -266,6 +266,53 @@ await prova('domande: arrivano solo dal server e tornano dopo «Cancella tutto»
   await d.page.waitForFunction(() => S.db.length === 600, null, { timeout: 8000 });
   await d.ctx.close();
 });
+await prova('dispensa: ogni domanda mostra il paragrafo, ovunque si riveda', async () => {
+  const d = await device({ touch: true });
+  const holes = await d.run(() => S.db.filter(q => !handoutRefHTML(q.id_domanda, q.materia)).map(q => q.id_domanda));
+  assert.deepEqual(holes, []);
+  await d.run(() => { launchQuiz(S.db.filter(q => /^BIOLOGIA.*__127$/.test(q.id_domanda)), false, false, false, false); });
+  assert.equal(await d.page.locator('#ddRefBlock .hand-ref').count(), 0, 'il paragrafo compare prima della risposta');
+  await answer(d, 1, () => 0); await d.run(() => toggleFlag());
+  const want = /Par\. 8\.16.*ubiquitina-proteasoma[\s\S]*121/;
+  assert.match(await d.page.locator('#ddRefBlock').innerText(), want);
+  await d.run(() => endQuiz());
+  assert.match(await d.run(() => el('resSubjects').textContent), /Par\. 8\.16 \(pag\. 121\)/);
+  assert.match(await d.run(() => document.querySelector('#reviewList .hand-ref').textContent), want);
+  for (const p of ['errors', 'flagged']) { await d.run(x => navigateTo(x), p); assert.match(await d.run(x => document.querySelector(`#panel-${x} .hand-ref`).textContent, p), want); }
+  await d.ctx.close();
+});
+await prova('tastiera: «Salva nota» resta visibile e le barre si mettono via', async () => {
+  const d = await device({ touch: true });
+  await d.page.setViewportSize({ width: 390, height: 844 });
+  // Come su iPhone: la tastiera restringe e sposta solo la parte visibile, non la pagina
+  await d.run(() => {
+    const vv = new EventTarget(); let open = false;
+    Object.defineProperties(vv, { height: { get: () => open ? 454 : innerHeight }, offsetTop: { get: () => open ? 300 : 0 }, scale: { get: () => 1 } });
+    window.__keyboard = v => { open = v; for (const n of ['resize', 'scroll']) window.visualViewport.dispatchEvent(new Event(n)); };
+    for (const n of ['height', 'offsetTop']) Object.defineProperty(window.visualViewport, n, { get: () => vv[n], configurable: true });
+    startExamSimulation();
+  });
+  await answer(d, 1, () => 0);
+  await d.run(() => setNotesOpen(true)); await d.page.waitForTimeout(100);
+  await d.run(() => __keyboard(true)); await d.page.waitForTimeout(150);
+  await d.page.keyboard.type('prima riga'); for (let i = 0; i < 20; i++) { await d.page.keyboard.press('Enter'); await d.page.keyboard.type('riga ' + i); }
+  const r = await d.run(() => { const b = el('btnSaveNote').getBoundingClientRect(), t = document.querySelector('#ddNotes .nc-tools').getBoundingClientRect();
+    return { top: t.top, bottom: b.bottom, bar: getComputedStyle(document.querySelector('.quiz-nav')).display }; });
+  assert.ok(r.top >= 300 && r.bottom <= 754, JSON.stringify(r)); assert.equal(r.bar, 'none');
+  await d.page.locator('#btnSaveNote').tap(); await d.run(() => __keyboard(false)); await d.page.waitForTimeout(150);
+  const after = await d.run(() => ({ open: document.documentElement.classList.contains('kb-open'), bar: getComputedStyle(document.querySelector('.quiz-nav')).display, note: Object.values(S.notes)[0] }));
+  assert.equal(after.open, false); assert.equal(after.bar, 'flex');
+  assert.match(after.note, /prima riga<p>riga 0<\/p><p>riga 1<\/p>/, 'gli «a capo» della nota si perdono');
+  await d.ctx.close();
+});
+await prova('nota salvata in Segnate: la scheda resta aperta anche se la domanda è tra gli Errori', async () => {
+  const d = await device({ touch: true });
+  await d.run(() => { startExamSimulation(); }); await answer(d, 1, () => 0);
+  await d.run(() => { toggleFlag(); endQuiz(); navigateTo('errors'); navigateTo('flagged'); document.querySelector('#panel-flagged .flagged-card-head').click(); });
+  await d.run(() => { const e = document.querySelector('#panel-flagged .nc-editor'); e.innerHTML = 'nota'; document.querySelector('#panel-flagged .note-save-btn').click(); });
+  assert.equal(await d.run(() => document.querySelectorAll('#panel-flagged .fl-open').length), 1);
+  await d.ctx.close();
+});
 await prova('dieci temi: testi e tessere leggibili', async () => {
   const bad = await pc.run(() => {
     const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
